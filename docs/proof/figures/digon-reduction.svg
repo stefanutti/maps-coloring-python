@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" role="img" aria-labelledby="title description">
+  <title id="title">Digon reduction</title>
+  <desc id="description">Two parallel edges join u and v, with a attached to u and b attached to v. Delete the dashed parallel edge. The path a, u, v, b then becomes a single edge between a and b.</desc>
+  <rect x="1" y="1" width="758" height="248" rx="14" fill="#ffffff" stroke="#cfdae3"/>
+  <g font-family="system-ui, Helvetica, Arial, sans-serif" fill="#17283c" text-anchor="middle">
+    <text x="192" y="39" font-size="21" font-weight="650">Digon</text>
+    <text x="574" y="39" font-size="21" font-weight="650">Reduced graph</text>
+    <text x="192" y="78" fill="#a02a3a" font-size="17">Delete this edge</text>
+    <text x="192" y="215" fill="#1e6099" font-size="17">Surviving path a–u–v–b</text>
+    <text x="574" y="215" fill="#1e6099" font-size="17">Replacement edge a–b</text>
+  </g>
+  <g fill="none" stroke="#1e6099" stroke-width="4" stroke-linecap="round">
+    <path d="M58 141 H122 M258 141 H326"/>
+    <path d="M122 141 C148 204 232 204 258 141"/>
+    <path d="M476 141 H672"/>
+  </g>
+  <path d="M122 141 C148 77 232 77 258 141" fill="none" stroke="#a02a3a" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+  <path d="M361 140 H427 m-11 -9 l11 9 -11 9" fill="none" stroke="#607488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#17283c">
+    <circle cx="58" cy="141" r="6"/>
+    <circle cx="122" cy="141" r="6"/>
+    <circle cx="258" cy="141" r="6"/>
+    <circle cx="326" cy="141" r="6"/>
+    <circle cx="476" cy="141" r="6"/>
+    <circle cx="672" cy="141" r="6"/>
+  </g>
+  <g font-family="system-ui, Helvetica, Arial, sans-serif" font-size="20" fill="#17283c" text-anchor="middle">
+    <text x="58" y="175">a</text><text x="118" y="175">u</text><text x="262" y="175">v</text><text x="326" y="175">b</text>
+    <text x="476" y="175">a</text><text x="672" y="175">b</text>
+  </g>
+</svg>

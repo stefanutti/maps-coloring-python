@@ -120,6 +120,7 @@ Tutte le strategie restituiscono la stessa tupla:
 | `-s6` | `select_edge_to_remove_even_faces` | Dopo le F2, fa crescere una faccia principale pari fondendola con facce adiacenti pari (faccia ridotta al massimo F5); ricostruzione dedicata, senza scambi casuali. |
 | `-s7` | `select_edge_to_remove_even_ring` | Studio: come S6 ma senza limite di taglia, con una scelta che garantisce una faccia pari accanto alla faccia unita; usa la ricostruzione di S6. |
 | `-s8` | `select_edge_to_remove_even_faces_restart_away` | Completa le fusioni pari ammissibili, senza limite di taglia, prima di ripartire lontano dal perimetro della faccia principale. Usa la ricostruzione di S6. |
+| `-s9` | `even_face_wave.reduce_to_theta` | Riduce a Theta con fusioni singole o doppie e applica le regole inverse di colorazione della dimostrazione v4. |
 
 Per S1, S2 e S3, `--choices` stabilisce la priorità tra F3, F4 e F5, con F2
 sempre per prima. Sono accettate le permutazioni `2345`, `2354`, `2435`,
@@ -387,6 +388,66 @@ S6 (`S8-CYCLE-SPECIAL`), compresa la ricerca di Kempe quando necessaria.
 Nelle prove precedenti all'introduzione di `SELECT-S8-CONTINUE-LAST` si è
 osservato un avvio vicino su 3697 con 20 mappe `-r1 300` e 42 su 803 con 20
 mappe `-r2 200`. Il numero di continuazioni era simile a S6.
+
+### S9: Even-Face Wave Reduction to Theta
+
+S9 segue una sequenza iterativa di stati di un grafo planare, connesso,
+cubico e privo di ponti. L'onda è una singola faccia di perimetro pari. Le
+regole seguono la [dimostrazione v4](proof/wave_to_theta-v4.md).
+
+1. Se il grafo è già Theta, la riduzione è conclusa. Altrimenti S9
+   elimina prima le F2. Ogni F2 rimuove i due vertici del digono e
+   sostituisce il cammino residuo con un arco. Se era l'onda, la modalità
+   `restart_wave` registra `WAVE_ENDED_F2` e permette un nuovo avvio dopo
+   la normalizzazione. Fra più F2 viene provata per prima quella dell'onda.
+   `strict_wave` scarta questa riduzione.
+2. Quando manca un'onda, cerca in ordine di ID due facce della stessa
+   parità con un solo arco in comune. La fusione genera l'onda.
+3. Con un'onda attiva, cerca lungo il suo bordo una faccia pari con un
+   solo arco in comune. Altrimenti assorbe due facce dispari che
+   condividono ciascuna un solo arco con l'onda e nessun arco fra loro.
+   Elimina entrambi gli archi in una sola mossa.
+4. Ripete dallo stato risultante.
+
+Il controllo iniziale verifica connettività e ponti con una visita low-link.
+Durante la riduzione le incidenze fra facce certificano le cancellazioni.
+Un digono nel duale corrisponde a un taglio di due archi. Un triangolo
+duale che contiene i due archi selezionati corrisponde a un taglio di tre.
+La soppressione sostituisce cammini di grado due con archi a estremi
+distinti. I cammini e i bordi usano gli ID degli archi, compresi i
+paralleli. Le lunghezze risultanti sono `p + q - 4` per la fusione
+singola e `L_wave + p + q - 8` per quella doppia.
+
+Prima di confermare la mossa, S9 convalida i bordi, le rotazioni dei
+semiarchi e il decremento del numero di vertici. Verifica anche
+`3V = 2E`, `V - E + F = 2` e
+`somma delle lunghezze delle facce = 2E`. L'identificativo dell'onda
+deriva dalla sua traccia sul bordo nuovo, che deve essere pari. La
+rotazione orientata e la caratteristica di Eulero 2 certificano
+l'embedding sferico.
+
+`SUCCESS` con l'evento `THETA_REACHED` indica che la sequenza è arrivata a Theta. `STALLED` indica
+che nello stato corrente la sequenza ha esaurito le mosse ammissibili.
+`UNKNOWN` indica un arresto per un limite configurato. La traccia consente
+di invertire le mosse a scopo di ispezione. La riduzione procede sempre
+verso stati più piccoli.
+
+A Theta, S9 assegna i tre colori agli archi paralleli e inverte le mosse
+della traccia. Per un digono usa il colore dell'arco sostitutivo sulle
+due estremità e gli altri due colori sugli archi paralleli. Per le
+fusioni applica la Proposizione 9 di v4. Espande i cammini soppressi e
+scambia due colori fra coppie consecutive di vertici ripristinati su
+ciascun ciclo bicolore. Per una fusione singola che tocca un quadrilatero
+può prima scambiare i colori su un ciclo di Kempe intero. Per una
+fusione doppia di due triangoli può ripristinare separatamente le due
+fusioni singole.
+
+Lo stato cromatico è `SUCCESS` se la colorazione copre il grafo originale,
+`PARTIAL` se l'inversione si ferma dopo aver ripristinato almeno una
+mossa, oppure `NOT_VERIFIED` se non è stato completato alcun passo
+inverso. Il report indica la prima mossa senza un'inversione disponibile
+e conserva i colori verificati sullo stato raggiunto. La ricostruzione
+generale lungo una traccia adatta rimane il problema aperto di v4.
 
 ### S7: catene pari senza limite di taglia (studio)
 

@@ -697,15 +697,32 @@ def color_planar_representation(graph, faces):
     return colored_faces
 
 
-def export_dot(graph, filename, *, color_attribute='color'):
+def export_dot(graph, filename, *, color_attribute='color', node_colors=None):
     """Write a DOT graph with one statement per edge, including parallel edges."""
+    node_colors = node_colors or {}
+    nodes = dict.fromkeys(graph)
+    nodes.update(dict.fromkeys(node_colors))
+    identifiers = {node: str(node) for node in nodes}
+    # Quoting an identifier in DOT does not distinguish it from the
+    # same unquoted token. For example, 0 and "0" are the same DOT node.
+    remap = len(set(identifiers.values())) != len(identifiers)
+    if remap:
+        identifiers = {node: f'n{i}' for i, node in enumerate(nodes)}
+    else:
+        identifiers.update((node, json.dumps(node, ensure_ascii=False)) for node in nodes if isinstance(node, str))
+
     with open(filename, 'w') as dot:
         dot.write("graph {\n")
+        for node in nodes if remap else node_colors:
+            attributes = []
+            if remap:
+                attributes.append(f'label={json.dumps(str(node), ensure_ascii=False)}')
+            if node in node_colors:
+                attributes.append(f'color={json.dumps(node_colors[node])}')
+            dot.write(f'    {identifiers[node]} [{", ".join(attributes)}];\n')
         for u, v, color in graph.edges(data='color'):
-            u = json.dumps(u, ensure_ascii=False) if isinstance(u, str) else u
-            v = json.dumps(v, ensure_ascii=False) if isinstance(v, str) else v
             attribute = f' [{color_attribute}="{color}"]' if color else ''
-            dot.write(f'    {u} -- {v}{attribute};\n')
+            dot.write(f'    {identifiers[u]} -- {identifiers[v]}{attribute};\n')
         dot.write("}\n")
 
 

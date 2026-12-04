@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-labelledby="title description">
+  <title id="title">An edge counted in both cuts</title>
+  <desc id="description">The sets S and T overlap. Vertex x belongs only to S, and vertex y belongs only to T. Their edge crosses the boundary of both sets, so it belongs to both cuts.</desc>
+  <rect x="1" y="1" width="758" height="298" rx="14" fill="#ffffff" stroke="#cfdae3"/>
+  <ellipse cx="273" cy="148" rx="183" ry="101" fill="#e1effc" stroke="#24659c" stroke-width="3"/>
+  <ellipse cx="487" cy="148" rx="183" ry="101" fill="#bce6d7" fill-opacity="0.64" stroke="#176b59" stroke-width="3" stroke-dasharray="9 5"/>
+  <g font-family="system-ui, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#17283c">
+    <text x="200" y="85" fill="#24659c" font-size="25" font-weight="650">S</text>
+    <text x="560" y="85" fill="#176b59" font-size="25" font-weight="650">T</text>
+    <text x="195" y="205" font-size="18">Only in S</text>
+    <text x="380" y="205" font-size="18">In both</text>
+    <text x="564" y="205" font-size="18">Only in T</text>
+    <text x="195" y="132" font-size="20">x</text>
+    <text x="564" y="132" font-size="20">y</text>
+    <text x="380" y="278" font-size="18">Edge xy is counted once in each cut</text>
+  </g>
+  <path d="M195 148 H564" fill="none" stroke="#9e273a" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#ffffff" stroke="#9e273a" stroke-width="3">
+    <circle cx="304" cy="148" r="5"/>
+    <circle cx="456" cy="148" r="5"/>
+  </g>
+  <g fill="#17283c">
+    <circle cx="195" cy="148" r="6"/>
+    <circle cx="564" cy="148" r="6"/>
+  </g>
+</svg>

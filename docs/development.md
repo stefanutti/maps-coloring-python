@@ -75,7 +75,7 @@ uv run --python ../.venv/bin/python python 4ct.py \
 uv run --python ../.venv/bin/python python 4ct.py -e path/to/map.edgelist
 ```
 
-Le strategie si selezionano con `-s1`, `-s2`, `-s3`, `-s4`, `-s5`, `-s6`, `-s7` (studio) o `-s8`. S1 è il default:
+Le strategie si selezionano da `-s1` a `-s9`. S1 è il default:
 
 ```bash
 uv run --python ../.venv/bin/python python 4ct.py \
@@ -86,13 +86,13 @@ Opzioni utili:
 
 | Opzione | Effetto |
 | --- | --- |
-| `-o NAME` | Con S8 salva `NAME.reduced.dot`. Con le altre strategie esporta `NAME.edgelist`, `NAME.orig.dot`, `NAME.dot` e `NAME.colored.planar`. Con più esecuzioni aggiunge `.N` al prefisso. |
+| `-o NAME` | S8 salva `NAME.reduced.dot`. S9 salva il DOT e la traccia in JSON, CSV e HTML. Una ricostruzione riuscita esporta `NAME.edgelist`, `NAME.orig.dot`, `NAME.dot` e `NAME.colored.planar`. Con più esecuzioni aggiunge `.N` al prefisso. |
 | `-o2 FILE` | Aggiunge la rappresentazione planare colorata di ogni mappa riuscita come nuova riga JSON in `FILE`; il nome deve includere un'estensione. |
 | `-c 2345` | Imposta la priorità delle facce per S1/S2/S3. |
 | `-s` | Mescola inizialmente la lista delle facce. |
 | `-n N` | Ripete N volte gli input casuali o edgelist. |
 | `--skip N` / `-skip N` | Salta le prime N righe fisiche del file `.planar` (default 0). |
-| `-s1` ... `-s8` | Sceglie la strategia di selezione. |
+| `-s1` ... `-s9` | Sceglie la strategia di selezione. |
 | `--kempe-search-limit N` | Limita a N colorazioni distinte ciascuna ricerca di Kempe con S5, S6 o S7 (default 10000). |
 | `--continue-on-error` | Nei file `.planar` con più mappe, passa alla successiva se la ricerca Kempe fallisce; gli errori inattesi restano fatali. |
 
@@ -101,6 +101,42 @@ tutte le mosse fino all'avvio vicino, esporta il grafo corrente prima del
 ripiego strutturale. Se raggiunge theta, esporta theta. Dopo ogni esportazione
 passa alla mappa successiva. Il file predefinito è `debug/s8.reduced.dot` per
 una mappa e `debug/s8.N.reduced.dot` per più mappe.
+
+Per eseguire lo studio S9 da `ct/`:
+
+```bash
+uv run --python ../.venv/bin/python python 4ct.py -s9 -p examples/planar/waterworld-3.planar -o debug/waterworld-s9
+```
+
+Il prefisso predefinito è `debug/s9`. Il programma salva
+`<prefisso>.reduced.dot`, `<prefisso>.report.json`,
+`<prefisso>.trace.csv` e `<prefisso>.trace.html`. Il report JSON contiene
+la traccia e lo stato della ricostruzione. Con `-o` o `-o2`, S9 esporta
+una mappa colorata per ciascuna ricostruzione completa. In caso di
+`PARTIAL`, il report conserva i colori verificati sullo stato
+intermedio e indica la mossa inversa che ha fermato la ricostruzione.
+Quando riusi un prefisso, il campo `colored_outputs` identifica gli
+artefatti colorati prodotti dall'esecuzione corrente.
+Apri l'HTML nel browser per confrontare gli stati
+prima e dopo ogni mossa, navigare fra i passi e ispezionare le candidate
+scartate. Per ripetere una mappa, salva `input_faces` su una riga di un
+file `.planar` e passalo a `-p`.
+Durante le riduzioni più lunghe S9 stampa ogni cinque secondi le mosse
+confermate, i vertici rimasti e il totale delle candidate scartate,
+comprese quelle filtrate prima della verifica della mossa. Il CSV
+raggruppa questi scarti in righe `rejected_summary`. Usa
+`--s9-full-rejections` per salvare ogni scarto con gli archi coinvolti.
+Al termine della riduzione S9 annuncia l'inizio dell'esportazione.
+Per raccogliere il profilo `cProfile` di S9, aggiungi `--profile`
+al comando.
+
+`--s9-wave-mode strict_wave` impedisce la cancellazione dell'onda
+durante la normalizzazione F2. La modalità predefinita è `restart_wave`.
+I limiti facoltativi della riduzione sono `--s9-max-states N`, contando l'input,
+`--s9-time-limit SECONDI` e `--s9-memory-limit-mb MIB`, per le
+allocazioni Python trattenute durante la riduzione. Un limite raggiunto
+produce `UNKNOWN`. `STALLED` indica un blocco della sequenza corrente.
+Il batch prosegue con la mappa seguente dopo ciascun esito strutturale.
 
 Con `-o test` e una sola esecuzione vengono salvati `test.edgelist`,
 `test.orig.dot`, `test.dot` e `test.colored.planar`. Con più mappe nel `.planar` o più ripetizioni

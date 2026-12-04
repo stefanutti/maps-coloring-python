@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S9 · Traccia della riduzione</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f3f5f8;
+      --panel: #fff;
+      --ink: #17243b;
+      --muted: #46566e;
+      --line: #cdd7e3;
+      --wave: #175ac4;
+      --selected: #bc4019;
+      --created: #127455;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 1280px; margin: auto; padding: 32px clamp(16px, 4vw, 52px); }
+    header, .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+    h1 { margin: 0; font-size: clamp(24px, 4vw, 36px); letter-spacing: -.035em; line-height: 1.15; }
+    h2 { margin: 0; font-size: 16px; }
+    p { margin: 0; }
+    .outcome { color: var(--wave); font-weight: 650; }
+    .note, .legend, .meta { color: var(--muted); font-size: 14px; }
+    .nav { margin: 27px 0 16px; }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    .controls label { font-variant-numeric: tabular-nums; min-width: 95px; }
+    button { font: inherit; font-size: 14px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; }
+    button:enabled { cursor: pointer; }
+    button:disabled { opacity: .46; }
+    button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--wave); outline-offset: 3px; }
+    input[type=range] { width: min(230px, 40vw); accent-color: var(--wave); }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 12px; }
+    .key { display: inline-flex; gap: 6px; align-items: center; }
+    .key::before { content: ""; width: 18px; height: 3px; background: var(--key); border-radius: 2px; }
+    .graphs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .graph { min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+    .graph header { padding: 11px 15px; border-bottom: 1px solid var(--line); }
+    canvas { display: block; width: 100%; aspect-ratio: 1.22; }
+    .record { padding: 14px 0 0; }
+    .record strong { display: block; }
+    details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 9px; }
+    summary { cursor: pointer; }
+    #rejected { display: grid; gap: 5px; padding-left: 24px; }
+    #rejected button[aria-pressed=true] { border-color: var(--selected); color: var(--selected); }
+    @media (max-width: 680px) { .graphs { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Riduzione a onda · S9</h1>
+        <p id="outcome" class="outcome"></p>
+        <p id="tait-outcome" class="note"></p>
+      </div>
+      <button id="download" type="button">Scarica traccia JSON</button>
+    </header>
+    <div class="bar nav">
+      <div class="controls">
+        <button id="prev" type="button" aria-label="Stato precedente">←</button>
+        <button id="next" type="button" aria-label="Stato successivo">→</button>
+        <label id="count" for="step"></label>
+      </div>
+      <input id="step" type="range" min="0" value="0" aria-label="Stato della riduzione">
+    </div>
+    <div class="legend" aria-label="Legenda">
+      <span class="key" style="--key:var(--wave)">Perimetro dell’onda</span>
+      <span class="key" style="--key:var(--selected)">Archi selezionati</span>
+      <span class="key" style="--key:var(--created)">Archi creati</span>
+    </div>
+    <section class="graphs" aria-label="Confronto fra gli stati">
+      <article class="graph">
+        <header><h2>Prima</h2><span id="before-meta" class="meta"></span></header>
+        <canvas id="before" role="img" aria-label="Grafo prima della mossa"></canvas>
+      </article>
+      <article class="graph">
+        <header><h2>Dopo</h2><span id="after-meta" class="meta"></span></header>
+        <canvas id="after" role="img" aria-label="Grafo dopo la mossa confermata"></canvas>
+      </article>
+    </section>
+    <div class="record" aria-live="polite">
+      <strong id="action"></strong>
+      <p class="note" id="detail"></p>
+    </div>
+    <details id="rejections" hidden>
+      <summary id="rejected-summary"></summary>
+      <ol id="rejected"></ol>
+    </details>
+  </main>
+
+  <script type="application/json" id="trace"><!-- TRACE_DATA --></script>
+  <script>
+    "use strict";
+    const raw = document.getElementById("trace").textContent;
+    const trace = JSON.parse(raw);
+    const byId = id => document.getElementById(id);
+    const palette = { ink: "#17243b", edge: "#8491a4", wave: "#175ac4", chosen: "#bc4019", created: "#127455" };
+    const kinds = { start: "Avvio dell’onda", single: "Fusione singola", double: "Fusione doppia", digon: "Eliminazione F2" };
+    const reasons = {
+      theta: "Theta raggiunto", no_admissible_move: "Sequenza bloccata", wave_eliminated: "Onda eliminata",
+      state_limit: "Limite di stati raggiunto", time_limit: "Limite di tempo raggiunto",
+      memory_limit: "Limite di memoria raggiunto", cut_disconnects: "La mossa disconnette il grafo",
+      cut_creates_bridge: "La mossa crea un ponte", loop: "La mossa crea un loop",
+      invalid_wave: "L’onda perde la parità", ambiguous_wave: "L’onda risultante è ambigua",
+      invalid_suppressed_vertices: "Vertici da sopprimere incompatibili"
+    };
+    const positions = new Map(trace.positions.map(([vertex, x, y]) => [vertex, [x, y]]));
+    const routes = new Map();
+    const paths = new Map();
+    const groups = new Map();
+    const ranks = new Map([...positions.keys()].map((vertex, rank) => [vertex, rank]));
+    const initial = trace.initial_state;
+    for (const [edge, u, v] of initial.edges) {
+      const key = [ranks.get(u), ranks.get(v)].sort((a, b) => a - b).join(",");
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push([edge, u, v]);
+    }
+    for (const group of groups.values()) {
+      group.forEach(([edge, u, v], i) => {
+        const a = positions.get(u);
+        const b = positions.get(v);
+        const offset = (i - (group.length - 1) / 2) * (ranks.get(u) < ranks.get(v) ? .22 : -.22);
+        routes.set(edge, [a, [(a[0] + b[0]) / 2 - (b[1] - a[1]) * offset,
+                             (a[1] + b[1]) / 2 + (b[0] - a[0]) * offset], b]);
+      });
+    }
+    for (const move of trace.moves) {
+      for (const [[edge], darts] of move.created_edges) {
+        paths.set(edge, darts);
+      }
+    }
+    const activeEdges = new Map(initial.edges.map(edge => [edge[0], edge]));
+    const activeFaces = initial.faces.slice();
+    let cursor = 0;
+
+    function stateAt(target) {
+      while (cursor !== target) {
+        const forward = cursor < target;
+        const move = trace.moves[forward ? cursor : cursor - 1];
+        const created = move.created_edges.map(([edge]) => edge);
+        for (const [edgeId] of (forward ? move.removed_edges : created)) activeEdges.delete(edgeId);
+        for (const edge of (forward ? created : move.removed_edges)) activeEdges.set(edge[0], edge);
+        const removed = forward ? move.removed_faces : move.added_faces;
+        const added = forward ? move.added_faces : move.removed_faces;
+        for (let i = removed.length - 1; i >= 0; i--) activeFaces.splice(removed[i][0], 1);
+        for (const [position, face] of added) activeFaces.splice(position, 0, face);
+        cursor += forward ? 1 : -1;
+      }
+      return {edges: [...activeEdges.values()], faces: activeFaces.slice(),
+              wave: cursor ? trace.moves[cursor - 1].wave_after : initial.wave};
+    }
+
+    function drawRoute(ctx, edge, project) {
+      const pending = [edge];
+      let first = true;
+      while (pending.length) {
+        const dart = pending.pop();
+        const id = Math.abs(dart);
+        if (paths.has(id)) {
+          const path = paths.get(id);
+          if (dart > 0) {
+            for (let i = path.length - 1; i >= 0; i--) pending.push(path[i]);
+          } else {
+            for (const part of path) pending.push(-part);
+          }
+        } else {
+          const points = routes.get(id);
+          for (let i = 0; i < points.length; i++) {
+            const point = project(points[dart > 0 ? i : points.length - i - 1]);
+            if (first) ctx.moveTo(...point);
+            else ctx.lineTo(...point);
+            first = false;
+          }
+        }
+      }
+    }
+
+    const initialPoints = [...positions.values()];
+    const bounds = initialPoints.reduce(([x1, y1, x2, y2], [x, y]) =>
+      [Math.min(x1, x), Math.min(y1, y), Math.max(x2, x), Math.max(y2, y)],
+      [Infinity, Infinity, -Infinity, -Infinity]);
+    let index = 0;
+    let rejection = null;
+
+    function draw(canvas, state, selected, newEdges) {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (!width || !height) return;
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(ratio, ratio);
+      const [x1, y1, x2, y2] = bounds;
+      const scale = Math.min((width - 72) / Math.max(x2 - x1, .1),
+                             (height - 72) / Math.max(y2 - y1, .1));
+      const project = ([x, y]) => [width / 2 + (x - (x1 + x2) / 2) * scale,
+                                   height / 2 - (y - (y1 + y2) / 2) * scale];
+      const wave = new Set((state.faces[state.wave] || []).map(Math.abs));
+      const vertices = new Set();
+      const layers = [[], [], []];
+      for (const [edge, u, v] of state.edges) {
+        const color = selected.has(edge) ? palette.chosen
+                    : newEdges.has(edge) ? palette.created
+                    : wave.has(edge) ? palette.wave : palette.edge;
+        layers[color === palette.edge ? 0 : color === palette.wave ? 1 : 2].push([edge, color]);
+        vertices.add(u);
+        vertices.add(v);
+      }
+      layers.forEach((layer, level) => {
+        for (const [edge, color] of layer) {
+          ctx.beginPath();
+          drawRoute(ctx, edge, project);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = level ? 3.2 : 1.25;
+          ctx.lineJoin = "round";
+          ctx.stroke();
+        }
+      });
+      const radius = vertices.size > 200 ? 2 : 4;
+      ctx.font = "12px system-ui";
+      for (const vertex of vertices) {
+        const [x, y] = project(positions.get(vertex));
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, 2 * Math.PI);
+        ctx.fillStyle = palette.ink;
+        ctx.fill();
+        if (vertices.size <= 65) ctx.fillText(String(vertex), x + 7, y - 5);
+      }
+    }
+
+    function panels() {
+      const move = trace.moves[index];
+      const before = stateAt(index);
+      const after = move ? stateAt(index + 1) : before;
+      draw(byId("before"), before, new Set((rejection || move)?.edges || []), new Set());
+      draw(byId("after"), after, new Set(), new Set((move?.created_edges || []).map(([[edge]]) => edge)));
+      for (const [id, state] of [["before", before], ["after", after]]) {
+        const wave = state.faces[state.wave];
+        byId(id + "-meta").textContent =
+          `${2 * state.edges.length / 3} V · ${state.edges.length} E · ${state.faces.length} F` +
+          (wave ? ` · onda F${wave.length}` : "");
+      }
+    }
+
+    function render() {
+      const move = trace.moves[index];
+      const rejected = trace.rejected.filter(event => event.step === index);
+      const filtered = (trace.filtered_rejections || []).filter(event => event.step === index);
+      const rejectedCount = rejected.length + filtered.reduce((sum, event) => sum + event.count, 0);
+      byId("step").value = index;
+      byId("count").textContent = `Stato ${index}/${trace.moves.length}`;
+      byId("prev").disabled = index === 0;
+      byId("next").disabled = !move;
+      byId("action").textContent = move ? kinds[move.kind] : reasons[trace.reason] || trace.reason;
+      byId("detail").textContent = move
+        ? `Archi #${move.edges.join(", #")} · Vertici soppressi ${move.vertices.join(", ")}` +
+          (move.event === "WAVE_ENDED_F2" ? " · Onda terminata con la F2" : "")
+        : "Stato finale della sequenza registrata.";
+      byId("rejections").hidden = !rejectedCount;
+      byId("rejected-summary").textContent = `Mosse scartate nello stato (${rejectedCount})`;
+      byId("rejected").replaceChildren(...filtered.map(event => {
+        const item = document.createElement("li");
+        item.textContent = `${event.count} fusioni singole filtrate · ${reasons[event.reason] || event.reason}`;
+        return item;
+      }), ...rejected.map(event => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = `${kinds[event.kind]} · #${event.edges.join(", #")} · ${reasons[event.reason] || event.reason}`;
+        button.setAttribute("aria-pressed", String(rejection === event));
+        button.addEventListener("click", () => {
+          rejection = rejection === event ? null : event;
+          for (const other of byId("rejected").querySelectorAll("button")) other.setAttribute("aria-pressed", "false");
+          button.setAttribute("aria-pressed", String(rejection === event));
+          panels();
+        });
+        item.append(button);
+        return item;
+      }));
+      panels();
+    }
+
+    function selectStep(value) {
+      index = Math.min(trace.moves.length, Math.max(0, value));
+      rejection = null;
+      render();
+    }
+
+    byId("outcome").textContent = `${reasons[trace.reason] || trace.reason} · ${trace.initial_vertices} → ${trace.reduced_vertices} vertici`;
+    const restoredMoves = trace.reconstruction_details.restored_moves ?? trace.reconstruction_details.restored_digons;
+    const taitStatus = {
+      SUCCESS: "Colorazione di Tait verificata sul grafo originale",
+      PARTIAL: `Colorazione di Tait parziale · Mosse ripristinate ${restoredMoves}/${trace.moves.length}`,
+      NOT_VERIFIED: "Colorazione di Tait del grafo originale da verificare"
+    };
+    byId("tait-outcome").textContent = taitStatus[trace.reconstruction];
+    byId("step").max = trace.moves.length;
+    byId("prev").addEventListener("click", () => selectStep(index - 1));
+    byId("next").addEventListener("click", () => selectStep(index + 1));
+    byId("step").addEventListener("input", event => selectStep(Number(event.target.value)));
+    byId("download").addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([raw], { type: "application/json" }));
+      link.download = "s9.report.json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 500);
+    });
+    const resize = new ResizeObserver(panels);
+    resize.observe(byId("before"));
+    resize.observe(byId("after"));
+    render();
+  </script>
+</body>
+</html>

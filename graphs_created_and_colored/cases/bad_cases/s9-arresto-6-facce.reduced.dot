@@ -1,0 +1,22 @@
+graph {
+    17 [color="orange"];
+    3 [color="gray"];
+    34 [color="gray"];
+    47 [color="gray"];
+    9 [color="orange"];
+    48 [color="gray"];
+    8 [color="gray"];
+    10 [color="gray"];
+    17 -- 3 [color="gray"];
+    17 -- 34 [color="gray"];
+    17 -- 8 [color="gray"];
+    3 -- 34 [color="red"];
+    3 -- 10 [color="green"];
+    34 -- 8 [color="green"];
+    47 -- 9 [color="gray"];
+    47 -- 48 [color="green"];
+    47 -- 10 [color="red"];
+    9 -- 48 [color="gray"];
+    9 -- 10 [color="gray"];
+    48 -- 8 [color="red"];
+}

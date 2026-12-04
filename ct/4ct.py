@@ -151,6 +151,8 @@ from ct_graph_utils import graph_set_edge_label
 from ct_graph_utils import graph_random_edge
 from ct_graph_utils import graph_edge_iterator
 from ct_graph_utils import is_graph_regular
+from even_face_wave import InvalidMove, reduce_to_theta, write_trace
+from even_face_wave_tait import reconstruct_tait
 
 from ct.converters.ct_create_random_maps_from_2v import PlanarGraphGenerator
 
@@ -2072,13 +2074,14 @@ def _s8_cycle_cover(face_index, tracked, merged):
     return None
 
 
-def from_graph_to_planar(the_graph):
+def from_graph_to_planar(the_graph, *, include_parallel=False):
     """
     Convert a graph to the planar representation.
 
     Parameters
     ----------
         the_graph: The graph to convert
+        include_parallel: Include digons for parallel copies in a bridgeless cubic graph
 
     Returns
     -------
@@ -2101,6 +2104,12 @@ def from_graph_to_planar(the_graph):
     # A full sort of all faces would make the algorithm faster later (maybe)
     temp_g_faces.sort(key=len)
     g_faces = [face for face in temp_g_faces]
+    if include_parallel:
+        # NetworkX embeds one edge per endpoint pair. Each additional
+        # parallel copy in a bridgeless cubic graph bounds a digon.
+        digons = [[(u, v), (v, u)] for u, v in nx.Graph(the_graph).edges()
+                  for _ in range(the_graph.number_of_edges(u, v) - 1)]
+        g_faces = digons + g_faces
 
     # Save the face representation for later executions (if needed)
     with open("debug/debug.previous_run.planar", 'w') as fp:
@@ -2160,7 +2169,8 @@ def create_from_random2(number_of_faces, shuffle_the_planar_representation):
     return the_graph, g_faces
 
 
-def create_from_random1(number_of_vertices_for_the_random_triangulation, shuffle_the_planar_representation):
+def create_from_random1(number_of_vertices_for_the_random_triangulation, shuffle_the_planar_representation,
+                        *, include_parallel=False):
     """
     Create a random planar graph from the dual of a random triangulation.
     Uses scipy.spatial.ConvexHull with points on a sphere for proper closed triangulation.
@@ -2169,6 +2179,7 @@ def create_from_random1(number_of_vertices_for_the_random_triangulation, shuffle
     ----------
         number_of_vertices_for_the_random_triangulation: The number of vertices to create the graph
         shuffle_the_planar_representation: Shuffle the planar representation of the map
+        include_parallel: Include parallel copies in the planar representation
 
     Returns
     -------
@@ -2222,7 +2233,7 @@ def create_from_random1(number_of_vertices_for_the_random_triangulation, shuffle
     the_graph = nx.read_edgelist("debug/debug.previous_run.edgelist", create_using=nx.MultiGraph(), nodetype=int)
 
     # Convert the graph to planar (faces representation)
-    g_faces = from_graph_to_planar(the_graph)
+    g_faces = from_graph_to_planar(the_graph, include_parallel=include_parallel)
 
     # Shuffle the planar representation of the map
     if shuffle_the_planar_representation:
@@ -2233,7 +2244,7 @@ def create_from_random1(number_of_vertices_for_the_random_triangulation, shuffle
     return the_graph, g_faces
 
 
-def create_from_edge_list(edgelist_filename, shuffle_the_planar_representation):
+def create_from_edge_list(edgelist_filename, shuffle_the_planar_representation, *, include_parallel=False):
     """
     Load the graph from the external edgelist file.
 
@@ -2241,6 +2252,7 @@ def create_from_edge_list(edgelist_filename, shuffle_the_planar_representation):
     ----------
         edgelist_filename: The edgelist file to upload
         shuffle_the_planar_representation: Shuffle the planar representation of the map
+        include_parallel: Include parallel copies in the planar representation
 
     Returns
     -------
@@ -2254,7 +2266,7 @@ def create_from_edge_list(edgelist_filename, shuffle_the_planar_representation):
     check_graph_planarity_3_regularity_no_loops(the_graph)
 
     # Convert the graph to planar (faces representation)
-    g_faces = from_graph_to_planar(the_graph)
+    g_faces = from_graph_to_planar(the_graph, include_parallel=include_parallel)
 
     # Shuffle the planar representation of the map
     if shuffle_the_planar_representation:
@@ -2740,14 +2752,14 @@ def restore_ariadne_step_s6(the_colored_graph, ariadne_step, kempe_search_limit=
         ariadne_case_any_face(the_colored_graph, ariadne_step, kempe_search_limit)
 
 
-def _s8_color_from_cycle_cover(graph, cover):
-    """Alternate red and green on each cycle and color the remaining matching blue."""
+def _s8_color_from_cycle_cover(graph, cover, *, other_edge_color='blue'):
+    """Alternate red and green on the selected cycles and color the remaining edges."""
     colored = nx.MultiGraph(graph)
-    nx.set_edge_attributes(colored, 'blue', 'color')
+    nx.set_edge_attributes(colored, other_edge_color, 'color')
     for face in cover:
         for index, (u, v) in enumerate(face):
             # An F2 uses both parallel edges, identified by their different keys.
-            key = next(key for key, data in colored[u][v].items() if data['color'] == 'blue')
+            key = next(key for key, data in colored[u][v].items() if data['color'] == other_edge_color)
             colored[u][v][key]['color'] = ('red', 'green')[index % 2]
     return colored
 
@@ -2944,7 +2956,7 @@ def init_f_distribution(g_faces):
 ######
 ######
 
-def main():
+def main(*, profiler=None):
 
     ###############
     # Read options:
@@ -2956,7 +2968,7 @@ def main():
     group_input.add_argument("-r2", "--random2", help="Random graph: subdivision of faces (directly planar)", type=int)
     group_input.add_argument("-e", "--edgelist", help="Load a .edgelist file (networkx)")
     group_input.add_argument("-p", "--planar", help="Load a planar embedding (json) of the graph G.faces() - Automatically saved at each run")
-    parser.add_argument("-o", "--output", help="Output prefix: saves .edgelist, .orig.dot, .dot and .colored.planar; appends .N for multiple executions. S8 saves .reduced.dot", required=False)
+    parser.add_argument("-o", "--output", help="Output prefix: saves .edgelist, .orig.dot, .dot and .colored.planar; appends .N for multiple executions. S8 and S9 save .reduced.dot; S9 also exports its trace", required=False)
     parser.add_argument("-o2", "--output2", help="Append each colored planar embedding as one JSON line to this output filename (extension required)", required=False)
     parser.add_argument("-c", "--choices", help="Sequence of the Fs to choose (2345, 2354, 2435, 2453, 2534, 2543)", type=int, default=2345, choices=[2345, 2354, 2435, 2453, 2534, 2543], required=False)
     parser.add_argument("-s", "--shuffle", help="Shuffle the list at the beginning. Most of the times it solves the infinite loop condition", action='store_true')
@@ -2971,11 +2983,20 @@ def main():
     group_selection.add_argument("-s3", "--selection3", help="Edge selection strategy 3: for F5 faces, select edge with one shared vertex with adjacent F5/F6", action='store_true', default=False)
     group_selection.add_argument("-s4", "--selection4", help="Edge selection strategy 4: unavoidable set — max neighbor for F2/F3/F4, F5 pairs with locality", action='store_true', default=False)
     group_selection.add_argument("-s5", "--selection5", help="Edge selection strategy 5: v17 positive corners with deterministic Kempe repair (no random switches)", action='store_true', default=False)
+    group_selection.add_argument("-s9", "--selection9", help="Experimental S9: even-face wave reduction to Theta with Tait reconstruction", action='store_true', default=False)
     group_selection.add_argument("-s8", "--selection8", help="Edge selection strategy 8: export each reduced graph in DOT at theta or when no move before structural fallback is available", action='store_true', default=False)
     group_selection.add_argument("-s7", "--selection7", help="Edge selection strategy 7: like S6 with no face-size limit and a parity lookahead that keeps an even face next to the merged face (study)", action='store_true', default=False)
     group_selection.add_argument("-s6", "--selection6", help="Edge selection strategy 6: grow an even principal face by merging it with adjacent even faces (reduced face at most F5); deterministic Kempe repair", action='store_true', default=False)
     parser.add_argument("--kempe-search-limit", type=int, default=10000,
                         help="S5-S7: maximum distinct colorings per Kempe repair (default: 10000); stops on exhaustion")
+    parser.add_argument("--s9-wave-mode", choices=("restart_wave", "strict_wave"), default="restart_wave",
+                        help="S9 action when normalization removes the wave")
+    parser.add_argument("--s9-max-states", type=int, help="S9 maximum number of states, including the input")
+    parser.add_argument("--s9-time-limit", type=float, help="S9 time limit in seconds")
+    parser.add_argument("--s9-memory-limit-mb", type=float, help="S9 traced Python memory limit in MiB")
+    parser.add_argument("--s9-full-rejections", action='store_true',
+                        help="S9 record every rejected candidate individually")
+    parser.add_argument("--profile", action="store_true", help="Enable cProfile for S9")
     args = parser.parse_args()
     if args.kempe_search_limit < 1:
         parser.error("--kempe-search-limit must be positive")
@@ -2986,6 +3007,9 @@ def main():
     output2_extension = os.path.splitext(args.output2)[1] if args.output2 is not None else None
     if args.output2 is not None and (not output2_extension or output2_extension == '.'):
         parser.error("-o2 requires a filename with an extension")
+
+    if profiler is not None and (args.profile or not args.selection9):
+        profiler.enable()
 
     # S1 is the default; S5 also selects deterministic reconstruction below.
     if args.selection1:
@@ -3006,7 +3030,7 @@ def main():
         selection_strategy = select_edge_to_remove_even_faces_restart_away
     else:
         selection_strategy = select_edge_to_remove_first_fit
-    strategy_name = next((name for name in ('s2', 's3', 's4', 's5', 's6', 's7', 's8')
+    strategy_name = next((name for name in ('s2', 's3', 's4', 's5', 's6', 's7', 's8', 's9')
                           if getattr(args, 'selection' + name[1])), 's1')
 
     # If using planar input, cap num_executions to the number of lines in the file
@@ -3039,20 +3063,27 @@ def main():
 
         # Create the graph
         if args.random1 is not None:
-            the_graph, g_faces = create_from_random1(args.random1, args.shuffle)
+            the_graph, g_faces = create_from_random1(args.random1, args.shuffle, include_parallel=args.selection9)
         elif args.random2 is not None:
             the_graph, g_faces = create_from_random2(args.random2, args.shuffle)
         elif args.edgelist is not None:  # edgelist - Load a graph stored in edgelist format
-            the_graph, g_faces = create_from_edge_list(args.edgelist, args.shuffle)
+            the_graph, g_faces = create_from_edge_list(args.edgelist, args.shuffle, include_parallel=args.selection9)
         elif args.planar is not None:  # Planar - Load a planar embedding of the graph (one line per execution)
             # Preserve input order for export before applying --shuffle.
             the_graph, g_faces = create_from_planar(args.planar, False, line_number=i_execution)
 
         original_faces = None
-        if not args.selection8 and (args.output is not None or args.output2 is not None):
+        if not (args.selection8 or args.selection9) and (args.output is not None or args.output2 is not None):
             original_faces = [face[:] for face in g_faces]
+        s9_face_order = None
         if args.planar is not None and args.shuffle:
-            shuffle(g_faces)
+            if args.selection9:
+                # Preserve the input face order for export, including repeated digons.
+                s9_face_order = list(range(len(g_faces)))
+                shuffle(s9_face_order)
+                g_faces = [g_faces[i] for i in s9_face_order]
+            else:
+                shuffle(g_faces)
 
         stats['time_GRAPH_CREATION_END'] = time.ctime()
         logger.info("------------------------------")
@@ -3108,6 +3139,64 @@ def main():
         logger.info("----------------------")
         logger.info("BEGIN: Reduction phase" + " (execution " + str(i_execution + 1) + ")")
         logger.info("----------------------")
+
+        if args.selection9:
+            if args.choices != 2345:
+                logger.warning("S9 uses embedding order and ignores --choices")
+            try:
+                result = reduce_to_theta(g_faces, wave_mode=args.s9_wave_mode, max_states=args.s9_max_states,
+                                         max_seconds=args.s9_time_limit, max_memory_mb=args.s9_memory_limit_mb,
+                                         full_rejections=args.s9_full_rejections)
+            except InvalidMove as error:
+                logger.error("S9 input embedding is invalid: %s", error)
+                raise SystemExit(1) from error
+            except ValueError as error:
+                parser.error(str(error))
+            output_prefix = args.output or 'debug/s9'
+            if remaining_executions > 1:
+                output_prefix = f'{output_prefix}.{i_execution + 1}'
+            wave_restarts = result.wave_restarts
+            restart_summary = f", first restart left {result.first_wave_restart_vertices} vertices" if wave_restarts else ""
+            first_f2 = result.first_wave_f2_vertices
+            f2_summary = ""
+            if first_f2 is not None:
+                terminal = " (Theta)" if first_f2 == 2 else ""
+                f2_summary = f", first wave F2 at {first_f2} vertices{terminal}"
+            logger.info("S9 %s (%s): %s -> %s vertices, %s moves, wave restarts=%s%s%s",
+                        result.status, result.reason, result.initial.vertex_count, result.final.vertex_count,
+                        len(result.moves), wave_restarts, restart_summary, f2_summary)
+            if result.event is not None:
+                logger.info("S9 %s", result.event)
+            reconstruction = reconstruct_tait(result)
+            logger.info("S9 Tait reconstruction: %s (%s/%s moves restored)",
+                        reconstruction['status'], reconstruction['restored_moves'], len(result.moves))
+            if reconstruction['next_move'] is not None:
+                logger.info("S9 stopped at inverse move %s (%s)", reconstruction['next_move'] + 1,
+                            reconstruction['blocked_reason'])
+            colored_outputs = []
+            try:
+                if reconstruction['status'] == 'SUCCESS' and (args.output is not None or args.output2 is not None):
+                    colors = dict(reconstruction['edge_colors'])
+                    colored_faces = result.initial.colored_faces(colors)
+                    if s9_face_order is not None:
+                        colored_faces = [face for _, face in sorted(zip(s9_face_order, colored_faces))]
+                    record = json.dumps(colored_faces) + '\n'
+                    if args.output is not None:
+                        export_graph(result.initial.graph(colors), output_prefix)
+                        colored_outputs.extend(f'{output_prefix}.{ext}' for ext in ('edgelist', 'orig.dot', 'dot'))
+                        colored_planar = f'{output_prefix}.colored.planar'
+                        with open(colored_planar, 'w', encoding='utf-8') as stream:
+                            stream.write(record)
+                        colored_outputs.append(colored_planar)
+                    if args.output2 is not None:
+                        with open(args.output2, 'a', encoding='utf-8') as stream:
+                            stream.write(record)
+                        colored_outputs.append(args.output2)
+            finally:
+                logger.info("S9: exporting the trace")
+                write_trace(result, output_prefix, reconstruction, colored_outputs=colored_outputs)
+                logger.info("S9 trace saved to %s.trace.html and %s.report.json", output_prefix, output_prefix)
+            continue
 
         # S6 study: keep the merged perimeters to measure them before each reinsertion
         uses_s6_rebuild = args.selection6 or args.selection7
@@ -3288,9 +3377,8 @@ if __name__ == '__main__':
 
     # Go
     profiler = cProfile.Profile()
-    profiler.enable()
-    main()
+    main(profiler=profiler)
     profiler.disable()
 
-    profiles_stats = pstats.Stats(profiler).sort_stats("cumulative")
-    profiles_stats.print_stats(30)
+    if profiler.getstats():
+        pstats.Stats(profiler).sort_stats("cumulative").print_stats(30)

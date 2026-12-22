@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">The Birkhoff diamond and its levels</title>
+  <desc id="description">Left: four pentagons around an edge, with six numbered outgoing edges. Right: a bar chart of the 183 possible colorings of the six outgoing edges by level. Level 0 has 96, level 1 has 27, level 2 has 12, level 3 has 24, level 4 has 18 and level 5 has 6.</desc>
+  <rect x="1" y="1" width="858" height="358" rx="14" fill="#ffffff" stroke="#cfdae3"/>
+  <path d="M177.5,136.2 183.4,97.4 226.6,97.4 232.5,136.2 205.0,151.2Z" fill="#fbd38d" stroke="#42566a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M205.0,151.2 205.0,178.8 177.5,193.8 149.2,165.0 177.5,136.2Z" fill="#fbd38d" stroke="#42566a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M232.5,136.2 260.8,165.0 232.5,193.8 205.0,178.8 205.0,151.2Z" fill="#fbd38d" stroke="#42566a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M205.0,178.8 232.5,193.8 226.6,232.6 183.4,232.6 177.5,193.8Z" fill="#fbd38d" stroke="#42566a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="226.6" y1="97.4" x2="243.5" y2="61.5" stroke="#42566a" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="260.8" y1="165.0" x2="307.9" y2="165.0" stroke="#42566a" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="226.6" y1="232.6" x2="243.5" y2="268.5" stroke="#42566a" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="183.4" y1="232.6" x2="166.5" y2="268.5" stroke="#42566a" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="149.2" y1="165.0" x2="102.1" y2="165.0" stroke="#42566a" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="183.4" y1="97.4" x2="166.5" y2="61.5" stroke="#42566a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="177.5" cy="136.2" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="183.4" cy="97.4" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="226.6" cy="97.4" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="232.5" cy="136.2" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="205.0" cy="151.2" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="205.0" cy="151.2" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="205.0" cy="178.8" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="177.5" cy="193.8" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="149.2" cy="165.0" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="177.5" cy="136.2" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="232.5" cy="136.2" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="260.8" cy="165.0" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="232.5" cy="193.8" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="205.0" cy="178.8" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="205.0" cy="151.2" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="205.0" cy="178.8" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="232.5" cy="193.8" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="226.6" cy="232.6" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="183.4" cy="232.6" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <circle cx="177.5" cy="193.8" r="3" fill="#42566a" stroke="none" stroke-width="1"/>
+  <text x="250.9" y="50.7" font-size="14" fill="#17283c" text-anchor="middle" font-weight="600">1</text>
+  <text x="328.6" y="170.0" font-size="14" fill="#17283c" text-anchor="middle" font-weight="600">2</text>
+  <text x="250.9" y="289.3" font-size="14" fill="#17283c" text-anchor="middle" font-weight="600">3</text>
+  <text x="159.1" y="289.3" font-size="14" fill="#17283c" text-anchor="middle" font-weight="600">4</text>
+  <text x="81.4" y="170.0" font-size="14" fill="#17283c" text-anchor="middle" font-weight="600">5</text>
+  <text x="159.1" y="50.7" font-size="14" fill="#17283c" text-anchor="middle" font-weight="600">6</text>
+  <text x="205.0" y="330.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">4 pentagons, 6 outgoing edges</text>
+  <text x="442.0" y="42.0" font-size="15" fill="#17283c" text-anchor="start" font-weight="600">Colorings of the outgoing edges, by level</text>
+  <line x1="442.0" y1="285.0" x2="810.0" y2="285.0" stroke="#c2c2c2" stroke-width="1" stroke-linecap="round"/>
+  <text x="436.0" y="289.0" font-size="12" fill="#5b6b7c" text-anchor="end" font-weight="400">0</text>
+  <line x1="442.0" y1="182.9" x2="810.0" y2="182.9" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+  <text x="436.0" y="186.9" font-size="12" fill="#5b6b7c" text-anchor="end" font-weight="400">50</text>
+  <line x1="442.0" y1="80.8" x2="810.0" y2="80.8" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+  <text x="436.0" y="84.8" font-size="12" fill="#5b6b7c" text-anchor="end" font-weight="400">100</text>
+  <path d="M468,285 v-192.1 q0,-4 4,-4 h16 q4,0 4,4 v192.1 z" fill="#257de0" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="480.0" y="81.9" font-size="13" fill="#17283c" text-anchor="middle" font-weight="600">96</text>
+  <text x="480.0" y="304.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">0</text>
+  <path d="M525,285 v-51.1 q0,-4 4,-4 h16 q4,0 4,4 v51.1 z" fill="#257de0" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="537.0" y="222.9" font-size="13" fill="#17283c" text-anchor="middle" font-weight="600">27</text>
+  <text x="537.0" y="304.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">1</text>
+  <path d="M582,285 v-20.5 q0,-4 4,-4 h16 q4,0 4,4 v20.5 z" fill="#257de0" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="594.0" y="253.5" font-size="13" fill="#17283c" text-anchor="middle" font-weight="600">12</text>
+  <text x="594.0" y="304.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">2</text>
+  <path d="M639,285 v-45.0 q0,-4 4,-4 h16 q4,0 4,4 v45.0 z" fill="#257de0" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="651.0" y="229.0" font-size="13" fill="#17283c" text-anchor="middle" font-weight="600">24</text>
+  <text x="651.0" y="304.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">3</text>
+  <path d="M696,285 v-32.8 q0,-4 4,-4 h16 q4,0 4,4 v32.8 z" fill="#257de0" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="708.0" y="241.2" font-size="13" fill="#17283c" text-anchor="middle" font-weight="600">18</text>
+  <text x="708.0" y="304.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">4</text>
+  <path d="M753,285 v-8.3 q0,-4 4,-4 h16 q4,0 4,4 v8.3 z" fill="#257de0" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="765.0" y="265.7" font-size="13" fill="#17283c" text-anchor="middle" font-weight="600">6</text>
+  <text x="765.0" y="304.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">5</text>
+  <text x="620.0" y="327.0" font-size="12.5" fill="#5b6b7c" text-anchor="middle" font-weight="400">level: rounds of switches that may be needed</text>
+</svg>

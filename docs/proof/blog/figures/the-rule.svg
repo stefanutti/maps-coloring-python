@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">How S11 chooses the next step</title>
+  <desc id="description">A decision chart. If the map is Theta, stop. If a face has fewer than five sides, merge it. Otherwise, if one of the 374 configurations occurs, delete a pentagon edge inside it. Otherwise take the open step of S10. Then repeat.</desc>
+  <rect x="1" y="1" width="878" height="468" rx="14" fill="#ffffff" stroke="#cfdae3"/>
+  <rect x="40" y="36" width="330" height="68" rx="10" fill="#ffffff" stroke="#8494a5" stroke-width="1.5"/>
+  <text x="205.0" y="65.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Does a face have</text>
+  <text x="205.0" y="85.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">fewer than 5 sides?</text>
+  <rect x="40" y="156" width="330" height="68" rx="10" fill="#ffffff" stroke="#8494a5" stroke-width="1.5"/>
+  <text x="205.0" y="185.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Does one of the 374</text>
+  <text x="205.0" y="205.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">configurations occur?</text>
+  <rect x="520" y="36" width="320" height="68" rx="10" fill="#e3f6ee" stroke="#58b893" stroke-width="1.5"/>
+  <text x="680.0" y="66.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Merge that face</text>
+  <text x="680.0" y="84.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">the way back is proven</text>
+  <rect x="520" y="156" width="320" height="68" rx="10" fill="#e3f6ee" stroke="#58b893" stroke-width="1.5"/>
+  <text x="680.0" y="186.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Even pentagon step inside it</text>
+  <text x="680.0" y="204.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">the way back is proven</text>
+  <rect x="520" y="276" width="320" height="68" rx="10" fill="#fff0d9" stroke="#e3a03c" stroke-width="1.5"/>
+  <text x="680.0" y="306.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Even pentagon step anywhere</text>
+  <text x="680.0" y="324.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">the way back is not guaranteed</text>
+  <line x1="370.0" y1="70.0" x2="512.0" y2="70.0" stroke="#8494a5" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M503.9,66.1 L512.0,70.0 L 503.9,73.9 L512.0,70.0" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="441.0" y="60.0" font-size="13.5" fill="#5b6b7c" text-anchor="middle" font-weight="400">yes</text>
+  <line x1="370.0" y1="190.0" x2="512.0" y2="190.0" stroke="#8494a5" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M503.9,186.1 L512.0,190.0 L 503.9,193.9 L512.0,190.0" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="441.0" y="180.0" font-size="13.5" fill="#5b6b7c" text-anchor="middle" font-weight="400">yes</text>
+  <line x1="205.0" y1="104.0" x2="205.0" y2="148.0" stroke="#8494a5" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M208.9,139.9 L205.0,148.0 L 201.1,139.9 L205.0,148.0" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="222.0" y="135.0" font-size="13.5" fill="#5b6b7c" text-anchor="start" font-weight="400">no</text>
+  <path d="M205,224 V300 Q205,310 215,310 H505" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="480.0" y1="310.0" x2="512.0" y2="310.0" stroke="#8494a5" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M503.9,306.1 L512.0,310.0 L 503.9,313.9 L512.0,310.0" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="222.0" y="255.0" font-size="13.5" fill="#5b6b7c" text-anchor="start" font-weight="400">no</text>
+  <line x1="40.0" y1="385.0" x2="840.0" y2="385.0" stroke="#e3e9ef" stroke-width="1" stroke-linecap="round"/>
+  <text x="440.0" y="425.0" font-size="14.5" fill="#17283c" text-anchor="middle" font-weight="400">Repeat until three faces are left. Each step lowers the number of faces, so the process ends.</text>
+</svg>

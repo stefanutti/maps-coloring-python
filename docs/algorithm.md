@@ -494,8 +494,9 @@ sono in [Even waves inside reducible configurations](proof/certified_even_waves-
 1. Sulle facce con meno di cinque lati segue S10.
 2. Altrimenti cerca lo stesso passo pari di S10 (F5 con una vicina dispari,
    oppure con una vicina pari e poi con una F6) dentro una delle 374
-   configurazioni di `reducible_configurations.txt`. Preferisce quella con
-   meno archi uscenti (l'anello, da 6 a 11), poi segue i criteri di S10.
+   configurazioni di `reducible_configurations.txt` o della loro immagine
+   speculare. Preferisce quella con meno archi uscenti (l'anello, da 6 a 11),
+   poi segue i criteri di S10.
 3. Se nessuna configurazione corrisponde, fa il passo aperto di S10. Lo segnala
    con un avviso e lo conta in `SELECT-S11-F5-OPEN`.
 
@@ -507,8 +508,10 @@ sempre in un numero limitato di giri, qualunque sia la colorazione. Non servono
 né la rotazione né lo scambio interno di S10.
 
 Se la traccia non ha passi aperti, la ricostruzione è garantita prima ancora di
-colorare: il report lo indica con `certified`. Non è dimostrato che ogni mappa
-abbia una traccia di questo tipo.
+colorare: il report lo indica con `certified`. Non tutte le mappe hanno una
+traccia di questo tipo: in `examples/planar/s11-open-step-192.planar`, con 192
+facce, non compare nessuna configurazione del catalogo e il primo passo è
+aperto. S11 la colora con l'inversa di S10, che però non è garantita.
 
 ### S7: catene pari senza limite di taglia (studio)
 

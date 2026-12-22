@@ -152,11 +152,13 @@ def reducibility_levels(configuration):
 
 @dataclass(frozen=True)
 class Pattern:
-    """A configuration read from one side of one of its pentagons.
+    """A configuration, or its mirror image, read from one side of one of its pentagons.
 
     Deleting that side, and then the hexagon's side if there is one, leaves an
     even face. Faces are numbered in the order in which the reading meets them,
-    starting with the pentagon and the neighbor across the side.
+    starting with the pentagon and the neighbor across the side. Offsets follow
+    the orientation of the map. The turn is 1 for the configuration as written
+    and -1 for its mirror image.
     """
     configuration: str
     turn: int
@@ -178,7 +180,7 @@ class Pattern:
             dart = self._side(faces, placed[i], offset)
             other = face_of[-dart]
             length = len(faces[other])
-            entry = other, (faces[other].index(-dart) - self.turn * back) % length
+            entry = other, (faces[other].index(-dart) - back) % length
             if target < len(placed):
                 if placed[target] != entry:
                     return None
@@ -193,7 +195,7 @@ class Pattern:
 
     def _side(self, faces, entry, offset):
         index, position = entry
-        return faces[index][(position + self.turn * offset) % len(faces[index])]
+        return faces[index][(position + offset) % len(faces[index])]
 
     def outgoing_vertices(self, faces, placed, darts):
         """Return the ends of the outgoing edges on the matched configuration, in cyclic order."""
@@ -201,7 +203,10 @@ class Pattern:
 
 
 def _read(configuration, faces, outgoing, start, side, turn):
-    """Read a configuration from one side of a pentagon; return None without an even step there."""
+    """Read a configuration, or its mirror image when turn is -1, from one side of a pentagon.
+
+    Return None without an even step there.
+    """
     order, number = [(start, side)], {start: 0}
     inside, outside = [], []
     for i, base in order:
@@ -245,7 +250,7 @@ def patterns():
                             pattern = _read(configuration, faces, outgoing, i, side, turn)
                             if pattern is not None:
                                 # A symmetric configuration has several equal readings.
-                                key = turn, pattern.lengths, pattern.inside
+                                key = pattern.lengths, pattern.inside
                                 by_length[pattern.lengths[1]].setdefault(key, pattern)
         result[ring] = {length: tuple(found.values()) for length, found in by_length.items()}
     return result

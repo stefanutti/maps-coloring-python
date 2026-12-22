@@ -83,7 +83,7 @@ attuali sono:
 | Area | Elementi principali |
 | --- | --- |
 | CLI e ciclo di esecuzione | `main()` |
-| Statistiche | `initialize_statistics()`, `print_stats()`, dizionario globale `stats`. Tutti i contatori esistono per ogni strategia; la stampa finale omette quelli delle strategie non in uso (`STRATEGY_STATS`, per prefisso: `CASE-F5-*` per S1–S5, `SELECT-S4-*`, `S5-*`/`SELECT-S5-*`, `SELECT-S6-*`, `REBUILD-*`/`EXACT-*`/`MEASURE-*` per S6, S7 e S8, che ne condividono ricostruzione e misura, `S7-*`/`SELECT-S7-*`, `S8-*`/`SELECT-S8-*`). Distribuzioni delle facce, casi F2/F3/F4, scambi casuali e tempi sono sempre stampati. |
+| Statistiche | `initialize_statistics()`, `print_stats()`, dizionario globale `stats`. Tutti i contatori esistono per ogni strategia; la stampa finale omette quelli delle strategie non in uso (`STRATEGY_STATS`, per prefisso: `CASE-F5-*` per S1–S5, `SELECT-S4-*`, `S5-*`/`SELECT-S5-*`, `SELECT-S6-*`, `REBUILD-*`/`EXACT-*`/`MEASURE-*` per S6, S7 e S8, che ne condividono ricostruzione e misura, `S7-*`/`SELECT-S7-*`, `S8-*`/`SELECT-S8-*`, `S10-*`/`SELECT-S10-*`, `S11-*`/`SELECT-S11-*`; casi F2/F3/F4 e scambi casuali per S1–S8). Distribuzioni delle facce e tempi sono sempre stampati. S9 non stampa le statistiche. |
 | Ricostruzione | `ariadne_case_f2()` ... `ariadne_case_f5()`, `ariadne_case_any_face()` (S6); `restore_ariadne_step()` (S1–S5) e `restore_ariadne_step_s6()` scelgono il gestore per ogni record |
 | Indici delle facce | `FaceIndex` e helper di aggiornamento |
 | Selezione | `select_edge_to_remove_*()`, `positive_corners()`, gli helper di parità S6/S7/S8 |
@@ -151,6 +151,32 @@ in `next_move`, la causa in `blocked_reason` e i colori per ID nello
 stato raggiunto in `edge_colors`. L'esportazione della mappa originale
 usa gli stessi ID per entrambe le direzioni di ogni arco. Il campo
 `colored_outputs` elenca i file colorati scritti dall'esecuzione corrente.
+
+`-s10` usa `even_face_wave_reducible.py` e condivide con S9 `WaveState`, le
+mosse, il report e il visualizzatore. `reduce_to_theta_reducible_first()`
+sceglie una fusione singola per volta: `start` indica quella che crea l'onda, e
+una fusione doppia è registrata come `single` seguita da `start`. L'onda chiusa
+per parità è rimossa dallo stato successivo della mossa precedente.
+`reconstruct_tait_reducible_first()` colora sul posto con `TaitState` e
+restituisce gli stessi campi di S9, più `rules`: il numero di applicazioni di
+ogni regola inversa, la rotazione più lunga (`longest_rotation`) e il numero
+massimo di giri su un diamante (`longest_diamond`). `diamond_levels()`
+ricalcola a ogni esecuzione la tabella che certifica il diamante.
+Le opzioni `--s9-*` non hanno effetto su S10 e S11.
+La riduzione aggiorna i contatori `SELECT-S10-*` e `S10-MAX-FACE` del
+dizionario `stats` ricevuto; `main()` copia `rules` in `S10-REBUILD-*`.
+
+`-s11` usa `even_face_wave_certified.py`, che riprende da S10 le facce corte, il
+passo di riserva e `TaitState`. `reducible_configurations.py` legge il catalogo
+da `reducible_configurations.txt`, prepara tutte le letture di ogni
+configurazione a partire da un lato di una F5 (`patterns()`) e calcola la
+tabella dei livelli di quelle usate (`reducibility_levels()`).
+`reduce_to_theta_certified()` restituisce un `CertifiedResult`: aggiunge a
+`Result` un `Certificate` per ogni passo garantito, all'indice della sua ultima
+fusione, e `open_steps`, gli indici dei passi di riserva.
+`reconstruct_tait_certified()` aggiunge al report `certified` e `open_steps`, con
+i passi numerati da 1. In `main()` la tabella `REDUCIBLE_FIRST` associa a `s10` e
+`s11` le rispettive funzioni di riduzione e ricostruzione.
 
 `KempeSearchExhausted` segnala solo l'esaurimento della ricerca di colorazione:
 2.000 tentativi casuali F5 per S1–S4, budget o classe di Kempe esauriti per S5, budget esaurito per S6

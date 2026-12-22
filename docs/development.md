@@ -75,7 +75,7 @@ uv run --python ../.venv/bin/python python 4ct.py \
 uv run --python ../.venv/bin/python python 4ct.py -e path/to/map.edgelist
 ```
 
-Le strategie si selezionano da `-s1` a `-s9`. S1 è il default:
+Le strategie si selezionano da `-s1` a `-s11`. S1 è il default:
 
 ```bash
 uv run --python ../.venv/bin/python python 4ct.py \
@@ -86,13 +86,13 @@ Opzioni utili:
 
 | Opzione | Effetto |
 | --- | --- |
-| `-o NAME` | S8 salva `NAME.reduced.dot`. S9 salva il DOT e la traccia in JSON, CSV e HTML. Una ricostruzione riuscita esporta `NAME.edgelist`, `NAME.orig.dot`, `NAME.dot` e `NAME.colored.planar`. Con più esecuzioni aggiunge `.N` al prefisso. |
+| `-o NAME` | S8 salva `NAME.reduced.dot`. S9, S10 e S11 salvano il DOT e la traccia in JSON, CSV e HTML. Una ricostruzione riuscita esporta `NAME.edgelist`, `NAME.orig.dot`, `NAME.dot` e `NAME.colored.planar`. Con più esecuzioni aggiunge `.N` al prefisso. |
 | `-o2 FILE` | Aggiunge la rappresentazione planare colorata di ogni mappa riuscita come nuova riga JSON in `FILE`; il nome deve includere un'estensione. |
 | `-c 2345` | Imposta la priorità delle facce per S1/S2/S3. |
 | `-s` | Mescola inizialmente la lista delle facce. |
 | `-n N` | Ripete N volte gli input casuali o edgelist. |
 | `--skip N` / `-skip N` | Salta le prime N righe fisiche del file `.planar` (default 0). |
-| `-s1` ... `-s9` | Sceglie la strategia di selezione. |
+| `-s1` ... `-s11` | Sceglie la strategia di selezione. |
 | `--kempe-search-limit N` | Limita a N colorazioni distinte ciascuna ricerca di Kempe con S5, S6 o S7 (default 10000). |
 | `--continue-on-error` | Nei file `.planar` con più mappe, passa alla successiva se la ricerca Kempe fallisce; gli errori inattesi restano fatali. |
 
@@ -137,6 +137,63 @@ I limiti facoltativi della riduzione sono `--s9-max-states N`, contando l'input,
 allocazioni Python trattenute durante la riduzione. Un limite raggiunto
 produce `UNKNOWN`. `STALLED` indica un blocco della sequenza corrente.
 Il batch prosegue con la mappa seguente dopo ciascun esito strutturale.
+
+S10 si esegue allo stesso modo e produce gli stessi file, con prefisso
+predefinito `debug/s10`. Accetta `--profile`, ma ignora le opzioni `--s9-*`:
+
+```bash
+uv run --python ../.venv/bin/python python 4ct.py -s10 -p examples/planar/waterworld-3.planar -o debug/waterworld-s10
+```
+
+S10 scrive a livello `INFO` una riga per ogni fusione e, dopo l'esportazione,
+le statistiche della mappa:
+
+```text
+S10 step 1: SELECT-S10-F5-ODD edge (35, 36) (case: 5, 7 -> 8, faces left: 26)
+```
+
+La riga riporta la regola usata, l'arco eliminato, le lunghezze delle due facce
+e della faccia unita, e le facce rimaste. Le regole sono `F2`, `F3`, `F4`,
+`DIAMOND` (centro di un diamante), `F5-ODD` (F5 con una vicina dispari) e la
+coppia `F5-EVEN`, `F5-HEXAGON` (F5 con una vicina pari, poi la F6). Nelle
+statistiche `SELECT-S10-*` conta le fusioni per regola, `S10-MAX-FACE` è la
+faccia unita più lunga e `S10-REBUILD-*` conta le regole inverse.
+
+Per confrontare S9 e S10 sulle stesse mappe:
+
+```bash
+uv run --python ../.venv/bin/python python experiments/reducible_first_study.py compare r1:60:1-20 r2:60:1-20 examples/planar/waterworld-8.planar --cross
+```
+
+`r1:PUNTI:SEME` e `r2:FACCE:SEME` generano mappe casuali; `PERCORSO:RIGA`
+legge una mappa di un file `.planar`. Gli altri comandi dello studio sono in
+[Reducible-first even waves](proof/reducible_first_even_waves-v1.md).
+
+S11 si usa come S10, con prefisso predefinito `debug/s11`:
+
+```bash
+uv run --python ../.venv/bin/python python 4ct.py -s11 -p examples/planar/s10-inner-switch-27.planar -o debug/s11
+```
+
+Per ogni passo su una F5 il log riporta anche la configurazione usata, con le
+lunghezze delle sue facce:
+
+```text
+S11 step 1: SELECT-S11-RING-7 edge (29, 30) (case: 5, 5 -> 6, configuration: 5-5-5-6, faces left: 26)
+S11 certificate: every step has a proven inverse, so the reconstruction cannot stop
+```
+
+Nelle statistiche `SELECT-S11-RING-N` conta i passi garantiti per numero di archi
+uscenti, `SELECT-S11-F5-HEXAGON` le seconde fusioni e `SELECT-S11-F5-OPEN` i passi
+senza garanzia. Per contare i passi senza garanzia su più mappe, o per
+enumerare di nuovo il catalogo:
+
+```bash
+uv run --python ../.venv/bin/python python experiments/certified_waves_study.py coverage r1:150:1-20 ico:4:2
+uv run --python ../.venv/bin/python python experiments/certified_waves_study.py catalogue --ring 10
+```
+
+`ico:M:N` genera una mappa con dodici F5 lontane fra loro e, per il resto, solo F6.
 
 Con `-o test` e una sola esecuzione vengono salvati `test.edgelist`,
 `test.orig.dot`, `test.dot` e `test.colored.planar`. Con più mappe nel `.planar` o più ripetizioni

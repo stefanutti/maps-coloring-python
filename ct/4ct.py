@@ -152,6 +152,8 @@ from ct_graph_utils import graph_random_edge
 from ct_graph_utils import graph_edge_iterator
 from ct_graph_utils import is_graph_regular
 from even_face_wave import InvalidMove, reduce_to_theta, write_trace
+from even_face_wave_certified import reconstruct_tait_certified, reduce_to_theta_certified
+from even_face_wave_reducible import reconstruct_tait_reducible_first, reduce_to_theta_reducible_first
 from even_face_wave_tait import reconstruct_tait
 
 from ct.converters.ct_create_random_maps_from_2v import PlanarGraphGenerator
@@ -267,6 +269,21 @@ def initialize_statistics():
                 'S7-BREAK-PRINCIPAL-GONE', 'S7-BREAK-ODD-PRINCIPAL', 'S7-BREAK-NO-EVEN-NEIGHBOR',
                 'S7-BREAK-BRIDGE', 'S7-BREAK-NO-DURABLE-EVEN', 'S7-MAX-CHAIN', 'S7-MAX-PRINCIPAL'):
         stats[key] = 0
+    for key in ('SELECT-S10-F2', 'SELECT-S10-F3', 'SELECT-S10-F4', 'SELECT-S10-DIAMOND', 'SELECT-S10-F5-ODD',
+                'SELECT-S10-F5-EVEN', 'SELECT-S10-F5-HEXAGON', 'S10-MAX-FACE',
+                'S10-REBUILD-DIGON-DIRECT', 'S10-REBUILD-TRIANGLE-DIRECT', 'S10-REBUILD-QUADRILATERAL-DIRECT',
+                'S10-REBUILD-QUADRILATERAL-ONE-SWITCH', 'S10-REBUILD-PENTAGON-DIRECT', 'S10-REBUILD-PENTAGON-DIAMOND',
+                'S10-REBUILD-PENTAGON-ROTATION', 'S10-REBUILD-PENTAGON-INNER-SWITCH', 'S10-REBUILD-LONGEST-DIAMOND',
+                'S10-REBUILD-LONGEST-ROTATION'):
+        stats[key] = 0
+    for key in ('SELECT-S11-F2', 'SELECT-S11-F3', 'SELECT-S11-F4', 'SELECT-S11-RING-6', 'SELECT-S11-RING-7',
+                'SELECT-S11-RING-8', 'SELECT-S11-RING-9', 'SELECT-S11-RING-10', 'SELECT-S11-RING-11',
+                'SELECT-S11-F5-OPEN', 'SELECT-S11-F5-HEXAGON', 'S11-MAX-FACE',
+                'S11-REBUILD-DIGON-DIRECT', 'S11-REBUILD-TRIANGLE-DIRECT', 'S11-REBUILD-QUADRILATERAL-DIRECT',
+                'S11-REBUILD-QUADRILATERAL-ONE-SWITCH', 'S11-REBUILD-CONFIGURATION', 'S11-REBUILD-PENTAGON-DIRECT',
+                'S11-REBUILD-PENTAGON-ROTATION', 'S11-REBUILD-PENTAGON-INNER-SWITCH',
+                'S11-REBUILD-LONGEST-CONFIGURATION', 'S11-REBUILD-LONGEST-ROTATION'):
+        stats[key] = 0
     stats['EXACT-MAX-VERTICES'] = 0
 
     stats['TOTAL_RANDOM_KEMPE_SWITCHES'] = 0
@@ -283,10 +300,17 @@ def initialize_statistics():
 
 
 # Statistics that only make sense for some strategies: name prefix -> strategies that update them.
-# Statistics with any other prefix (face distributions, F2/F3/F4 cases, random switches, times)
-# are printed for every strategy. REBUILD-*, EXACT-* and MEASURE-* belong to the reconstruction
+# Statistics with any other prefix (face distributions, times) are printed for every strategy.
+# The F2/F3/F4 cases and the random switches belong to the reconstruction along Ariadne's thread,
+# which S10 and S11 do not use. REBUILD-*, EXACT-* and MEASURE-* belong to the reconstruction
 # (restore_ariadne_step_s6) and the perimeter measurement shared by S6, S7 and S8.
+ARIADNE_STRATEGIES = ('s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8')
 STRATEGY_STATS = {
+    'CASE-F2-': ARIADNE_STRATEGIES,
+    'CASE-F3-': ARIADNE_STRATEGIES,
+    'CASE-F4-': ARIADNE_STRATEGIES,
+    'TOTAL_RANDOM_': ARIADNE_STRATEGIES,
+    'MAX_RANDOM_': ARIADNE_STRATEGIES,
     'CASE-F5-': ('s1', 's2', 's3', 's4', 's5'),
     'SELECT-S4-': ('s4',),
     'SELECT-S5-': ('s5',),
@@ -299,6 +323,16 @@ STRATEGY_STATS = {
     'SELECT-S8-': ('s8',),
     'S7-': ('s7',),
     'S8-': ('s8',),
+    'SELECT-S10-': ('s10',),
+    'S10-': ('s10',),
+    'SELECT-S11-': ('s11',),
+    'S11-': ('s11',),
+}
+
+# Strategies that delete only edges on faces of length at most five: reduction and Tait reconstruction.
+REDUCIBLE_FIRST = {
+    's10': (reduce_to_theta_reducible_first, reconstruct_tait_reducible_first),
+    's11': (reduce_to_theta_certified, reconstruct_tait_certified),
 }
 
 
@@ -308,7 +342,7 @@ def print_stats(strategy=None):
 
     Parameters
     ----------
-        strategy: 's1' ... 's8'. Statistics of other strategies (STRATEGY_STATS)
+        strategy: 's1' ... 's11'. Statistics of other strategies (STRATEGY_STATS)
             are omitted; None prints everything
     """
 
@@ -2983,6 +3017,8 @@ def main(*, profiler=None):
     group_selection.add_argument("-s3", "--selection3", help="Edge selection strategy 3: for F5 faces, select edge with one shared vertex with adjacent F5/F6", action='store_true', default=False)
     group_selection.add_argument("-s4", "--selection4", help="Edge selection strategy 4: unavoidable set — max neighbor for F2/F3/F4, F5 pairs with locality", action='store_true', default=False)
     group_selection.add_argument("-s5", "--selection5", help="Edge selection strategy 5: v17 positive corners with deterministic Kempe repair (no random switches)", action='store_true', default=False)
+    group_selection.add_argument("-s11", "--selection11", help="Experimental S11: even-face waves inside D-reducible configurations with Tait reconstruction", action='store_true', default=False)
+    group_selection.add_argument("-s10", "--selection10", help="Experimental S10: reducible-first even-face waves with Tait reconstruction", action='store_true', default=False)
     group_selection.add_argument("-s9", "--selection9", help="Experimental S9: even-face wave reduction to Theta with Tait reconstruction", action='store_true', default=False)
     group_selection.add_argument("-s8", "--selection8", help="Edge selection strategy 8: export each reduced graph in DOT at theta or when no move before structural fallback is available", action='store_true', default=False)
     group_selection.add_argument("-s7", "--selection7", help="Edge selection strategy 7: like S6 with no face-size limit and a parity lookahead that keeps an even face next to the merged face (study)", action='store_true', default=False)
@@ -2996,7 +3032,7 @@ def main(*, profiler=None):
     parser.add_argument("--s9-memory-limit-mb", type=float, help="S9 traced Python memory limit in MiB")
     parser.add_argument("--s9-full-rejections", action='store_true',
                         help="S9 record every rejected candidate individually")
-    parser.add_argument("--profile", action="store_true", help="Enable cProfile for S9")
+    parser.add_argument("--profile", action="store_true", help="Enable cProfile for S9, S10 and S11")
     args = parser.parse_args()
     if args.kempe_search_limit < 1:
         parser.error("--kempe-search-limit must be positive")
@@ -3008,7 +3044,8 @@ def main(*, profiler=None):
     if args.output2 is not None and (not output2_extension or output2_extension == '.'):
         parser.error("-o2 requires a filename with an extension")
 
-    if profiler is not None and (args.profile or not args.selection9):
+    uses_even_face_wave = args.selection9 or args.selection10 or args.selection11
+    if profiler is not None and (args.profile or not uses_even_face_wave):
         profiler.enable()
 
     # S1 is the default; S5 also selects deterministic reconstruction below.
@@ -3030,8 +3067,9 @@ def main(*, profiler=None):
         selection_strategy = select_edge_to_remove_even_faces_restart_away
     else:
         selection_strategy = select_edge_to_remove_first_fit
-    strategy_name = next((name for name in ('s2', 's3', 's4', 's5', 's6', 's7', 's8', 's9')
-                          if getattr(args, 'selection' + name[1])), 's1')
+    strategy_name = next((name for name in ('s2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11')
+                          if getattr(args, 'selection' + name[1:])), 's1')
+    reduce_first, reconstruct_first = REDUCIBLE_FIRST.get(strategy_name, (None, None))
 
     # If using planar input, cap num_executions to the number of lines in the file
     num_executions = args.num_executions
@@ -3063,21 +3101,21 @@ def main(*, profiler=None):
 
         # Create the graph
         if args.random1 is not None:
-            the_graph, g_faces = create_from_random1(args.random1, args.shuffle, include_parallel=args.selection9)
+            the_graph, g_faces = create_from_random1(args.random1, args.shuffle, include_parallel=uses_even_face_wave)
         elif args.random2 is not None:
             the_graph, g_faces = create_from_random2(args.random2, args.shuffle)
         elif args.edgelist is not None:  # edgelist - Load a graph stored in edgelist format
-            the_graph, g_faces = create_from_edge_list(args.edgelist, args.shuffle, include_parallel=args.selection9)
+            the_graph, g_faces = create_from_edge_list(args.edgelist, args.shuffle, include_parallel=uses_even_face_wave)
         elif args.planar is not None:  # Planar - Load a planar embedding of the graph (one line per execution)
             # Preserve input order for export before applying --shuffle.
             the_graph, g_faces = create_from_planar(args.planar, False, line_number=i_execution)
 
         original_faces = None
-        if not (args.selection8 or args.selection9) and (args.output is not None or args.output2 is not None):
+        if not (args.selection8 or uses_even_face_wave) and (args.output is not None or args.output2 is not None):
             original_faces = [face[:] for face in g_faces]
         s9_face_order = None
         if args.planar is not None and args.shuffle:
-            if args.selection9:
+            if uses_even_face_wave:
                 # Preserve the input face order for export, including repeated digons.
                 s9_face_order = list(range(len(g_faces)))
                 shuffle(s9_face_order)
@@ -3140,19 +3178,25 @@ def main(*, profiler=None):
         logger.info("BEGIN: Reduction phase" + " (execution " + str(i_execution + 1) + ")")
         logger.info("----------------------")
 
-        if args.selection9:
+        if uses_even_face_wave:
+            label = strategy_name.upper()
             if args.choices != 2345:
-                logger.warning("S9 uses embedding order and ignores --choices")
+                logger.warning("%s uses embedding order and ignores --choices", label)
             try:
-                result = reduce_to_theta(g_faces, wave_mode=args.s9_wave_mode, max_states=args.s9_max_states,
-                                         max_seconds=args.s9_time_limit, max_memory_mb=args.s9_memory_limit_mb,
-                                         full_rejections=args.s9_full_rejections)
+                if reduce_first is not None:
+                    stats['time_ELABORATION_BEGIN'] = time.ctime()
+                    stats['time_ELABORATION'] = datetime.datetime.now()
+                    result = reduce_first(g_faces, stats)
+                else:
+                    result = reduce_to_theta(g_faces, wave_mode=args.s9_wave_mode, max_states=args.s9_max_states,
+                                             max_seconds=args.s9_time_limit, max_memory_mb=args.s9_memory_limit_mb,
+                                             full_rejections=args.s9_full_rejections)
             except InvalidMove as error:
-                logger.error("S9 input embedding is invalid: %s", error)
+                logger.error("%s input embedding is invalid: %s", label, error)
                 raise SystemExit(1) from error
             except ValueError as error:
                 parser.error(str(error))
-            output_prefix = args.output or 'debug/s9'
+            output_prefix = args.output or f'debug/{strategy_name}'
             if remaining_executions > 1:
                 output_prefix = f'{output_prefix}.{i_execution + 1}'
             wave_restarts = result.wave_restarts
@@ -3162,17 +3206,23 @@ def main(*, profiler=None):
             if first_f2 is not None:
                 terminal = " (Theta)" if first_f2 == 2 else ""
                 f2_summary = f", first wave F2 at {first_f2} vertices{terminal}"
-            logger.info("S9 %s (%s): %s -> %s vertices, %s moves, wave restarts=%s%s%s",
-                        result.status, result.reason, result.initial.vertex_count, result.final.vertex_count,
+            logger.info("%s %s (%s): %s -> %s vertices, %s moves, wave restarts=%s%s%s",
+                        label, result.status, result.reason, result.initial.vertex_count, result.final.vertex_count,
                         len(result.moves), wave_restarts, restart_summary, f2_summary)
             if result.event is not None:
-                logger.info("S9 %s", result.event)
-            reconstruction = reconstruct_tait(result)
-            logger.info("S9 Tait reconstruction: %s (%s/%s moves restored)",
-                        reconstruction['status'], reconstruction['restored_moves'], len(result.moves))
+                logger.info("%s %s", label, result.event)
+            reconstruction = (reconstruct_first or reconstruct_tait)(result)
+            logger.info("%s Tait reconstruction: %s (%s/%s moves restored)",
+                        label, reconstruction['status'], reconstruction['restored_moves'], len(result.moves))
             if reconstruction['next_move'] is not None:
-                logger.info("S9 stopped at inverse move %s (%s)", reconstruction['next_move'] + 1,
+                logger.info("%s stopped at inverse move %s (%s)", label, reconstruction['next_move'] + 1,
                             reconstruction['blocked_reason'])
+            if reduce_first is not None:
+                stats['time_ELABORATION_END'] = time.ctime()
+                stats['time_ELABORATION'] = (datetime.datetime.now() - stats['time_ELABORATION']).seconds
+                stats['F#'] = dict(sorted(collections.Counter(map(len, result.final.g_faces)).items()))
+                stats.update((f"{label}-REBUILD-{rule.upper().replace('_', '-')}", count)
+                             for rule, count in reconstruction['rules'].items())
             colored_outputs = []
             try:
                 if reconstruction['status'] == 'SUCCESS' and (args.output is not None or args.output2 is not None):
@@ -3193,9 +3243,11 @@ def main(*, profiler=None):
                             stream.write(record)
                         colored_outputs.append(args.output2)
             finally:
-                logger.info("S9: exporting the trace")
+                logger.info("%s: exporting the trace", label)
                 write_trace(result, output_prefix, reconstruction, colored_outputs=colored_outputs)
-                logger.info("S9 trace saved to %s.trace.html and %s.report.json", output_prefix, output_prefix)
+                logger.info("%s trace saved to %s.trace.html and %s.report.json", label, output_prefix, output_prefix)
+            if reduce_first is not None:
+                print_stats(strategy_name)
             continue
 
         # S6 study: keep the merged perimeters to measure them before each reinsertion

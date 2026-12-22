@@ -121,6 +121,8 @@ Tutte le strategie restituiscono la stessa tupla:
 | `-s7` | `select_edge_to_remove_even_ring` | Studio: come S6 ma senza limite di taglia, con una scelta che garantisce una faccia pari accanto alla faccia unita; usa la ricostruzione di S6. |
 | `-s8` | `select_edge_to_remove_even_faces_restart_away` | Completa le fusioni pari ammissibili, senza limite di taglia, prima di ripartire lontano dal perimetro della faccia principale. Usa la ricostruzione di S6. |
 | `-s9` | `even_face_wave.reduce_to_theta` | Riduce a Theta con fusioni singole o doppie e applica le regole inverse di colorazione della dimostrazione v4. |
+| `-s10` | `even_face_wave_reducible.reduce_to_theta_reducible_first` | Riduce a Theta eliminando solo archi di facce con al massimo cinque lati; dà la precedenza alle configurazioni con un'inversa dimostrata. |
+| `-s11` | `even_face_wave_certified.reduce_to_theta_certified` | Come S10, ma elimina i lati delle F5 dentro una configurazione D-riducibile di un catalogo; usa il passo aperto di S10 solo se non ne trova. |
 
 Per S1, S2 e S3, `--choices` stabilisce la priorità tra F3, F4 e F5, con F2
 sempre per prima. Sono accettate le permutazioni `2345`, `2354`, `2435`,
@@ -448,6 +450,65 @@ mossa, oppure `NOT_VERIFIED` se non è stato completato alcun passo
 inverso. Il report indica la prima mossa senza un'inversione disponibile
 e conserva i colori verificati sullo stato raggiunto. La ricostruzione
 generale lungo una traccia adatta rimane il problema aperto di v4.
+
+### S10: prima le configurazioni riducibili
+
+S10 riprende gli stati e la traccia di S9, ma cambia la scelta degli archi
+per completare più spesso la ricostruzione. Dimostrazioni, misure e limiti
+sono in [Reducible-first even waves](proof/reducible_first_even_waves-v1.md).
+
+1. Se esiste una faccia con meno di cinque lati, prende la più corta ed
+   elimina un suo arco che non appartiene a un taglio di due archi. Su una F4
+   sceglie la coppia di facce laterali con la faccia più corta, poi quella con
+   la somma minore. Queste fusioni si invertono per ogni colorazione.
+2. Altrimenti avvia un'onda da una F5 e termina con una faccia pari:
+   - fonde la F5 con una vicina dispari;
+   - oppure la fonde con una vicina pari `N` e poi assorbe una F6 che tocca
+     entrambe nello stesso vertice.
+
+   Preferisce l'arco centrale di un diamante di Birkhoff (quattro F5 attorno a
+   un arco), poi la somma minore delle due facce laterali, poi la `N` più
+   lunga. Un tale passo esiste sempre quando tutte le facce hanno almeno
+   cinque lati.
+3. Se una fusione su una faccia corta rende dispari l'onda, S10 la chiude. Il
+   passo pentagonale successivo ne avvia un'altra.
+
+La scelta dipende solo dalle lunghezze e dalle adiacenze delle facce. I
+pareggi seguono l'ordine dei vertici nell'input, quindi la stessa mappa scritta
+in un altro ordine può produrre una traccia diversa.
+
+L'inversa prova prima lo scambio diretto. Su una F4 può servire lo scambio di
+un intero ciclo di Kempe. Il diamante si ricolora sempre in al massimo cinque
+giri di scambi esterni. Per le altre F5 S10 ruota i due colori singoli attorno
+al pentagono: la rotazione si sblocca oppure torna esattamente alla colorazione
+iniziale. Nel secondo caso prova, da ogni colorazione dell'orbita, lo scambio di
+un ciclo bicolore che non raggiunge il pentagono. Se nessuno scambio funziona,
+la ricostruzione termina con `PARTIAL` o `NOT_VERIFIED` e il motivo
+`closed_kempe_rotation`. Non è dimostrato che questo caso sia impossibile.
+
+### S11: onde dentro configurazioni D-riducibili
+
+S11 evita il punto in cui S10 può fermarsi. Dimostrazioni, catalogo e misure
+sono in [Even waves inside reducible configurations](proof/certified_even_waves-v1.md).
+
+1. Sulle facce con meno di cinque lati segue S10.
+2. Altrimenti cerca lo stesso passo pari di S10 (F5 con una vicina dispari,
+   oppure con una vicina pari e poi con una F6) dentro una delle 374
+   configurazioni di `reducible_configurations.txt`. Preferisce quella con
+   meno archi uscenti (l'anello, da 6 a 11), poi segue i criteri di S10.
+3. Se nessuna configurazione corrisponde, fa il passo aperto di S10. Lo segnala
+   con un avviso e lo conta in `SELECT-S11-F5-OPEN`.
+
+L'inversa di un passo del punto 2 ripristina insieme le sue fusioni, toglie i
+colori di tutta la configurazione e legge quelli degli archi uscenti. Scambia
+poi catene di Kempe esterne finché i colori si estendono all'interno. Una
+tabella di livelli, ricalcolata a ogni esecuzione, dimostra che ci riesce
+sempre in un numero limitato di giri, qualunque sia la colorazione. Non servono
+né la rotazione né lo scambio interno di S10.
+
+Se la traccia non ha passi aperti, la ricostruzione è garantita prima ancora di
+colorare: il report lo indica con `certified`. Non è dimostrato che ogni mappa
+abbia una traccia di questo tipo.
 
 ### S7: catene pari senza limite di taglia (studio)
 

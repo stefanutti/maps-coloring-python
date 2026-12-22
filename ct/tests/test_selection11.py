@@ -29,7 +29,7 @@ def reflected(faces):
 
 CASES = {**MAPS,
          'random 500': lambda: load_map('r1:500:24'),
-         'isolated pentagons': lambda: icosahedral_map(2, 1),
+         'isolated pentagons': lambda: icosahedral_map(3, 0),
          'inner switch 27 reflected': lambda: reflected(MAPS['inner switch 27']())}
 
 
@@ -144,12 +144,31 @@ def test_s11_avoids_the_inner_switch_and_falls_back_on_s10_without_a_catalogue(m
 
 
 def test_isolated_pentagons_need_a_larger_configuration():
-    faces = icosahedral_map(2, 1)
-    assert Counter(map(len, faces)) == {5: 12, 6: 60}
+    faces = icosahedral_map(3, 0)
+    assert Counter(map(len, faces)) == {5: 12, 6: 80}
 
     stats = {}
     result = certified.reduce_to_theta_certified(faces, stats)
     assert len(result.certificates[1].vertices) == 11 and stats['SELECT-S11-RING-11'] == 1
+
+
+def test_mirror_images_of_a_configuration_are_recognized():
+    faces = icosahedral_map(2, 1, flips=6, seed=6)
+
+    for presented in (faces, reflected(faces)):
+        certificates = certified.reduce_to_theta_certified(presented).certificates
+        assert len(next(filter(None, certificates)).vertices) == 8
+
+
+def test_a_map_without_any_configuration_of_the_catalogue_is_reported():
+    faces = load_map(str(CT / 'examples' / 'planar' / 's11-open-step-192.planar'))
+    assert Counter(map(len, faces)) == {5: 72, 6: 60, 7: 60}
+
+    for presented in (faces, reflected(faces)):
+        result = certified.reduce_to_theta_certified(presented)
+        reconstruction = certified.reconstruct_tait_certified(result)
+        assert result.open_steps == (0,)
+        assert reconstruction['status'] == 'SUCCESS' and not reconstruction['certified']
 
 
 def test_s11_counts_and_logs_every_step(caplog):

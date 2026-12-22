@@ -12,8 +12,9 @@ configuration when the edge returns. S9 and S10 are unchanged.
 | The 374 configurations of the catalogue are D-reducible | Proven with a finite computation, §3 |
 | S11 always reaches Theta | Proven: without a configuration it takes the S10 step, §2 |
 | A map whose S11 trace has no open step is always recolored | Proven, §4 |
-| Every map tested had a trace without open steps | Observed, §5 |
-| Every map has such a trace | **Open**, probably false with this catalogue, §6 |
+| Every map of the test sets had a trace without open steps | Observed, §5 |
+| Every map has such a trace | **False** with this catalogue: a map with 192 faces has an open step, §6 |
+| An open step can always be undone | **Open**: it is the conjecture of [S10](reducible_first_even_waves-v1.md), §6 |
 
 ## 1. Why a reducible configuration gives a guarantee
 
@@ -62,8 +63,11 @@ switch of S10 are not needed.
    warning, counts it in `SELECT-S11-F5-OPEN` and uses the S10 inverse with
    the inner switch.
 
-The faces of a match must be distinct and meet exactly as in the
-configuration, and no other adjacency between them is allowed. The union is
+A configuration and its mirror image have the same levels, so both count as
+matches. The catalogue lists one of the two, and 317 of its 374 configurations
+differ from their mirror image. The faces of a match must be distinct and meet
+exactly as in the configuration, and no other adjacency between them is
+allowed. The union is
 then a disc and each deleted edge lies in no 2-edge cut. As in S10, every
 merger that starts a wave produces an even face. S11 always reaches Theta
 because step 3 is always available ([Theorem 2 of S10](reducible_first_even_waves-v1.md)).
@@ -124,7 +128,7 @@ were also recolored.
 | All 35 702 maps with 12–25 faces, no face below five, 3-connected dual | **35 702** | 8 |
 | The same maps up to 23 faces in two more input orders | **6 062 of 6 062** | 8 |
 | The 305 such maps with 23–26 faces on which a Kempe rotation can close, 13 orders each | **3 965 of 3 965** | 7 |
-| 60 `-r1` maps, 150 faces | **60** | 9 |
+| 60 `-r1` maps, 150 faces | **60** | 8 |
 | 30 `-r1` maps, 500 faces | **30** | 9 |
 | 6 `-r1` maps, 1500 faces | **6** | 9 |
 | 25 `-r2` maps, 150 and 500 faces | **25** | none needed |
@@ -142,39 +146,74 @@ S10 needs an inner switch at a (5,7) deletion. S11 starts with a (5,5)
 deletion inside the configuration of ring size 7, and the trace is certified.
 
 **Isolated pentagons.** Icosahedral maps have twelve pentagons far apart, and
-only hexagons besides them. They are the hardest maps found. With ring sizes
-up to 10, their first step was open from 72 faces on. One configuration of
-ring size 11, a pentagon with six hexagons, covers it.
+only hexagons besides them. With ring sizes up to 10, the first step is open
+on all the maps of this kind tested with 92 faces or more. The only
+configuration of the catalogue with a single pentagon covers it: a pentagon
+with six hexagons, ring size 11.
 
 **Perturbed colorings.** The inverse was also run after random Kempe switches
 before every certified step, and once for every coloring of the smaller graph
 on five small maps. It never failed. The largest number of rounds was 5.
 
-**Cost.** On a random map with 1500 faces, S11 took 7.7 seconds and S10 5.3.
+**Mirror images.** The first version of S11 matched each configuration in one
+orientation only. Its colorings were correct, but it could miss a match and
+use a larger ring or an open step. This table was measured again after the
+correction, and the certified counts did not change.
+
+**Cost.** On a random map with 1500 faces, S11 took 6.3 seconds and S10 5.1.
 Both rebuild the state after each merger, so the time grows with the square
-of the size. With seven or more processes running together, S11 took 304 seconds on
-`waterworld-5`, with 7860 faces, and 417 on `waterworld-4`, with 9249.
+of the size. With several processes running together, S11 took 269 seconds on
+`waterworld-5`, with 7860 faces, and 361 on `waterworld-4`, with 9249.
 
 ## 6. What remains open
 
 S11 replaces the conjecture of S10, on colorings, with a question on graphs
 only: does every bridgeless plane cubic map with no face below five contain a
 configuration of the catalogue? A positive answer would mean that the
-catalogue is *unavoidable*, and would prove the Four Color Theorem.
+catalogue is *unavoidable*, and would prove the Four Color Theorem. The answer
+is negative.
 
-It is probably not unavoidable. Steinberger found an unavoidable set of 2822
-D-reducible configurations with ring sizes up to 16. Two points separate his
-set from a complete S11:
+**Proposition 3.** The catalogue is not unavoidable. The map with 192 faces in
+[`s11-open-step-192.planar`](../../ct/examples/planar/s11-open-step-192.planar)
+has no face below five and contains no configuration of the catalogue, in
+either orientation.
 
-- the unavoidability holds for internally 6-connected triangulations. A map
-  with a short separating ring needs a different reduction, which cuts it in
-  two pieces;
-- each configuration would need an even step, or S11 would have to accept an
+*Proof.* A finite check. Every configuration of the catalogue contains an even
+pentagon step, so S11 finds a match whenever one occurs. It finds none in the
+map or in its reflection. A second search, which places each configuration
+face by face and does not look for a step, gave the same answer. $\square$
+
+The map has 72 pentagons, 60 hexagons, 60 heptagons and the rotations of the
+icosahedron as symmetries. It has no short separating cycle that would allow
+another reduction: its dual triangulation is internally 6-connected. S11
+colors it. Only step 1 is open, and the S10 inverse undid it in every run, also
+with 28 random input orders. A step inside a D-reducible configuration of ring
+size 12, with nine faces, exists there too.
+
+The map comes from a random search among maps with a prescribed symmetry group.
+The same search found no example with 72–162 faces, but it is not exhaustive,
+so a smaller one may exist. It found others with up to 492 faces. The search
+program is not in the repository. The map in
+[`primal_catalogue_obstruction-v1.md`](primal_catalogue_obstruction-v1.md)
+avoids a different set of blocks: S11 certifies it, and the chains of two and
+three copies too, starting from a configuration of ring size 8.
+
+A larger ring is necessary in any case. One of the maps built by Edward F.
+Moore contains no reducible configuration of ring size 11 or less, so an
+unavoidable set of reducible configurations needs a ring of size 12 or more
+([R. Wilson](https://celebratio.org/Haken_W/article/793)).
+
+Two ways to close the gap remain:
+
+- **Prove that an open step can always be undone.** This is the
+  conjecture of S10: one inner switch always leaves a closed rotation.
+- **Prove that a larger catalogue is unavoidable.** Steinberger found an
+  unavoidable set of 2822 D-reducible configurations with ring sizes up to 16.
+  Two points separate his set from a complete S11. The unavoidability holds
+  for internally 6-connected triangulations, so a map with a short separating
+  ring needs a different reduction, which cuts it in two pieces. Each
+  configuration would also need an even step, or S11 would have to accept an
   odd one.
-
-No map tested has an open step with the present catalogue. This is an
-observation, and it depends on the maps chosen: with ring sizes up to 10 the
-random and exhaustive tests had none either, and the icosahedral maps did.
 
 ## 7. Relation to known work
 
@@ -183,6 +222,8 @@ Heesch and the reduction by reducible configurations is the classical method.
 What is specific here is its use inside the even waves of S9 and S10, with a
 certificate for each map.
 
+- [R. Wilson, Wolfgang Haken and the four-color problem](https://celebratio.org/Haken_W/article/793),
+  on the maps of Moore.
 - [J. P. Steinberger, An unavoidable set of D-reducible configurations](https://arxiv.org/abs/0905.0043).
 - [Y. Inoue et al., The Four Color Theorem with Linearly Many Reducible Configurations and Near-Linear Time Coloring](https://arxiv.org/abs/2603.24880):
   D-reducible configurations only, and a coloring algorithm in $O(n\log n)$.
@@ -194,6 +235,7 @@ From `ct/`, with `PY=../.venv/bin/python` and
 
 ```bash
 $PY 4ct.py -s11 -p examples/planar/s10-inner-switch-27.planar -o debug/s11
+$PY 4ct.py -s11 -p examples/planar/s11-open-step-192.planar -o debug/s11-open
 $PY -m pytest tests/test_selection11.py -q
 $PY $STUDY catalogue --ring 10
 $PY $STUDY --jobs 10 catalogue

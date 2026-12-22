@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">What is proven on the way there and back</title>
+  <desc id="description">Four stages: map, Theta, colored Theta, colored map. Taking apart is proven. The way back is proven for small faces and for steps inside a configuration, and open for the other pentagon steps.</desc>
+  <rect x="1" y="1" width="878" height="328" rx="14" fill="#ffffff" stroke="#cfdae3"/>
+  <rect x="30" y="60" width="170" height="62" rx="10" fill="#eef4fb" stroke="#8bb4e4" stroke-width="1.5"/>
+  <text x="115.0" y="87.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Any map</text>
+  <text x="115.0" y="105.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">without bridges</text>
+  <rect x="680" y="60" width="170" height="62" rx="10" fill="#eef4fb" stroke="#8bb4e4" stroke-width="1.5"/>
+  <text x="765.0" y="87.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Theta</text>
+  <text x="765.0" y="105.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">3 faces, 3 edges</text>
+  <rect x="30" y="215" width="170" height="62" rx="10" fill="#eef4fb" stroke="#8bb4e4" stroke-width="1.5"/>
+  <text x="115.0" y="251.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Colored map</text>
+  <rect x="680" y="215" width="170" height="62" rx="10" fill="#eef4fb" stroke="#8bb4e4" stroke-width="1.5"/>
+  <text x="765.0" y="251.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Colored Theta</text>
+  <line x1="212.0" y1="91.0" x2="668.0" y2="91.0" stroke="#8494a5" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M659.9,87.1 L668.0,91.0 L 659.9,94.9 L668.0,91.0" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="300" y="60" width="280" height="62" rx="10" fill="#e3f6ee" stroke="#58b893" stroke-width="1.5"/>
+  <text x="440.0" y="87.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Take apart</text>
+  <text x="440.0" y="105.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">proven: always reaches Theta</text>
+  <line x1="765.0" y1="134.0" x2="765.0" y2="203.0" stroke="#8494a5" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M768.9,194.9 L765.0,203.0 L 761.1,194.9 L765.0,203.0" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="753.0" y="173.0" font-size="13" fill="#5b6b7c" text-anchor="end" font-weight="400">3 edges, 3 colors</text>
+  <line x1="668.0" y1="232.0" x2="212.0" y2="232.0" stroke="#8494a5" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M220.1,235.9 L212.0,232.0 L 220.1,228.1 L212.0,232.0" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="668.0" y1="262.0" x2="212.0" y2="262.0" stroke="#e3a03c" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M220.1,265.9 L212.0,262.0 L 220.1,258.1 L212.0,262.0" fill="none" stroke="#e3a03c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="300" y="190" width="280" height="52" rx="10" fill="#e3f6ee" stroke="#58b893" stroke-width="1.5"/>
+  <text x="440.0" y="212.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Small faces, 374 configurations</text>
+  <text x="440.0" y="230.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">proven</text>
+  <rect x="300" y="252" width="280" height="52" rx="10" fill="#fff0d9" stroke="#e3a03c" stroke-width="1.5"/>
+  <text x="440.0" y="274.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Open pentagon steps</text>
+  <text x="440.0" y="292.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">not proven</text>
+</svg>

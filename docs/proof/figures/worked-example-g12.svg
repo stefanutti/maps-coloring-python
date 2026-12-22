@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="572" height="350" viewBox="0 0 572 350" role="img" aria-labelledby="title description">
+  <title id="title">The starting graph G12</title>
+  <desc id="description">A plane drawing with vertices numbered 0 through 11 and edge 10–11 highlighted. Faces B, C, D and E have length 3. Faces W₁ and W₂ have length 4. Faces U and V have length 8. V is the exterior face.</desc>
+  <rect x="1" y="1" width="570" height="348" rx="14" fill="#ffffff" stroke="#cfdae3"/>
+  <rect x="80" y="115" width="180" height="120" fill="#e1effc"/>
+
+  <g fill="none" stroke="#42566a" stroke-width="3" stroke-linecap="round">
+    <line x1="80" y1="115" x2="260" y2="115"/>
+    <line x1="260" y1="115" x2="170" y2="42"/>
+    <line x1="170" y1="42" x2="80" y2="115"/>
+    <line x1="80" y1="235" x2="260" y2="235"/>
+    <line x1="260" y1="235" x2="170" y2="308"/>
+    <line x1="170" y1="308" x2="80" y2="235"/>
+
+    <line x1="80" y1="115" x2="80" y2="175"/>
+    <line x1="80" y1="175" x2="80" y2="235"/>
+    <line x1="260" y1="115" x2="260" y2="175"/>
+    <line x1="260" y1="175" x2="260" y2="235"/>
+    <line x1="260" y1="175" x2="80" y2="175" stroke="#24659c"/>
+
+    <line x1="170" y1="42" x2="414" y2="92"/>
+    <line x1="170" y1="308" x2="414" y2="258"/>
+    <line x1="414" y1="92" x2="336" y2="175"/>
+    <line x1="414" y1="92" x2="492" y2="175"/>
+    <line x1="414" y1="258" x2="336" y2="175"/>
+    <line x1="414" y1="258" x2="492" y2="175"/>
+    <line x1="336" y1="175" x2="492" y2="175"/>
+  </g>
+
+  <g fill="#ffffff" stroke="#42566a" stroke-width="2">
+    <circle cx="80" cy="115" r="14"/>
+    <circle cx="260" cy="115" r="14"/>
+    <circle cx="170" cy="42" r="14"/>
+    <circle cx="80" cy="235" r="14"/>
+    <circle cx="260" cy="235" r="14"/>
+    <circle cx="170" cy="308" r="14"/>
+    <circle cx="414" cy="92" r="14"/>
+    <circle cx="414" cy="258" r="14"/>
+    <circle cx="336" cy="175" r="14"/>
+    <circle cx="492" cy="175" r="14"/>
+    <circle cx="260" cy="175" r="14" stroke="#24659c"/>
+    <circle cx="80" cy="175" r="14" stroke="#24659c"/>
+  </g>
+
+  <g fill="#17283c" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" transform="translate(0 5.5)">
+    <g transform="translate(-4.5 0)">
+      <text x="80" y="115">0</text>
+      <text x="260" y="115">1</text>
+      <text x="170" y="42">2</text>
+      <text x="80" y="235">3</text>
+      <text x="260" y="235">4</text>
+      <text x="170" y="308">5</text>
+      <text x="414" y="92">6</text>
+      <text x="414" y="258">7</text>
+      <text x="336" y="175">8</text>
+      <text x="492" y="175">9</text>
+    </g>
+    <g transform="translate(-9 0)">
+      <text x="260" y="175">10</text>
+      <text x="80" y="175">11</text>
+    </g>
+  </g>
+  <g fill="#36556a" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle">
+    <text x="170" y="98">B (3)</text>
+    <text x="170" y="151">W₁ (4)</text>
+    <text x="170" y="211">W₂ (4)</text>
+    <text x="170" y="265">C (3)</text>
+    <text x="319" y="151">U (8)</text>
+    <text x="41" y="181">V (8)</text>
+    <text x="414" y="154">D (3)</text>
+    <text x="414" y="209">E (3)</text>
+  </g>
+</svg>

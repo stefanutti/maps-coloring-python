@@ -53,7 +53,7 @@ NetworkX MultiGraph + g_faces
 init_f_distribution()
    |
    v
-reduce_faces() -- strategia S1...S7 --> ariadne_s_thread
+reduce_faces() -- strategia S1...S8 --> ariadne_s_thread
    |
    v
 rebuild_faces() --> MultiGraph con archi colorati
@@ -83,10 +83,10 @@ attuali sono:
 | Area | Elementi principali |
 | --- | --- |
 | CLI e ciclo di esecuzione | `main()` |
-| Statistiche | `initialize_statistics()`, `print_stats()`, dizionario globale `stats`. Tutti i contatori esistono per ogni strategia; la stampa finale omette quelli delle strategie non in uso (`STRATEGY_STATS`, per prefisso: `CASE-F5-*` per S1–S5, `SELECT-S4-*`, `S5-*`/`SELECT-S5-*`, `SELECT-S6-*`, `REBUILD-*`/`EXACT-*`/`MEASURE-*` per S6 e S7, che ne condividono ricostruzione e misura, `S7-*`/`SELECT-S7-*`). Distribuzioni delle facce, casi F2/F3/F4, scambi casuali e tempi sono sempre stampati. |
+| Statistiche | `initialize_statistics()`, `print_stats()`, dizionario globale `stats`. Tutti i contatori esistono per ogni strategia; la stampa finale omette quelli delle strategie non in uso (`STRATEGY_STATS`, per prefisso: `CASE-F5-*` per S1–S5, `SELECT-S4-*`, `S5-*`/`SELECT-S5-*`, `SELECT-S6-*`, `REBUILD-*`/`EXACT-*`/`MEASURE-*` per S6, S7 e S8, che ne condividono ricostruzione e misura, `S7-*`/`SELECT-S7-*`, `S8-*`/`SELECT-S8-*`). Distribuzioni delle facce, casi F2/F3/F4, scambi casuali e tempi sono sempre stampati. |
 | Ricostruzione | `ariadne_case_f2()` ... `ariadne_case_f5()`, `ariadne_case_any_face()` (S6); `restore_ariadne_step()` (S1–S5) e `restore_ariadne_step_s6()` scelgono il gestore per ogni record |
 | Indici delle facce | `FaceIndex` e helper di aggiornamento |
-| Selezione | le sette funzioni `select_edge_to_remove_*()`, `positive_corners()` e gli helper di parità S6/S7 |
+| Selezione | `select_edge_to_remove_*()`, `positive_corners()`, gli helper di parità S6/S7/S8 |
 | Località S4 | `update_wave_frontier()` e helper F5-F5/F5-F6 |
 | Input | `create_from_random1()`, `create_from_random2()`, `create_from_edge_list()`, `create_from_planar()` |
 | Conversione embedding | `from_graph_to_planar()` |
@@ -98,12 +98,59 @@ comportamento storico; un intero positivo attiva la ricerca deterministica.
 Le statistiche `SELECT-S5-*` distinguono le riduzioni e `S5-*` distinguono
 estensioni dirette, ricerche, stati esaminati e scambi deterministici.
 
-Con `-s6`, `main()` passa a `reduce_faces()` e a `rebuild_faces()` la stessa
-lista `perimeters`: la riduzione vi aggiunge una copia di ogni faccia unita,
-la ricostruzione la consuma in ordine LIFO e chiama `measure_s6_reinsertion()`.
-Con `-s6` passa anche `restore_step=restore_ariadne_step_s6` e
-`kempe_search_limit`. Con le altre strategie `perimeters` vale `None`,
-`restore_step` è il gestore classico e il comportamento non cambia.
+Con `-s6` e `-s7`, `main()` passa a `reduce_faces()` e a `rebuild_faces()` la
+stessa lista `perimeters`. La riduzione vi aggiunge una copia di ogni faccia
+unita e la ricostruzione la consuma in ordine LIFO chiamando
+`measure_s6_reinsertion()`. Queste strategie usano `restore_ariadne_step_s6()`
+con `kempe_search_limit`. Con `-s8`, `main()` esporta il grafo ridotto in DOT
+quando si esauriscono le mosse prima del ripiego strutturale o quando si
+raggiunge theta. La pipeline Python completa di S8 può passare anche
+`s8_cycle_covers`, la lista parallela al filo di Arianna consumata da
+`restore_ariadne_step_s8()`.
+
+`-s9` passa l'embedding a `even_face_wave.reduce_to_theta()`. Il modulo
+conserva `g_faces` come cicli di semiarchi con ID con segno. Una visita
+low-link convalida la topologia in ingresso. Quando serve selezionare
+una fusione, un indice derivato dai bordi associa i semiarchi alle facce
+e conta le incidenze nel duale. Le riduzioni dei digoni si basano sul
+bordo della F2. La soppressione dei cammini conserva connettività,
+trivalenza e assenza di ponti.
+Una mossa produce uno stato immutabile dopo la fusione dei bordi e la
+soppressione e ricontrolla l'embedding risultante;
+`undo()` verifica lo stato di arrivo e restituisce lo stato iniziale
+esatto della mossa. Il selettore elementare delle altre strategie conserva
+la sua tupla e i formati del filo di Arianna.
+
+Il report S9 (`trace_version: 2`) salva `input_faces` nel formato
+`.planar` e la configurazione iniziale con ID in `initial_state`. Ogni
+mossa accettata registra gli ID selezionati, i vertici soppressi, gli
+archi rimossi, i cammini sostituiti, le facce rimosse e aggiunte con la
+loro posizione e i controlli superati. `filtered_rejections` raggruppa
+per passo e motivo le fusioni singole filtrate per incidenza multipla.
+Il campo `rejected` conserva gli scarti registrati individualmente.
+`rejected_count` e `rejected_by_reason` includono entrambi i gruppi.
+Con `--s9-full-rejections`, `rejected` contiene ogni scarto con i suoi
+archi. Per ricostruire uno stato si applicano le modifiche in ordine.
+Il visualizzatore riproduce le modifiche nei due sensi e traccia gli
+archi creati lungo i cammini che sostituiscono.
+
+`event` sul report indica `THETA_REACHED`, mentre `event` su una mossa
+può indicare `WAVE_ENDED_F2`. Il log di fine riduzione e il campo JSON
+`wave_restarts` contano le onde successive alla prima che lasciano più di
+due vertici. Se c'è un riavvio, il log indica quanti vertici restano dopo
+la mossa che avvia la nuova onda. `first wave F2` indica quanti vertici
+ci sono nel primo stato in cui l'onda è una F2, prima di ridurre il
+digono. Se un'onda già attiva raggiunge la F2 sull'ultima mossa, il log
+mostra `2 vertices (Theta)`.
+`even_face_wave_tait.reconstruct_tait()` usa i cammini salvati per
+espandere gli archi e invertire digoni e fusioni a partire da Theta.
+Il report registra l'esito in `reconstruction`. I dettagli contano le
+mosse inverse completate in `restored_moves`, di cui `restored_digons`
+sono digoni. Riportano l'indice a base zero della prima mossa bloccata
+in `next_move`, la causa in `blocked_reason` e i colori per ID nello
+stato raggiunto in `edge_colors`. L'esportazione della mappa originale
+usa gli stessi ID per entrambe le direzioni di ogni arco. Il campo
+`colored_outputs` elenca i file colorati scritti dall'esecuzione corrente.
 
 `KempeSearchExhausted` segnala solo l'esaurimento della ricerca di colorazione:
 2.000 tentativi casuali F5 per S1–S4, budget o classe di Kempe esauriti per S5, budget esaurito per S6

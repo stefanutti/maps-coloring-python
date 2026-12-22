@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="350" viewBox="0 0 800 350" role="img" aria-labelledby="title description">
+  <title id="title">Double merger on a four-sided active face</title>
+  <desc id="description">Two triangles B and C share opposite sides of the quadrilateral W. The shared edges 0–1 and 3–4 are deleted. The surviving paths 2, 0, 3, 5 and 2, 1, 4, 5 become the two edges of the digon.</desc>
+  <rect x="1" y="1" width="798" height="348" rx="14" fill="#ffffff" stroke="#cfdae3"/>
+  <g font-family="system-ui, Helvetica, Arial, sans-serif" fill="#17283c" text-anchor="middle">
+    <text x="235" y="39" font-size="21" font-weight="650">Before deletion</text>
+    <text x="624" y="39" font-size="21" font-weight="650">After suppression</text>
+  </g>
+  <path d="M130 125 H340 V229 H130 Z" fill="#e1effc"/>
+  <path d="M130 125 L235 81 L340 125 Z M130 229 L235 273 L340 229 Z" fill="#eff3f7"/>
+  <path d="M235 81 L130 125 V229 L235 273" fill="none" stroke="#24659c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M235 81 L340 125 V229 L235 273" fill="none" stroke="#176b59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M130 125 H340 M130 229 H340" fill="none" stroke="#a02a3a" stroke-width="4" stroke-dasharray="8 7"/>
+  <path d="M235 60 V81 M235 273 V300 M624 60 V81 M624 273 V300" fill="none" stroke="#607488" stroke-width="3"/>
+  <path d="M624 81 C521 127 521 228 624 273" fill="none" stroke="#24659c" stroke-width="4"/>
+  <path d="M624 81 C727 127 727 228 624 273" fill="none" stroke="#176b59" stroke-width="4"/>
+  <path d="M407 175 H493 m-11 -9 l11 9 -11 9" fill="none" stroke="#607488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#17283c">
+    <circle cx="130" cy="125" r="6"/><circle cx="340" cy="125" r="6"/>
+    <circle cx="130" cy="229" r="6"/><circle cx="340" cy="229" r="6"/>
+    <circle cx="235" cy="81" r="6"/><circle cx="235" cy="273" r="6"/>
+    <circle cx="624" cy="81" r="6"/><circle cx="624" cy="273" r="6"/>
+  </g>
+  <g font-family="system-ui, Helvetica, Arial, sans-serif" fill="#17283c" font-size="18" text-anchor="middle">
+    <text x="111" y="131">0</text><text x="360" y="131">1</text>
+    <text x="111" y="235">3</text><text x="360" y="235">4</text>
+    <text x="254" y="77">2</text><text x="254" y="288">5</text>
+    <text x="644" y="77">2</text><text x="644" y="288">5</text>
+    <text x="235" y="113">B</text><text x="235" y="183">W</text><text x="235" y="253">C</text>
+    <text x="624" y="183">Digon</text>
+    <text x="235" y="328" fill="#a02a3a">Delete edges 0–1 and 3–4</text>
+  </g>
+</svg>

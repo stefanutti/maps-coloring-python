@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-labelledby="title description">
+  <title id="title">Separation by a triangle in the plane dual</title>
+  <desc id="description">The triangle through w, A1 and A3 has A2 inside it and A4 outside it. The dashed segment from A2 to A4 would cross a side of the triangle.</desc>
+  <rect x="1" y="1" width="758" height="298" rx="14" fill="#ffffff" stroke="#cfdae3"/>
+  <path d="M258 151 L541 70 L541 242 Z" fill="#e1effc" stroke="#24659c" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M110 232 L258 151 L442 151" fill="none" stroke="#176b59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 232 L442 151" fill="none" stroke="#a02a3a" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>
+  <path d="M332 171 l12 12 m0 -12 l-12 12" fill="none" stroke="#a02a3a" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#17283c">
+    <circle cx="258" cy="151" r="6"/>
+    <circle cx="541" cy="70" r="6"/>
+    <circle cx="541" cy="242" r="6"/>
+  </g>
+  <g fill="#176b59">
+    <circle cx="442" cy="151" r="6"/>
+    <circle cx="110" cy="232" r="6"/>
+  </g>
+  <g font-family="system-ui, Helvetica, Arial, sans-serif" fill="#17283c" font-size="20" text-anchor="middle">
+    <text x="237" y="137">w</text>
+    <text x="560" y="57">A₁</text>
+    <text x="442" y="132">A₂</text>
+    <text x="560" y="268">A₃</text>
+    <text x="110" y="260">A₄</text>
+  </g>
+  <g font-family="system-ui, Helvetica, Arial, sans-serif" font-size="16" fill="#36556a" text-anchor="middle">
+    <text x="451" y="177">Inside</text>
+    <text x="110" y="280">Outside</text>
+    <text x="664" y="151" fill="#24659c">Dual triangle</text>
+    <text x="400" y="252" fill="#a02a3a">The dashed edge would cross</text>
+  </g>
+</svg>

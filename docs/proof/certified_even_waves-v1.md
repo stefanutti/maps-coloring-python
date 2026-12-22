@@ -1,0 +1,208 @@
+# Even waves inside reducible configurations: the S11 strategy, v1
+
+[S10](reducible_first_even_waves-v1.md) can stop only at an *open pentagon
+step*, whose Kempe rotation may close on itself. S11 avoids these steps by
+choosing the deleted edges differently: it deletes a pentagon side inside a
+configuration that is known to be D-reducible, and it recolors the whole
+configuration when the edge returns. S9 and S10 are unchanged.
+
+| Claim | Status |
+| --- | --- |
+| A step inside a D-reducible configuration can be undone for every coloring | Proven, §1 |
+| The 374 configurations of the catalogue are D-reducible | Proven with a finite computation, §3 |
+| S11 always reaches Theta | Proven: without a configuration it takes the S10 step, §2 |
+| A map whose S11 trace has no open step is always recolored | Proven, §4 |
+| Every map tested had a trace without open steps | Observed, §5 |
+| Every map has such a trace | **Open**, probably false with this catalogue, §6 |
+
+## 1. Why a reducible configuration gives a guarantee
+
+A *configuration* is a set of faces with given lengths and incidences whose
+union is a disc. The edges that end on the disc from outside are its outgoing
+edges, and their number is the *ring size*. A *word* is a coloring of the
+outgoing edges in which the numbers of edges of each color have the same
+parity. Every Tait coloring outside the disc gives a word, because each
+two-colored chain that leaves the disc must return to it.
+
+Give level 0 to the words that extend to a coloring of all edges on the faces
+of the configuration. Give level $k$ to a word that has no lower level and has
+a color $c$ with this property: for *every* planar pairing of the outgoing
+edges not colored $c$, switching some of the paired chains produces a word of
+level below $k$. The configuration is **D-reducible** when every word has a
+level.
+
+**Theorem 1.** Let $K$ be a D-reducible configuration in a plane cubic graph
+$G$, and let $G'$ be the graph obtained by deleting inner edges of $K$ and
+suppressing their ends. Every Tait coloring of $G'$ can be transformed into one of $G$
+with Kempe switches outside $K$ followed by a new coloring of $K$.
+
+*Proof.* An end of a deleted edge lies on two faces of $K$, so all its three
+edges lie on faces of $K$. The edges of $G$ that are on no face of $K$ are
+therefore edges of $G'$ too, and they keep their colors. They color all of
+$G$ outside $K$ and define a word $w$. If $w$ has level $k>0$, take its color
+$c$. The chains in the other two colors that start at the outgoing edges are
+disjoint paths outside an open disc of the sphere, so they pair the outgoing
+edges without crossings. By definition some switch leads to a level below $k$.
+After at most $k$ rounds the word has level 0 and extends to $K$. $\square$
+
+The theorem holds for every coloring of $G'$. The rotation and the inner
+switch of S10 are not needed.
+
+## 2. The S11 rule
+
+1. While a face of length below five exists, S11 takes the S10 step. Its
+   inverse is proven by [Lemma 1 of S10](reducible_first_even_waves-v1.md).
+2. Otherwise it looks for a configuration of the catalogue that contains an
+   *even pentagon step*. This is the S10 step: a pentagon merged with an odd
+   neighbor, or with an even neighbor and then with a hexagon that meets both
+   at one vertex. All two or three faces of the step must lie in the
+   configuration. The smallest ring wins. Ties follow S10: the smallest sum
+   of the two side faces, the longest neighbor, the input order.
+3. If no configuration matches, S11 takes the open step of S10. It logs a
+   warning, counts it in `SELECT-S11-F5-OPEN` and uses the S10 inverse with
+   the inner switch.
+
+The faces of a match must be distinct and meet exactly as in the
+configuration, and no other adjacency between them is allowed. The union is
+then a disc and each deleted edge lies in no 2-edge cut. As in S10, every
+merger that starts a wave produces an even face. S11 always reaches Theta
+because step 3 is always available ([Theorem 2 of S10](reducible_first_even_waves-v1.md)).
+
+The inverse of a step undoes its one or two mergers together, removes the
+colors of the configuration and reads the word. While its level is positive it
+follows the two-colored chains and makes a switch that lowers the level as
+much as possible. An exact search then colors the configuration.
+
+## 3. The catalogue
+
+[`reducible_configurations.txt`](../../ct/reducible_configurations.txt) lists
+374 configurations:
+
+| Ring size | 6 | 7 | 8 | 9 | 10 | 11 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Configurations | 1 | 1 | 5 | 15 | 70 | 282 |
+
+They come from a rule, not from the maps tested. Start from one pentagon and
+add faces of length at least five one at a time, keeping a disc with at most
+$r$ outgoing edges. Stop at a configuration that is D-reducible and contains
+an even step, and discard the ones that contain another one with fewer faces.
+For each $r\le 11$ this process ends by itself, and the catalogue joins the
+results. With $r=11$ alone it gives 370 configurations: four of ring size 10
+contain one of ring size 11, but they stay in the catalogue because their ring
+is smaller. The ring of size 6 is the Birkhoff diamond, and that of size 7 is
+the diamond with one central hexagon.
+
+- The search found no D-reducible configuration without an even step. Up to
+  this size, the parity of the waves costs nothing.
+- The process does not see a configuration that can only be grown through
+  discs with a larger ring. One example is known, an octagon surrounded by
+  eight pentagons with ring size 8. It contains a listed configuration of
+  ring size 9.
+
+`reducibility_levels()` computes the levels again in every run, for the
+configurations it uses, and raises an error if a word has none. The study
+script does it for the whole catalogue and repeats the enumeration. With
+$r=11$ it examined 36 369 configurations and found the same list.
+
+## 4. A certificate read from the graph
+
+**Corollary 2.** If the S11 trace of a map has no open step, every coloring of
+Theta lifts to the whole map.
+
+The certificate is known before any color is assigned. S11 reports it at the
+end of the reduction, and in the fields `certified` and `open_steps` of the
+report. [Corollary 5 of S10](reducible_first_even_waves-v1.md) is the special case in which the
+only configuration is the diamond.
+
+## 5. Measurements
+
+"Certified" counts the maps whose S11 trace has no open step. All these maps
+were also recolored.
+
+| Maps | Certified | Largest ring used |
+| --- | ---: | ---: |
+| All 35 702 maps with 12–25 faces, no face below five, 3-connected dual | **35 702** | 8 |
+| The same maps up to 23 faces in two more input orders | **6 062 of 6 062** | 8 |
+| The 305 such maps with 23–26 faces on which a Kempe rotation can close, 13 orders each | **3 965 of 3 965** | 7 |
+| 60 `-r1` maps, 150 faces | **60** | 9 |
+| 30 `-r1` maps, 500 faces | **30** | 9 |
+| 6 `-r1` maps, 1500 faces | **6** | 9 |
+| 25 `-r2` maps, 150 and 500 faces | **25** | none needed |
+| 10 `waterworld` maps, 17–9249 faces | **10** | 9 |
+| 2 reference maps, about 8000 faces | **2** | 9 |
+| 15 icosahedral maps, 12–642 faces | **15** | 11 |
+| 280 icosahedral maps with 10–60 random edge flips, 72–362 faces | **280** | 10 |
+
+The ring of size 6 alone, as in S10, certifies none of 40 `-r1` maps with 150
+faces and 6559 of the 7290 maps with 24 faces.
+
+**The critical map of S10.** On the map with 27 faces in
+[`s10-inner-switch-27.planar`](../../ct/examples/planar/s10-inner-switch-27.planar),
+S10 needs an inner switch at a (5,7) deletion. S11 starts with a (5,5)
+deletion inside the configuration of ring size 7, and the trace is certified.
+
+**Isolated pentagons.** Icosahedral maps have twelve pentagons far apart, and
+only hexagons besides them. They are the hardest maps found. With ring sizes
+up to 10, their first step was open from 72 faces on. One configuration of
+ring size 11, a pentagon with six hexagons, covers it.
+
+**Perturbed colorings.** The inverse was also run after random Kempe switches
+before every certified step, and once for every coloring of the smaller graph
+on five small maps. It never failed. The largest number of rounds was 5.
+
+**Cost.** On a random map with 1500 faces, S11 took 7.7 seconds and S10 5.3.
+Both rebuild the state after each merger, so the time grows with the square
+of the size. With seven or more processes running together, S11 took 304 seconds on
+`waterworld-5`, with 7860 faces, and 417 on `waterworld-4`, with 9249.
+
+## 6. What remains open
+
+S11 replaces the conjecture of S10, on colorings, with a question on graphs
+only: does every bridgeless plane cubic map with no face below five contain a
+configuration of the catalogue? A positive answer would mean that the
+catalogue is *unavoidable*, and would prove the Four Color Theorem.
+
+It is probably not unavoidable. Steinberger found an unavoidable set of 2822
+D-reducible configurations with ring sizes up to 16. Two points separate his
+set from a complete S11:
+
+- the unavoidability holds for internally 6-connected triangulations. A map
+  with a short separating ring needs a different reduction, which cuts it in
+  two pieces;
+- each configuration would need an even step, or S11 would have to accept an
+  odd one.
+
+No map tested has an open step with the present catalogue. This is an
+observation, and it depends on the maps chosen: with ring sizes up to 10 the
+random and exhaustive tests had none either, and the icosahedral maps did.
+
+## 7. Relation to known work
+
+S11 contains no new proof of the Four Color Theorem. D-reducibility is due to
+Heesch and the reduction by reducible configurations is the classical method.
+What is specific here is its use inside the even waves of S9 and S10, with a
+certificate for each map.
+
+- [J. P. Steinberger, An unavoidable set of D-reducible configurations](https://arxiv.org/abs/0905.0043).
+- [Y. Inoue et al., The Four Color Theorem with Linearly Many Reducible Configurations and Near-Linear Time Coloring](https://arxiv.org/abs/2603.24880):
+  D-reducible configurations only, and a coloring algorithm in $O(n\log n)$.
+
+## 8. Reproducing the results
+
+From `ct/`, with `PY=../.venv/bin/python` and
+`STUDY=experiments/certified_waves_study.py`:
+
+```bash
+$PY 4ct.py -s11 -p examples/planar/s10-inner-switch-27.planar -o debug/s11
+$PY -m pytest tests/test_selection11.py -q
+$PY $STUDY catalogue --ring 10
+$PY $STUDY --jobs 10 catalogue
+$PY $STUDY coverage r1:150:1-60 r1:500:1-30 r1:1500:1-6 r2:150:1-20 r2:500:1-5
+$PY $STUDY coverage ico:2:0-2 ico:3:0-3 ico:4:0-2 ico:5:0 ico:6:0 ico:8:0
+$PY $STUDY coverage ico:2:1:10:1-60 ico:3:0:20:1-60 ico:3:2:30:1-60 ico:4:0:10:1-40 ico:4:2:60:1-40 ico:6:0:40:1-20
+$PY $STUDY exhaustive 20 21 22 23 --shuffle 2 --perturb 1 --plantri PATH_TO_PLANTRI
+$PY $STUDY exhaustive 24 25 --plantri PATH_TO_PLANTRI
+```
+
+The full enumeration takes several minutes, and the one with ring sizes up to
+10 about ten seconds.

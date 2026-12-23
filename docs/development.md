@@ -75,7 +75,7 @@ uv run --python ../.venv/bin/python python 4ct.py \
 uv run --python ../.venv/bin/python python 4ct.py -e path/to/map.edgelist
 ```
 
-Le strategie si selezionano da `-s1` a `-s11`. S1 è il default:
+Le strategie si selezionano da `-s1` a `-s12`. S1 è il default:
 
 ```bash
 uv run --python ../.venv/bin/python python 4ct.py \
@@ -86,13 +86,13 @@ Opzioni utili:
 
 | Opzione | Effetto |
 | --- | --- |
-| `-o NAME` | S8 salva `NAME.reduced.dot`. S9, S10 e S11 salvano il DOT e la traccia in JSON, CSV e HTML. Una ricostruzione riuscita esporta `NAME.edgelist`, `NAME.orig.dot`, `NAME.dot` e `NAME.colored.planar`. Con più esecuzioni aggiunge `.N` al prefisso. |
+| `-o NAME` | S8 salva `NAME.reduced.dot`. S9, S10, S11 e S12 salvano il DOT e la traccia in JSON, CSV e HTML. Una ricostruzione riuscita esporta `NAME.edgelist`, `NAME.orig.dot`, `NAME.dot` e `NAME.colored.planar`. Con più esecuzioni aggiunge `.N` al prefisso. |
 | `-o2 FILE` | Aggiunge la rappresentazione planare colorata di ogni mappa riuscita come nuova riga JSON in `FILE`; il nome deve includere un'estensione. |
 | `-c 2345` | Imposta la priorità delle facce per S1/S2/S3. |
 | `-s` | Mescola inizialmente la lista delle facce. |
 | `-n N` | Ripete N volte gli input casuali o edgelist. |
 | `--skip N` / `-skip N` | Salta le prime N righe fisiche del file `.planar` (default 0). |
-| `-s1` ... `-s11` | Sceglie la strategia di selezione. |
+| `-s1` ... `-s12` | Sceglie la strategia di selezione. |
 | `--kempe-search-limit N` | Limita a N colorazioni distinte ciascuna ricerca di Kempe con S5, S6 o S7 (default 10000). |
 | `--continue-on-error` | Nei file `.planar` con più mappe, passa alla successiva se la ricerca Kempe fallisce; gli errori inattesi restano fatali. |
 
@@ -194,6 +194,32 @@ uv run --python ../.venv/bin/python python experiments/certified_waves_study.py 
 ```
 
 `ico:M:N` genera una mappa con dodici F5 lontane fra loro e, per il resto, solo F6.
+
+S12 si usa come S11, con prefisso predefinito `debug/s12`:
+
+```bash
+uv run --python ../.venv/bin/python python 4ct.py -s12 -p examples/planar/s11-open-step-192.planar -o debug/s12
+```
+
+Su questa mappa S11 ha un passo aperto, S12 no: usa una configurazione con anello
+12. Oltre ai contatori di S11, `SELECT-S12-SPLIT-N` conta le divisioni lungo
+tagli di N archi e `S12-REBUILD-SPLIT-N` quelle ricomposte. I contatori
+comprendono i passi dei lati colorati durante la ricostruzione.
+
+Lo studio di S12 ha tre comandi:
+
+```bash
+uv run --python ../.venv/bin/python python experiments/unavoidable_waves_study.py coverage r1:200:1-20 ico:4:2
+uv run --python ../.venv/bin/python python experiments/unavoidable_waves_study.py splits --count 200 --pieces 3 --perturb 5
+uv run --python ../.venv/bin/python python experiments/unavoidable_waves_study.py --jobs 10 catalogue
+```
+
+`coverage` conta passi e divisioni sulle mappe indicate. `splits` incolla mappe
+lungo tagli corti e, senza il catalogo, costringe S12 a dividerle: con
+`--catalogue small` usa solo quello di S11, con `--catalogue full` quello
+completo. `catalogue` compila `d_reducibility.c` con `cc` e verifica la
+D-riducibilità di tutte le configurazioni, in circa un minuto con dieci processi;
+`--every N` ne controlla una ogni N.
 
 Con `-o test` e una sola esecuzione vengono salvati `test.edgelist`,
 `test.orig.dot`, `test.dot` e `test.colored.planar`. Con più mappe nel `.planar` o più ripetizioni

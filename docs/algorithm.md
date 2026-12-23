@@ -123,6 +123,7 @@ Tutte le strategie restituiscono la stessa tupla:
 | `-s9` | `even_face_wave.reduce_to_theta` | Riduce a Theta con fusioni singole o doppie e applica le regole inverse di colorazione della dimostrazione v4. |
 | `-s10` | `even_face_wave_reducible.reduce_to_theta_reducible_first` | Riduce a Theta eliminando solo archi di facce con al massimo cinque lati; dà la precedenza alle configurazioni con un'inversa dimostrata. |
 | `-s11` | `even_face_wave_certified.reduce_to_theta_certified` | Come S10, ma elimina i lati delle F5 dentro una configurazione D-riducibile di un catalogo; usa il passo aperto di S10 solo se non ne trova. |
+| `-s12` | `even_face_wave_unavoidable.reduce_to_theta_unavoidable` | Come S11, con un catalogo più grande e inevitabile; se nessuna configurazione corrisponde, divide la mappa lungo un taglio di 2–5 archi. |
 
 Per S1, S2 e S3, `--choices` stabilisce la priorità tra F3, F4 e F5, con F2
 sempre per prima. Sono accettate le permutazioni `2345`, `2354`, `2435`,
@@ -512,6 +513,57 @@ colorare: il report lo indica con `certified`. Non tutte le mappe hanno una
 traccia di questo tipo: in `examples/planar/s11-open-step-192.planar`, con 192
 facce, non compare nessuna configurazione del catalogo e il primo passo è
 aperto. S11 la colora con l'inversa di S10, che però non è garantita.
+
+### S12: catalogo inevitabile e tagli corti
+
+S12 toglie a S11 i passi aperti. Dimostrazioni, limiti e misure sono in
+[Short separating cycles](proof/short_separating_cycles-v1.md). A ogni passo
+prende il primo caso possibile:
+
+1. una faccia con meno di cinque lati: il passo di S10;
+2. una configurazione del catalogo: il passo garantito di S11. Alle 374
+   configurazioni di S11 si aggiungono le 2558 di
+   `reducible_configurations_large.txt`, con anello da 12 a 16, cercate solo se
+   nessuna delle prime corrisponde;
+3. un taglio corto: un insieme di 2–5 archi che separa la mappa in due parti
+   connesse, ciascuna con almeno 2, 3, 4 o 7 vertici rispettivamente. S12 sceglie
+   il taglio con meno archi e divide la mappa;
+4. altrimenti il passo aperto di S10, con un avviso e il contatore
+   `SELECT-S12-F5-OPEN`.
+
+Il quarto caso non si presenta mai se vale il teorema di Steinberger: in ogni
+mappa senza facce sotto i cinque lati e senza tagli corti compare una delle sue
+2822 configurazioni, tutte presenti nel catalogo. Il teorema è pubblicato ed è
+dimostrato al computer; qui non è stato ricontrollato. Sono invece ricontrollate
+la D-riducibilità di tutte le 2932 configurazioni e l'esistenza del passo pari in
+ognuna.
+
+**Divisione.** Il lato più grande resta nella traccia e l'altro è sostituito da
+un pezzo piccolo: due archi uniti, un vertice, due coppie di archi unite o un
+pentagono, secondo il numero di archi del taglio. La riduzione prosegue su
+questa mappa più piccola. Quando la ricostruzione torna alla divisione:
+
+1. scambia catene di Kempe nel lato già colorato e raccoglie le parole che gli
+   archi del taglio possono assumere, finché comprendono tutte quelle di un pezzo
+   di chiusura;
+2. chiude l'altro lato con quel pezzo, lo riduce e lo colora allo stesso modo;
+3. ripete gli scambi che portano alla parola trovata, rinomina i colori e unisce
+   le due colorazioni.
+
+Il secondo pezzo dipende dalla prima colorazione, quindi l'altro lato viene
+ridotto solo durante la ricostruzione. Il procedimento riesce con qualsiasi
+colorazione dei due lati. Le divisioni annidate sono al più log₂ dei vertici,
+perché il lato rimandato è sempre il più piccolo.
+
+**Inversa senza tabelle.** S12 non calcola la tabella dei livelli, che con un
+anello di 16 archi avrebbe più di dieci milioni di parole. Prova in ampiezza gli
+scambi esterni possibili a partire dalla colorazione corrente. La
+D-riducibilità, verificata a parte, assicura che incontra una parola che si
+estende all'interno.
+
+Sulle mappe in cui S11 non ha passi aperti le due strategie fanno le stesse
+fusioni. Non conosciamo mappe in cui serva una divisione con il catalogo
+completo: nei test le divisioni si ottengono togliendo una parte del catalogo.
 
 ### S7: catene pari senza limite di taglia (studio)
 

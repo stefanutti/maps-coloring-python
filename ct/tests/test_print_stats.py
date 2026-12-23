@@ -50,11 +50,11 @@ def test_only_relevant_stats_are_printed(mod, caplog, strategy, kept, dropped):
     assert ('S8-MAX-PRINCIPAL' in names) == (strategy == 's8')
     for prefix in kept:
         assert any(name.startswith(prefix) for name in names), prefix
-    for prefix in dropped + ['SELECT-S10-', 'S10-', 'SELECT-S11-', 'S11-']:
+    for prefix in dropped + ['SELECT-S10-', 'S10-', 'SELECT-S11-', 'S11-', 'SELECT-S12-', 'S12-']:
         assert not any(name.startswith(prefix) for name in names), prefix
 
 
-@pytest.mark.parametrize('strategy', ['s10', 's11'])
+@pytest.mark.parametrize('strategy', ['s10', 's11', 's12'])
 def test_tait_strategies_print_only_their_own_counters(mod, caplog, strategy):
     names = printed(mod, caplog, strategy)
     own = {name for name in mod.stats if name.startswith((f'SELECT-{strategy.upper()}-', f'{strategy.upper()}-'))}

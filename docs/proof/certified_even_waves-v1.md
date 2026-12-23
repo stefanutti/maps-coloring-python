@@ -209,11 +209,12 @@ Two ways to close the gap remain:
   conjecture of S10: one inner switch always leaves a closed rotation.
 - **Prove that a larger catalogue is unavoidable.** Steinberger found an
   unavoidable set of 2822 D-reducible configurations with ring sizes up to 16.
-  Two points separate his set from a complete S11. The unavoidability holds
-  for internally 6-connected triangulations, so a map with a short separating
-  ring needs a different reduction, which cuts it in two pieces. Each
-  configuration would also need an even step, or S11 would have to accept an
-  odd one.
+  The unavoidability holds for internally 6-connected triangulations, so a map
+  with a short separating ring needs a different reduction, which cuts it in two
+  pieces. The S12 strategy follows this way: it adds his configurations, which
+  all contain an even step, and the cuts
+  ([Short separating cycles](short_separating_cycles-v1.md)). It has no open step
+  if his theorem holds.
 
 ## 7. Relation to known work
 

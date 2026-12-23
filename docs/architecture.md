@@ -83,7 +83,7 @@ attuali sono:
 | Area | Elementi principali |
 | --- | --- |
 | CLI e ciclo di esecuzione | `main()` |
-| Statistiche | `initialize_statistics()`, `print_stats()`, dizionario globale `stats`. Tutti i contatori esistono per ogni strategia; la stampa finale omette quelli delle strategie non in uso (`STRATEGY_STATS`, per prefisso: `CASE-F5-*` per S1–S5, `SELECT-S4-*`, `S5-*`/`SELECT-S5-*`, `SELECT-S6-*`, `REBUILD-*`/`EXACT-*`/`MEASURE-*` per S6, S7 e S8, che ne condividono ricostruzione e misura, `S7-*`/`SELECT-S7-*`, `S8-*`/`SELECT-S8-*`, `S10-*`/`SELECT-S10-*`, `S11-*`/`SELECT-S11-*`; casi F2/F3/F4 e scambi casuali per S1–S8). Distribuzioni delle facce e tempi sono sempre stampati. S9 non stampa le statistiche. |
+| Statistiche | `initialize_statistics()`, `print_stats()`, dizionario globale `stats`. Tutti i contatori esistono per ogni strategia; la stampa finale omette quelli delle strategie non in uso (`STRATEGY_STATS`, per prefisso: `CASE-F5-*` per S1–S5, `SELECT-S4-*`, `S5-*`/`SELECT-S5-*`, `SELECT-S6-*`, `REBUILD-*`/`EXACT-*`/`MEASURE-*` per S6, S7 e S8, che ne condividono ricostruzione e misura, `S7-*`/`SELECT-S7-*`, `S8-*`/`SELECT-S8-*`, `S10-*`/`SELECT-S10-*`, `S11-*`/`SELECT-S11-*`, `S12-*`/`SELECT-S12-*`; casi F2/F3/F4 e scambi casuali per S1–S8). Distribuzioni delle facce e tempi sono sempre stampati. S9 non stampa le statistiche. |
 | Ricostruzione | `ariadne_case_f2()` ... `ariadne_case_f5()`, `ariadne_case_any_face()` (S6); `restore_ariadne_step()` (S1–S5) e `restore_ariadne_step_s6()` scelgono il gestore per ogni record |
 | Indici delle facce | `FaceIndex` e helper di aggiornamento |
 | Selezione | `select_edge_to_remove_*()`, `positive_corners()`, gli helper di parità S6/S7/S8 |
@@ -162,7 +162,7 @@ restituisce gli stessi campi di S9, più `rules`: il numero di applicazioni di
 ogni regola inversa, la rotazione più lunga (`longest_rotation`) e il numero
 massimo di giri su un diamante (`longest_diamond`). `diamond_levels()`
 ricalcola a ogni esecuzione la tabella che certifica il diamante.
-Le opzioni `--s9-*` non hanno effetto su S10 e S11.
+Le opzioni `--s9-*` non hanno effetto su S10, S11 e S12.
 La riduzione aggiorna i contatori `SELECT-S10-*` e `S10-MAX-FACE` del
 dizionario `stats` ricevuto; `main()` copia `rules` in `S10-REBUILD-*`.
 
@@ -175,8 +175,28 @@ tabella dei livelli di quelle usate (`reducibility_levels()`).
 `Result` un `Certificate` per ogni passo garantito, all'indice della sua ultima
 fusione, e `open_steps`, gli indici dei passi di riserva.
 `reconstruct_tait_certified()` aggiunge al report `certified` e `open_steps`, con
-i passi numerati da 1. In `main()` la tabella `REDUCIBLE_FIRST` associa a `s10` e
-`s11` le rispettive funzioni di riduzione e ricostruzione.
+i passi numerati da 1. In `main()` la tabella `REDUCIBLE_FIRST` associa a `s10`,
+`s11` e `s12` le rispettive funzioni di riduzione e ricostruzione.
+
+`-s12` usa `even_face_wave_unavoidable.py`, che deriva dalle classi di S11:
+
+| Classe di S11 | Classe di S12 | Che cosa cambia |
+| --- | --- | --- |
+| `CertifiedReduction` | `UnavoidableReduction` | `catalogue()` aggiunge le configurazioni grandi, letture comprese, solo quando servono (`large_patterns()`); `uncovered_step()` divide la mappa invece di fare subito il passo aperto |
+| `ConfigurationState` | `SplitState` | `reach_extension()` cerca gli scambi senza la tabella dei livelli; `restore_split()` colora l'altro lato di un taglio e unisce le colorazioni |
+| `CertifiedResult` | `UnavoidableResult` | `splits` associa all'indice di una mossa `split` il taglio, il lato tolto e la chiusura usata |
+
+`short_cuts.py` contiene la parte sui tagli: `find_splitting_cut()` trova il
+taglio più piccolo, `CLOSINGS` elenca i pezzi di chiusura, `closing_words()` le
+parole che ammettono e `close_side()` costruisce la mappa chiusa. I nuovi archi
+hanno ID nuovi e i vertici del pezzo riprendono i nomi degli estremi del taglio.
+
+Una divisione è una `Move` di tipo `split`, quindi la traccia resta una lista di
+mosse e l'esportazione è quella di S9. L'altro lato si riduce durante la
+ricostruzione: la sua traccia non è nel report, ma i suoi passi entrano nei
+contatori `SELECT-S12-*`. Il report ha in più `splits`, un elemento per ogni
+taglio con il passo, gli archi, i vertici tolti, le due chiusure, l'esito e le
+divisioni annidate. `certified` è vero se nessun lato ha passi aperti.
 
 `KempeSearchExhausted` segnala solo l'esaurimento della ricerca di colorazione:
 2.000 tentativi casuali F5 per S1–S4, budget o classe di Kempe esauriti per S5, budget esaurito per S6
@@ -513,6 +533,7 @@ visualizzazione e all'ispezione dei risultati.
 | `ct/visualizers/` | Visualizzazione separata dei file DOT. |
 | `ct/web_euler_s_formula_at_work/` | Applicazione Flask-SocketIO indipendente dalla pipeline principale. |
 | `ct/plantri/plantri55_modified/` | Sorgenti modificati di plantri, con documentazione e licenza proprie. |
+| `ct/reducible_configurations_large.txt` | Configurazioni di J. P. Steinberger ([arXiv:0905.0043](https://arxiv.org/abs/0905.0043)), riscritte nella notazione di S11. Il file originale non dichiara una licenza e quella del repository non le copre. |
 
 I converter espongono CLI separate e non formano un'unica API. Dipendenze,
 comandi e uso degli esempi sono documentati in

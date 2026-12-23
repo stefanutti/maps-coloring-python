@@ -28,6 +28,15 @@ representation, the historical run took about ten seconds. See the
 and download the
 [DOT input](https://github.com/stefanutti/maps-coloring-python/blob/master/graphs_created_and_colored/Test-1996-Vertices-2994-Edges.dot).
 
+## Credits
+
+The S12 strategy uses 2558 reducible configurations by John P. Steinberger, from
+[An unavoidable set of D-reducible configurations](https://arxiv.org/abs/0905.0043)
+(2009). They are in
+[`reducible_configurations_large.txt`](ct/reducible_configurations_large.txt).
+The original file states no licence, and the licence of this repository does not
+cover them.
+
 ## Videos
 
 Videos of the Python and Java programs are available on the

@@ -5,6 +5,10 @@ when every Tait coloring outside the disc extends to its inside after some
 Kempe switches outside the disc. Deleting any inner edge that lies on two
 different faces of such a disc is therefore a step with a proven inverse.
 See docs/proof/certified_even_waves-v1.md.
+
+S11 uses the catalogue with a ring of at most 11 edges. S12 adds the large one,
+which makes the set unavoidable for the maps without short splitting cuts.
+See docs/proof/short_separating_cycles-v1.md.
 """
 
 from collections import defaultdict
@@ -17,6 +21,7 @@ from even_face_wave_reducible import _noncrossing_matchings
 
 
 CATALOGUE_FILE = Path(__file__).with_suffix('.txt')
+LARGE_CATALOGUE_FILE = CATALOGUE_FILE.with_name('reducible_configurations_large.txt')
 
 
 def parse_configuration(configuration):
@@ -47,17 +52,23 @@ def walk_boundary(faces):
     return outgoing, outside
 
 
-def _load_catalogue():
-    """Group the configurations of the catalogue file by ring size, the number of outgoing edges."""
+def _load_catalogue(path):
+    """Group the configurations of a catalogue file by ring size, the number of outgoing edges."""
     catalogue = {}
-    for line in CATALOGUE_FILE.read_text(encoding='utf-8').splitlines():
+    for line in path.read_text(encoding='utf-8').splitlines():
         if not line.startswith('#'):
             outgoing, _ = walk_boundary(parse_configuration(line))
             catalogue.setdefault(len(outgoing), []).append(line)
     return catalogue
 
 
-CATALOGUE = _load_catalogue()
+CATALOGUE = _load_catalogue(CATALOGUE_FILE)
+
+
+@lru_cache(maxsize=None)
+def large_catalogue():
+    """Read the configurations that S12 adds, only when a map needs them."""
+    return _load_catalogue(LARGE_CATALOGUE_FILE)
 
 
 @lru_cache(maxsize=None)
@@ -104,6 +115,17 @@ def _extends_inside(faces, outside, word):
             chosen.pop()
         return False
     return extend()
+
+
+@lru_cache(maxsize=None)
+def _outline(configuration):
+    faces = parse_configuration(configuration)
+    return faces, walk_boundary(faces)[1]
+
+
+def extends_inside(configuration, word):
+    """Tell whether the colors 1, 2, 3 of the outgoing edges extend to the whole configuration."""
+    return _extends_inside(*_outline(configuration), word)
 
 
 @lru_cache(maxsize=None)
@@ -234,23 +256,31 @@ def _read(configuration, faces, outgoing, start, side, turn):
                    tuple((number[i], turn * (j - base[i]) % len(faces[i])) for i, j in outgoing), hexagon)
 
 
+def _index(configurations):
+    """Group the readings of some configurations by the length across the deleted side."""
+    by_length = defaultdict(dict)
+    for configuration in configurations:
+        faces = parse_configuration(configuration)
+        outgoing, _ = walk_boundary(faces)
+        for i, face in enumerate(faces):
+            if len(face) == 5:
+                for side in (side for side in range(5) if face[side] is not None):
+                    for turn in (1, -1):
+                        pattern = _read(configuration, faces, outgoing, i, side, turn)
+                        if pattern is not None:
+                            # A symmetric configuration has several equal readings.
+                            key = pattern.lengths, pattern.inside
+                            by_length[pattern.lengths[1]].setdefault(key, pattern)
+    return {length: tuple(found.values()) for length, found in by_length.items()}
+
+
 @lru_cache(maxsize=None)
 def patterns():
     """Group the readings of the catalogue by ring size and by the length across the deleted side."""
-    result = {}
-    for ring, configurations in CATALOGUE.items():
-        by_length = defaultdict(dict)
-        for configuration in configurations:
-            faces = parse_configuration(configuration)
-            outgoing, _ = walk_boundary(faces)
-            for i, face in enumerate(faces):
-                if len(face) == 5:
-                    for side in (side for side in range(5) if face[side] is not None):
-                        for turn in (1, -1):
-                            pattern = _read(configuration, faces, outgoing, i, side, turn)
-                            if pattern is not None:
-                                # A symmetric configuration has several equal readings.
-                                key = pattern.lengths, pattern.inside
-                                by_length[pattern.lengths[1]].setdefault(key, pattern)
-        result[ring] = {length: tuple(found.values()) for length, found in by_length.items()}
-    return result
+    return {ring: _index(configurations) for ring, configurations in CATALOGUE.items()}
+
+
+@lru_cache(maxsize=None)
+def large_patterns(ring):
+    """Do the same for one ring size of the large catalogue."""
+    return _index(large_catalogue()[ring])

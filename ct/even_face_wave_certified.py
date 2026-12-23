@@ -4,7 +4,8 @@ S11 follows S10 on faces below five. When every face has at least five sides, it
 deletes a pentagon side inside a configuration of the catalogue. Such a step is
 inverted for every Tait coloring of the smaller graph, with no rotation and no
 inner switch. Without a match S11 falls back on the open pentagon step of S10
-and reports it, because its inverse is not guaranteed.
+and reports it, because its inverse is not guaranteed. S12 derives from the
+classes of this module.
 See docs/proof/certified_even_waves-v1.md.
 """
 
@@ -40,14 +41,15 @@ class CertifiedResult(Result):
     open_steps: tuple = ()
 
 
-def _select_certified_step(faces, adjacency, rank):
+def _select_certified_step(faces, adjacency, rank, catalogue):
     """Find an even pentagon step in a configuration with the smallest ring.
 
     Ties follow S10: the smaller sum of the side faces, the longer neighbor and
-    then the input order of the vertices. Return the ring size, the pattern and
-    the matched faces, or None.
+    then the input order of the vertices. The catalogue lists the patterns of each
+    ring size in increasing order. Return the ring size, the pattern and the
+    matched faces, or None.
     """
-    for ring, by_length in patterns().items():
+    for ring, by_length in catalogue:
         best = None
         for index, face in enumerate(faces):
             if len(face) == 5:
@@ -66,20 +68,24 @@ def _select_certified_step(faces, adjacency, rank):
     return None
 
 
-class _Reduction:
+class CertifiedReduction:
     """The state, the trace and the counters of one S11 reduction."""
+    label = 'S11'
 
-    def __init__(self, g_faces, stats):
-        self.initial = self.state = WaveState.from_faces(g_faces)
+    def __init__(self, initial, stats):
+        self.initial = self.state = initial
         self.stats = stats
         self.moves = []
         self.certificates = {}
         self.open_steps = []
-        self.order = {}
-        for face in g_faces:
-            for u, _ in face:
-                self.order.setdefault(u, len(self.order))
         self._refresh()
+        self.order = {}
+        for face in initial.g_faces:
+            for dart in face:
+                self.order.setdefault(self.darts[dart][0], len(self.order))
+
+    def catalogue(self):
+        return patterns().items()
 
     def _refresh(self):
         self.darts = _darts(self.state.edges)
@@ -104,48 +110,68 @@ class _Reduction:
         self.state = self.moves[-1].after
         self._refresh()
         self.stats[stat] = self.stats.get(stat, 0) + 1
-        self.stats['S11-MAX-FACE'] = max(self.stats.get('S11-MAX-FACE', 0), merged)
-        logger.info('S11 step %s: %s edge %s (case: %s, %s -> %s, %sfaces left: %s)',
-                    len(self.moves), stat, ends, first, second, merged, note, len(self.state.g_faces))
+        longest = f'{self.label}-MAX-FACE'
+        self.stats[longest] = max(self.stats.get(longest, 0), merged)
+        logger.info('%s step %s: %s edge %s (case: %s, %s -> %s, %sfaces left: %s)',
+                    self.label, len(self.moves), stat, ends, first, second, merged, note, len(self.state.g_faces))
 
     def small_face_step(self, index, dart):
         if not _keeps_wave_even(self.state, self.adjacency, index, dart):
             self.close_wave()
         length = len(self.state.g_faces[index])
-        self.apply(f'SELECT-S11-F{length}', 'digon' if length == 2 else 'single', dart, index)
+        self.apply(f'SELECT-{self.label}-F{length}', 'digon' if length == 2 else 'single', dart, index)
 
     def pentagon_step(self):
-        """Start a wave with one merger, or with two when the neighbor is even."""
-        faces = self.state.g_faces
+        """Start a wave inside a configuration, when there is one."""
         self.close_wave()
-        match = _select_certified_step(faces, self.adjacency, self.rank)
+        match = _select_certified_step(self.state.g_faces, self.adjacency, self.rank, self.catalogue())
         if match is None:
-            _, index, dart, hexagon = _select_pentagon_step(faces, self.adjacency, self.rank)
-            stat, note = 'SELECT-S11-F5-OPEN', ''
-            self.open_steps.append(len(self.moves))
-            logger.warning('S11 step %s has no configuration in the catalogue: its inverse is not guaranteed', len(self.moves) + 1)
+            self.uncovered_step()
         else:
             ring, pattern, placed = match
+            faces = self.state.g_faces
             index, position = placed[0]
-            dart = faces[index][position]
-            hexagon = placed[pattern.hexagon][0] if pattern.hexagon else None
-            stat = f'SELECT-S11-RING-{ring}'
-            note = f"configuration: {'-'.join(map(str, sorted(pattern.lengths)))}, "
-            certificate = Certificate(pattern.configuration, 1 if hexagon is None else 2,
+            certificate = Certificate(pattern.configuration, 2 if pattern.hexagon else 1,
                                       frozenset(abs(d) for i, _ in placed for d in faces[i]),
                                       tuple(pattern.outgoing_vertices(faces, placed, self.darts)))
+            self.even_step(f'SELECT-{self.label}-RING-{ring}', index, faces[index][position],
+                           placed[pattern.hexagon][0] if pattern.hexagon else None,
+                           f"configuration: {'-'.join(map(str, sorted(pattern.lengths)))}, ")
+            self.certificates[len(self.moves) - 1] = certificate
+
+    def uncovered_step(self):
+        """Take the open step of S10 on a map without any configuration."""
+        _, index, dart, hexagon = _select_pentagon_step(self.state.g_faces, self.adjacency, self.rank)
+        self.open_steps.append(len(self.moves))
+        logger.warning('%s step %s has no configuration in the catalogue: its inverse is not guaranteed',
+                       self.label, len(self.moves) + 1)
+        self.even_step(f'SELECT-{self.label}-F5-OPEN', index, dart, hexagon)
+
+    def even_step(self, stat, index, dart, hexagon, note=''):
+        """Merge a pentagon with one neighbor, or with two when the first is even."""
         if hexagon is None:
             self.apply(stat, 'start', dart, index, note)
         else:
             # The hexagon loses the common vertex. It is then a pentagon and
             # meets the merged face along a single replacement edge.
+            faces = self.state.g_faces
             (between,) = {abs(d) for d in faces[index]} & {abs(d) for d in faces[hexagon]}
             self.apply(stat, 'single', dart, index, note)
             edge = next(edge_id for (edge_id, _, _), path in self.moves[-1].created if between in map(abs, path))
             dart = min((edge, -edge), key=lambda d: len(self.state.g_faces[self.adjacency.face_of[d]]))
-            self.apply('SELECT-S11-F5-HEXAGON', 'start', dart, self.adjacency.face_of[dart])
-        if match is not None:
-            self.certificates[len(self.moves) - 1] = certificate
+            self.apply(f'SELECT-{self.label}-F5-HEXAGON', 'start', dart, self.adjacency.face_of[dart])
+
+    def run(self):
+        while not self.state.is_theta:
+            small = _select_small_face(self.state.g_faces, self.adjacency, self.rank)
+            if small is None:
+                self.pentagon_step()
+            else:
+                self.small_face_step(*small)
+        if self.open_steps:
+            logger.info('%s certificate: %s of the pentagon steps have no guarantee', self.label, len(self.open_steps))
+        else:
+            logger.info('%s certificate: every step has a proven inverse, so the reconstruction cannot stop', self.label)
 
 
 def reduce_to_theta_certified(g_faces, stats=None):
@@ -153,18 +179,9 @@ def reduce_to_theta_certified(g_faces, stats=None):
 
     The optional dictionary receives the SELECT-S11-* and S11-MAX-FACE counters.
     """
-    reduction = _Reduction(g_faces, {} if stats is None else stats)
-    while not reduction.state.is_theta:
-        small = _select_small_face(reduction.state.g_faces, reduction.adjacency, reduction.rank)
-        if small is None:
-            reduction.pentagon_step()
-        else:
-            reduction.small_face_step(*small)
+    reduction = CertifiedReduction(WaveState.from_faces(g_faces), {} if stats is None else stats)
+    reduction.run()
     moves = tuple(reduction.moves)
-    if reduction.open_steps:
-        logger.info('S11 certificate: %s of the pentagon steps have no guarantee', len(reduction.open_steps))
-    else:
-        logger.info('S11 certificate: every step has a proven inverse, so the reconstruction cannot stop')
     return CertifiedResult('SUCCESS', 'theta', MODE, reduction.initial, reduction.state, moves, (),
                            certificates=tuple(reduction.certificates.get(i) for i in range(len(moves))),
                            open_steps=tuple(reduction.open_steps))
@@ -172,6 +189,17 @@ def reduce_to_theta_certified(g_faces, stats=None):
 
 class ConfigurationState(TaitState):
     """A Tait coloring that can also refill a D-reducible configuration."""
+
+    def restore_last(self, result, left):
+        """Undo the last merger of a trace, or its last certified step.
+
+        Return the number of mergers undone, 0 when the merger is blocked.
+        """
+        certificate = result.certificates[left - 1]
+        if certificate is None:
+            return int(restore_colors(result.moves[left - 1], self))
+        self.restore_step(result.moves[left - certificate.moves:left], certificate)
+        return certificate.moves
 
     def restore_step(self, moves, certificate):
         """Undo the mergers of a certified step together.
@@ -185,8 +213,15 @@ class ConfigurationState(TaitState):
             self.colors[move.selected[0]] = VALID_COLORS[0]
         for edge in certificate.edges:
             self.colors.pop(edge, None)
+        rounds = self.reach_extension(certificate, self._terminals(certificate.vertices, certificate.edges))
+        if not self.fill(certificate.edges):
+            raise ValueError('A D-reducible configuration could not be recolored')
+        self.rules['configuration'] += 1
+        self.rules['longest_configuration'] = max(self.rules['longest_configuration'], rounds)
+
+    def reach_extension(self, certificate, terminals):
+        """Follow the table of levels until the outgoing colors extend. Return the number of rounds."""
         levels = reducibility_levels(certificate.configuration)
-        terminals = self._terminals(certificate.vertices, certificate.edges)
         word = sum((VALID_COLORS.index(self.colors[edge]) + 1) << 2 * i for i, edge in enumerate(terminals))
         rounds = 0
         while levels[word]:
@@ -198,10 +233,7 @@ class ConfigurationState(TaitState):
                 self._flip(path, pair)
             word ^= mask
             rounds += 1
-        if not self.fill(certificate.edges):
-            raise ValueError('S11 could not recolor a configuration')
-        self.rules['configuration'] += 1
-        self.rules['longest_configuration'] = max(self.rules['longest_configuration'], rounds)
+        return rounds
 
     def _switches(self, vertices, terminals, fixed):
         """List the switches of some, but not all, chains in the colors other than the fixed one."""
@@ -223,22 +255,23 @@ class ConfigurationState(TaitState):
 
 def reconstruct_tait_certified(result):
     """Color Theta and invert an S11 trace, with the S10 rules on its other steps."""
-    final = result.final
-    state = ConfigurationState(final.edges, {edge: color for (edge, _, _), color in zip(final.edges, VALID_COLORS)})
-    left = len(result.moves)
-    blocked = False
-    while left and not blocked:
-        certificate = result.certificates[left - 1]
-        if certificate is not None:
-            state.restore_step(result.moves[left - certificate.moves:left], certificate)
-            left -= certificate.moves
-        elif restore_colors(result.moves[left - 1], state):
-            left -= 1
-        else:
-            blocked = True
+    return rebuild(result, ConfigurationState(result.final.edges, theta_colors(result.final)))
+
+
+def theta_colors(theta):
+    return {edge: color for (edge, _, _), color in zip(theta.edges, VALID_COLORS)}
+
+
+def rebuild(result, state):
+    """Invert a trace from a coloring of its final state, as far as the rules allow."""
+    left, undone = len(result.moves), 1
+    while left and undone:
+        undone = state.restore_last(result, left)
+        left -= undone
+    blocked = left > 0
     reached = result.moves[left - 1].after if blocked else result.initial
     if not is_well_colored(reached.graph(state.colors)):
-        raise ValueError('S11 produced an invalid Tait coloring during reconstruction')
+        raise ValueError('The reconstruction produced an invalid Tait coloring')
     restored = result.moves[left:]
     return {'status': 'PARTIAL' if blocked and restored else 'NOT_VERIFIED' if blocked else 'SUCCESS',
             'restored_moves': len(restored), 'restored_digons': sum(move.kind == 'digon' for move in restored),

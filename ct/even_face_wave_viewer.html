@@ -99,7 +99,8 @@
     const trace = JSON.parse(raw);
     const byId = id => document.getElementById(id);
     const palette = { ink: "#17243b", edge: "#8491a4", wave: "#175ac4", chosen: "#bc4019", created: "#127455" };
-    const kinds = { start: "Avvio dell’onda", single: "Fusione singola", double: "Fusione doppia", digon: "Eliminazione F2" };
+    const kinds = { start: "Avvio dell’onda", single: "Fusione singola", double: "Fusione doppia", digon: "Eliminazione F2",
+                    split: "Divisione lungo un taglio corto" };
     const reasons = {
       theta: "Theta raggiunto", no_admissible_move: "Sequenza bloccata", wave_eliminated: "Onda eliminata",
       state_limit: "Limite di stati raggiunto", time_limit: "Limite di tempo raggiunto",
@@ -129,8 +130,10 @@
       });
     }
     for (const move of trace.moves) {
-      for (const [[edge], darts] of move.created_edges) {
-        paths.set(edge, darts);
+      for (const [[edge, u, v], darts] of move.created_edges) {
+        // The inner edges of a closing replace no edge: draw them straight.
+        if (darts.length) paths.set(edge, darts);
+        else routes.set(edge, [positions.get(u), positions.get(v)]);
       }
     }
     const activeEdges = new Map(initial.edges.map(edge => [edge[0], edge]));
@@ -258,7 +261,9 @@
       byId("next").disabled = !move;
       byId("action").textContent = move ? kinds[move.kind] : reasons[trace.reason] || trace.reason;
       byId("detail").textContent = move
-        ? `Archi #${move.edges.join(", #")} · Vertici soppressi ${move.vertices.join(", ")}` +
+        ? `Archi #${move.edges.join(", #")} · ` +
+          (move.kind === "split" ? `Vertici del lato sostituito: ${move.vertices.length}`
+                                 : `Vertici soppressi ${move.vertices.join(", ")}`) +
           (move.event === "WAVE_ENDED_F2" ? " · Onda terminata con la F2" : "")
         : "Stato finale della sequenza registrata.";
       byId("rejections").hidden = !rejectedCount;

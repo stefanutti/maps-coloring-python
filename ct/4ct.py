@@ -155,6 +155,7 @@ from even_face_wave import InvalidMove, reduce_to_theta, write_trace
 from even_face_wave_certified import reconstruct_tait_certified, reduce_to_theta_certified
 from even_face_wave_reducible import reconstruct_tait_reducible_first, reduce_to_theta_reducible_first
 from even_face_wave_tait import reconstruct_tait
+from even_face_wave_unavoidable import reconstruct_tait_unavoidable, reduce_to_theta_unavoidable
 
 from ct.converters.ct_create_random_maps_from_2v import PlanarGraphGenerator
 
@@ -284,6 +285,13 @@ def initialize_statistics():
                 'S11-REBUILD-PENTAGON-ROTATION', 'S11-REBUILD-PENTAGON-INNER-SWITCH',
                 'S11-REBUILD-LONGEST-CONFIGURATION', 'S11-REBUILD-LONGEST-ROTATION'):
         stats[key] = 0
+    # The catalogue of S12 is unavoidable, so S12 adds the rules of its open steps only if it ever takes one.
+    for key in ('SELECT-S12-F2', 'SELECT-S12-F3', 'SELECT-S12-F4', *(f'SELECT-S12-RING-{ring}' for ring in range(6, 17)),
+                *(f'SELECT-S12-SPLIT-{size}' for size in range(2, 6)), 'SELECT-S12-F5-OPEN', 'SELECT-S12-F5-HEXAGON',
+                'S12-MAX-FACE', 'S12-REBUILD-DIGON-DIRECT', 'S12-REBUILD-TRIANGLE-DIRECT',
+                'S12-REBUILD-QUADRILATERAL-DIRECT', 'S12-REBUILD-QUADRILATERAL-ONE-SWITCH', 'S12-REBUILD-CONFIGURATION',
+                'S12-REBUILD-LONGEST-CONFIGURATION', *(f'S12-REBUILD-SPLIT-{size}' for size in range(2, 6))):
+        stats[key] = 0
     stats['EXACT-MAX-VERTICES'] = 0
 
     stats['TOTAL_RANDOM_KEMPE_SWITCHES'] = 0
@@ -302,7 +310,7 @@ def initialize_statistics():
 # Statistics that only make sense for some strategies: name prefix -> strategies that update them.
 # Statistics with any other prefix (face distributions, times) are printed for every strategy.
 # The F2/F3/F4 cases and the random switches belong to the reconstruction along Ariadne's thread,
-# which S10 and S11 do not use. REBUILD-*, EXACT-* and MEASURE-* belong to the reconstruction
+# which S10, S11 and S12 do not use. REBUILD-*, EXACT-* and MEASURE-* belong to the reconstruction
 # (restore_ariadne_step_s6) and the perimeter measurement shared by S6, S7 and S8.
 ARIADNE_STRATEGIES = ('s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8')
 STRATEGY_STATS = {
@@ -327,12 +335,15 @@ STRATEGY_STATS = {
     'S10-': ('s10',),
     'SELECT-S11-': ('s11',),
     'S11-': ('s11',),
+    'SELECT-S12-': ('s12',),
+    'S12-': ('s12',),
 }
 
 # Strategies that delete only edges on faces of length at most five: reduction and Tait reconstruction.
 REDUCIBLE_FIRST = {
     's10': (reduce_to_theta_reducible_first, reconstruct_tait_reducible_first),
     's11': (reduce_to_theta_certified, reconstruct_tait_certified),
+    's12': (reduce_to_theta_unavoidable, reconstruct_tait_unavoidable),
 }
 
 
@@ -342,7 +353,7 @@ def print_stats(strategy=None):
 
     Parameters
     ----------
-        strategy: 's1' ... 's11'. Statistics of other strategies (STRATEGY_STATS)
+        strategy: 's1' ... 's12'. Statistics of other strategies (STRATEGY_STATS)
             are omitted; None prints everything
     """
 
@@ -3017,6 +3028,7 @@ def main(*, profiler=None):
     group_selection.add_argument("-s3", "--selection3", help="Edge selection strategy 3: for F5 faces, select edge with one shared vertex with adjacent F5/F6", action='store_true', default=False)
     group_selection.add_argument("-s4", "--selection4", help="Edge selection strategy 4: unavoidable set — max neighbor for F2/F3/F4, F5 pairs with locality", action='store_true', default=False)
     group_selection.add_argument("-s5", "--selection5", help="Edge selection strategy 5: v17 positive corners with deterministic Kempe repair (no random switches)", action='store_true', default=False)
+    group_selection.add_argument("-s12", "--selection12", help="Experimental S12: like S11 with an unavoidable catalogue and splits along short cuts", action='store_true', default=False)
     group_selection.add_argument("-s11", "--selection11", help="Experimental S11: even-face waves inside D-reducible configurations with Tait reconstruction", action='store_true', default=False)
     group_selection.add_argument("-s10", "--selection10", help="Experimental S10: reducible-first even-face waves with Tait reconstruction", action='store_true', default=False)
     group_selection.add_argument("-s9", "--selection9", help="Experimental S9: even-face wave reduction to Theta with Tait reconstruction", action='store_true', default=False)
@@ -3032,7 +3044,7 @@ def main(*, profiler=None):
     parser.add_argument("--s9-memory-limit-mb", type=float, help="S9 traced Python memory limit in MiB")
     parser.add_argument("--s9-full-rejections", action='store_true',
                         help="S9 record every rejected candidate individually")
-    parser.add_argument("--profile", action="store_true", help="Enable cProfile for S9, S10 and S11")
+    parser.add_argument("--profile", action="store_true", help="Enable cProfile for S9, S10, S11 and S12")
     args = parser.parse_args()
     if args.kempe_search_limit < 1:
         parser.error("--kempe-search-limit must be positive")
@@ -3044,7 +3056,7 @@ def main(*, profiler=None):
     if args.output2 is not None and (not output2_extension or output2_extension == '.'):
         parser.error("-o2 requires a filename with an extension")
 
-    uses_even_face_wave = args.selection9 or args.selection10 or args.selection11
+    uses_even_face_wave = args.selection9 or args.selection10 or args.selection11 or args.selection12
     if profiler is not None and (args.profile or not uses_even_face_wave):
         profiler.enable()
 
@@ -3067,7 +3079,7 @@ def main(*, profiler=None):
         selection_strategy = select_edge_to_remove_even_faces_restart_away
     else:
         selection_strategy = select_edge_to_remove_first_fit
-    strategy_name = next((name for name in ('s2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11')
+    strategy_name = next((name for name in ('s2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12')
                           if getattr(args, 'selection' + name[1:])), 's1')
     reduce_first, reconstruct_first = REDUCIBLE_FIRST.get(strategy_name, (None, None))
 

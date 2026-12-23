@@ -1,0 +1,2571 @@
+# D-reducible configurations with 12 to 16 outgoing edges, no face below five and
+# an even pentagon step inside, in order of increasing ring. The format is that
+# of reducible_configurations.txt.
+#
+# Source: John P. Steinberger, An unavoidable set of D-reducible configurations,
+# 2009, https://arxiv.org/abs/0905.0043, ancillary file U_2822.conf.
+# These are the 2558 configurations of his unavoidable set with a ring of at
+# least 12 edges, written in the format of this program. The other 264 are also
+# in reducible_configurations.txt, which was enumerated independently.
+# The list is his work. His file states no licence, and the licence of this
+# repository does not cover it.
+#
+# Checked by experiments/unavoidable_waves_study.py catalogue.
+b---c acd--- a-efgdb bcg--- c---f ce---g cf---d
+b---c acd-- a---db bc-ef- d---gf degh-- e---hf fg---
+b---c acd-- a---db bc-ef- d--ghf deh--- e---h eg---f
+b---c acd-- a---edb bcef- c---gfd degh-- e---hf fg---
+b---c acd-- a---edb bcef- c---gfd degh--- e--hf fg---
+b---c acd-- a---edb bcef- c---ghfd deh--- e---h eg--f
+b---c acd-- a---edb bcef- c--ghfd deh--- e---h eg---f
+b---c acd-- a---edb bcef-- c---gfd degh- e---hf fg---
+b---c acd-- a---edb bcef-- c---ghfd deh-- e---h eg--f
+b---c acd-- a---edb bcef-- c--ghfd deh--- e---h eg--f
+b---c acd-- a---edb bcef-- c-ghfd deh--- e---h eg---f
+b---c acd-- a---edb bcef--- c--gfd degh- e---hf fg---
+b---c acd-- a---edb bcef--- c--ghfd deh-- e---h eg--f
+b---c acd-- a---edb bcef--- c-ghfd deh-- e---h eg---f
+b---c acd-- a---edb bcefg- c---hfd deh--g df--- e---f
+b---c acd-- a---edb bcefg-- c---fd de--hg dfh-- f---g
+b---c acd-- a---edb bcefg-- c---fd de-hg dfh--- f---g
+b---c acd-- a---edb bcefg-- c---hfd deh-g df--- e---f
+b---c acd-- a---edb bcefg-- c--fd de---hg dfh-- f---g
+b---c acd-- a---edb bcefg-- c--fd de--hg dfh--- f---g
+b---c acd-- a---edb bcefg-- c--hfd deh--g df--- e---f
+b---c acd-- a---edb bcefg--- c--fd de-hg dfh--- f---g
+b---c acd-- a---edb bcefg--- c-hfd deh--g df--- e---f
+b---c acd-- a---edb bcefgh- c---fd de---g df--h dg---
+b---c acd-- a---edb bcefgh- c---fd de--g df---h dg---
+b---c acd-- a---edb bcefgh- c--fd de---g df---h dg---
+b---c acd-- a---edb bcefgh-- c---fd de--g df--h dg---
+b---c acd-- a---edb bcefgh-- c--fd de---g df--h dg---
+b---c acd-- a---edb bcefgh--- c--fd de--g df--h dg---
+b---c acd-- a---efdb bcf-- c---gf cegh--d e--hf fg---
+b---c acd-- a---efdb bcf-- c---gf cegh-d e---hf fg---
+b---c acd-- a---efdb bcf-- c--gf cegh---d e--hf fg---
+b---c acd-- a---efdb bcf-- c--ghf ceh--d e---h eg---f
+b---c acd-- a---efdb bcf-- c-ghf ceh---d e---h eg---f
+b---c acd-- a---efdb bcf--- c--gf cegh--d e--hf fg---
+b---c acd-- a---efdb bcf--- c--gf cegh-d e---hf fg---
+b---c acd-- a---efdb bcf--- c-ghf ceh--d e---h eg---f
+b---c acd-- a---efdb bcfg- c---hf ceh--gd df--- e---f
+b---c acd-- a---efdb bcfg-- c---f ce--hgd dfh-- f---g
+b---c acd-- a---efdb bcfg-- c---f ce-hgd dfh--- f---g
+b---c acd-- a---efdb bcfg-- c---hf ceh-gd df--- e---f
+b---c acd-- a---efdb bcfg--- c---hf cehgd dfh-- e---gf
+b---c acd-- a---efdb bcfg--- c---hf cehgd dfh--- e--gf
+b---c acd-- a---efdb bcfg--- c--hf ceh-gd df--- e---f
+b---c acd-- a---efdb bcfgh- c---f ce--gd df---h dg---
+b---c acd-- a---efgdb bcg-- c---f ce--hg cfh--d f---g
+b---c acd-- a---efgdb bcg-- c---f ce-hg cfh---d f---g
+b---c acd-- a---efgdb bcg-- c---hf ceh--g cf--d e---f
+b---c acd-- a---efgdb bcg-- c---hf ceh-g cf---d e---f
+b---c acd-- a---efgdb bcg--- c---f ce--hg cfh-d f---g
+b---c acd-- a---efgdb bcg--- c---hf ceh-g cf--d e---f
+b---c acd-- a---efgdb bcgh- c---f ce--g cf---hd dg---
+b---c acd-- a---efghdb bch-- c---f ce--g cf---h cg--d
+b---c acd-- a--edb bcef-- c---gfd degh-- e---hf fg---
+b---c acd-- a--edb bcef-- c--ghfd deh--- e---h eg---f
+b---c acd-- a--edb bcefg-- c---fd de--hg dfh--- f---g
+b---c acd-- a--edb bcefgh-- c---fd de---g df--h dg---
+b---c acd-- a--efdb bcf-- c---gf cegh--d e---hf fg---
+b---c acd-- a--efdb bcf-- c--ghf ceh---d e---h eg---f
+b---c acd-- a--efdb bcf--- c---gf cegh--d e--hf fg---
+b---c acd-- a--efdb bcf--- c---gf cegh-d e---hf fg---
+b---c acd-- a--efdb bcf--- c--ghf ceh--d e---h eg---f
+b---c acd-- a--efdb bcf--- c-ghf ceh---d e---h eg---f
+b---c acd-- a--efdb bcfg-- c---f ce--hgd dfh--- f---g
+b---c acd-- a--efdb bcfg--- c---f ce-hgd dfh--- f---g
+b---c acd-- a--efdb bcfg--- c--hf ceh--gd df--- e---f
+b---c acd-- a--efgdb bcg-- c---f ce---hg cfh--d f---g
+b---c acd-- a--efgdb bcg-- c---f ce--hg cfh---d f---g
+b---c acd-- a--efgdb bcg-- c---hf ceh--g cf---d e---f
+b---c acd-- a--efgdb bcg--- c---hf ceh--g cf--d e---f
+b---c acd-- a--efgdb bcgh-- c---f ce---g cf--hd dg---
+b---c acd-- a--efghdb bch-- c---f ce---g cf---h cg--d
+b---c acd-- a--efghdb bch-- c---f ce--g cf---h cg---d
+b---c acd-- a-efdb bcfg--- c---f ce--hgd dfh--- f---g
+b---c acd-- a-efg-db bc--- c---f ce--hg cfh--- f---g
+b---c acd-- a-efgdb bcg--- c---f ce--hg cfh---d f---g
+b---c acd-- a-efgdb bcgh--- c---f ce---g cf--hd dg---
+b---c acd-- a-efghdb bch-- c---f ce---g cf---h cg---d
+b---c acd--- a--edb bcef-- c---gfd degh- e---hf fg---
+b---c acd--- a--edb bcef-- c-ghfd deh--- e---h eg---f
+b---c acd--- a--edb bcef--- c--gfd degh- e---hf fg---
+b---c acd--- a--edb bcef--- c-ghfd deh-- e---h eg---f
+b---c acd--- a--edb bcefg- c---hfd deh--g df--- e---f
+b---c acd--- a--edb bcefg-- c---fd de-hg dfh--- f---g
+b---c acd--- a--edb bcefg-- c--fd de--hg dfh--- f---g
+b---c acd--- a--edb bcefg-- c--hfd deh--g df--- e---f
+b---c acd--- a--edb bcefg--- c--fd de-hg dfh--- f---g
+b---c acd--- a--edb bcefg--- c-hfd deh--g df--- e---f
+b---c acd--- a--edb bcefgh- c---fd de--g df---h dg---
+b---c acd--- a--edb bcefgh- c--fd de---g df---h dg---
+b---c acd--- a--efdb bcf--- c--gf cegh-d e---hf fg---
+b---c acd--- a--efdb bcfg-- c---hf ceh-gd df--- e---f
+b---c acd--- a--efdb bcfg--- c---hf cehgd dfh--- e--gf
+b---c acd--- a--efdb bcfg--- c--hf cehgd dfh--- e---gf
+b---c acd--- a--efdb bcfgh- c---f ce--gd df---h dg---
+b---c acd--- a--efgdb bcg--- c---f ce--hg cfh-d f---g
+b---c acd--- a--efgdb bcg--- c---hf ceh-g cf--d e---f
+b---c acd--- a-edb bcef--- c---gfd degh- e---hf fg---
+b---c acd--- a-edb bcef--- c-ghfd deh--- e---h eg---f
+b---c acd--- a-edb bcefg-- c---hfd deh--g df--- e---f
+b---c acd--- a-edb bcefg-- c--hfd deh---g df--- e---f
+b---c acd--- a-edb bcefg--- c---fd de-hg dfh--- f---g
+b---c acd--- a-edb bcefg--- c---hfd deh-g df--- e---f
+b---c acd--- a-edb bcefg--- c--hfd deh--g df--- e---f
+b---c acd--- a-efdb bcfg--- c---f ce-hgd dfh--- f---g
+b---c acd--- a-efdb bcfg--- c---hf ceh-gd df--- e---f
+b---c acd--- a-efgdb bcg-- c---f ce---hg cfh--d f---g
+b---c acd--- a-efgdb bcg-- c---f ce--hg cfh---d f---g
+b---c acd--- a-efgdb bcg--- c---f ce---hg cfh-d f---g
+b---c acd--- a-efgdb bcg--- c---f ce-hg cfh---d f---g
+b---c acd--- a-efgdb bcgh- c---f ce---g cf---hd dg---
+b---c acd--- a-efghdb bch-- c---f ce---g cf---h cg--d
+b---c acde- a---fdb bcfghe bdh--- c---gd df---h dg---e
+b---c acde-- a---fdb bcfge bdg--- c---hgd dfh--e f---g
+b---c acde-- a---fdb bcfghe bdh-- c---gd df---h dg---e
+b---c acde-- a---fdb bcfghe bdh--- c--gd df---h dg---e
+b---c acde-- a---fgdb bcgh-e bd--- c---g cf--hd dg---
+b---c acde-- a--fgdb bcgh-e bd--- c---g cf---hd dg---
+b---c acde-- a--fgdb bcghe bdh--- c---g cf---hd dg---e
+b---cd ade-- a---fd acfgheb bdh-- c---gd df---h dg---e
+b---cd ade-- a---fd acfgheb bdh--- c---gd df--h dg---e
+b---c acd-- a---db bc-ef- d---gf deghi- e--hf fg---i fh---
+b---c acd-- a---db bc-ef- d---ghif dei-- e---h eg--i eh--f
+b---c acd-- a---db bc-ef- d--gf deghi-- e--hf fg---i fh---
+b---c acd-- a---db bc-ef- d--gf deghi--- e--hf fg--i fh---
+b---c acd-- a---db bc-ef- d--ghif dei-- e---h eg---i eh--f
+b---c acd-- a---db bc-efg- d--hf deh--ig dfi-- e---f f---g
+b---c acd-- a---db bc-efgh- d---f de--g df--ih dgi-- g---h
+b---c acd-- a---db bc-efgh- d---f de--g df-ih dgi--- g---h
+b---c acd-- a---db bc-efgh- d---f de--ig dfi-h dg--- f---g
+b---c acd-- a---db bc-efgh- d---if dei-g df--h dg--- e---f
+b---c acd-- a---db bc-efgh- d--if dei--g df--h dg--- e---f
+b---c acd-- a---db bc-efghi- d---f de--g df--h dg--i dh---
+b---c acd-- a---edb bce-- c-fgh-d e---ig efi-h eg--- f---g
+b---c acd-- a---edb bce-- c-fgh-d e--ig efi--h eg--- f---g
+b---c acd-- a---edb bce-- c-fghi-d e---g ef--h eg--i eh---
+b---c acd-- a---edb bcef- c---gfd degh- e---ihf fgi-- g---h
+b---c acd-- a---edb bcef- c---gfd degh-- e-ihf fgi--- g---h
+b---c acd-- a---edb bcef- c---gfd deghi- e--hf fg---i fh---
+b---c acd-- a---edb bcef- c---ghfd dehi- e---h eg--if fh---
+b---c acd-- a---edb bcef- c---ghifd dei-- e---h eg--i eh--f
+b---c acd-- a---edb bcef- c--ghfd deh-- e---ih egi--f g---h
+b---c acd-- a---edb bcef- c--ghfd deh--- e---ih egi-f g---h
+b---c acd-- a---edb bcef- c--ghfd dehi- e---h eg---if fh---
+b---c acd-- a---edb bcef- c--ghifd dei-- e---h eg---i eh--f
+b---c acd-- a---edb bcef- c--ghifd dei-- e---h eg--i eh---f
+b---c acd-- a---edb bcef- c-ghifd dei--- e---h eg---i eh--f
+b---c acd-- a---edb bcef-- c---gfd degh-- e-ihf fgi-- g---h
+b---c acd-- a---edb bcef-- c-gfd degh-- e---ihf fgi-- g---h
+b---c acd-- a---edb bcef-- c-ghifd dei-- e---h eg--i eh---f
+b---c acd-- a---edb bcef-gh- c--fd de--- d--ih dgi-- g---h
+b---c acd-- a---edb bcefg- c---hfd dehig dfi-- e---if fh---g
+b---c acd-- a---edb bcefg- c--hifd dei-g df--- e---i eh---f
+b---c acd-- a---edb bcefg-- c---hfd dehig dfi-- e---if fh--g
+b---c acd-- a---edb bcefg-- c--fd de-hig dfi-- f---i fh---g
+b---c acd-- a---edb bcefg-- c-hfd dehi-g df--- e---if fh---
+b---c acd-- a---edb bcefg--- c--fd de--hg dfhi- f--ig gh---
+b---c acd-- a---edb bcefg--- c--hfd dehig dfi-- e---if fh--g
+b---c acd-- a---edb bcefg--- c--hfd dehig dfi--- e--if fh--g
+b---c acd-- a---edb bcefg--- c-hfd dehig dfi--- e--if fh---g
+b---c acd-- a---edb bcefgh- c--fd de---g df-ih dgi--- g---h
+b---c acd-- a---edb bcefgh-- c--fd de--g df--ih dgi-- g---h
+b---c acd-- a---efdb bcf-- c--gf ceghi-d e---hf fg--i fh---
+b---c acd-- a---efdb bcf-- c--ghif cei-d e---h eg--i eh---f
+b---c acd-- a---efdb bcfg- c---f ce-higd dfi--- f---i fh--g
+b---c acd-- a---efdb bcfg- c---hf cehigd dfi-- e---if fh---g
+b---c acd-- a---efdb bcfg- c---hif ceigd dfi--- e---i eh--gf
+b---c acd-- a---efdb bcfg- c--hf cehi-gd df--- e---if fh---
+b---c acd-- a---efdb bcfg- c-hif cei---gd df--- e---i eh--f
+b---c acd-- a---efdb bcfg-- c---hf cehigd dfi-- e---if fh--g
+b---c acd-- a---efdb bcfg-- c---hf cehigd dfi--- e--if fh--g
+b---c acd-- a---efdb bcfg-- c---hif ceigd dfi-- e---i eh--gf
+b---c acd-- a---efdb bcfg-- c--hf cehigd dfi--- e--if fh---g
+b---c acd-- a---efdb bcfg--- c---hif ceigd dfi-- e---i eh-gf
+b---c acd-- a---efdb bcfg--- c--hf cehgd dfhi--- e-igf gh---
+b---c acd-- a---efdb bcfgh-- c---f ce-gd df--ih dgi-- g---h
+b---c acd-- a---efdb bcfgh--- c--if ceigd dfi--h dg--- e--gf
+b---c acd-- a---efdb bcfghi- c---f ce-gd df---h dg--i dh---
+b---c acd-- a---efdb bcfghi- c---f ce-gd df--h dg---i dh---
+b---c acd-- a---efdb bcfghi-- c---f ce-gd df--h dg--i dh---
+b---c acd-- a---efgdb bcg-- c---hf cehig cfi---d e--if fh--g
+b---c acd-- a---efgdb bcg-- c---hf cehig cfi--d e---if fh--g
+b---c acd-- a---efgdb bcg-- c--hf cehig cfi---d e--if fh---g
+b---c acd-- a---efgdb bcg-- c--hif cei-g cf--d e---i eh---f
+b---c acd-- a---efgdb bcg--- c---hf cehig cfi--d e--if fh--g
+b---c acd-- a---efgdb bcg--- c---hf cehig cfi-d e---if fh--g
+b---c acd-- a---efgdb bcg--- c--hf cehig cfi--d e--if fh---g
+b---c acd-- a---efgdb bcg--- c-hif cei--g cf--d e---i eh--f
+b---c acd-- a---efgdb bcgh-- c--if cei--g cf-hd dg--- e---f
+b---c acd-- a---efgdb bcgh--- c---f ce--ig cfihd dgi-- f--hg
+b---c acd-- a---efgdb bcgh--- c---f ce-ig cfihd dgi--- f--hg
+b---c acd-- a---efghdb bch-- c--if cei--g cf--h cg--d e---f
+b---c acd-- a---efghidb bci-- c---f ce--g cf--h cg--i ch--d
+b---c acd-- a--db bc-ef- d---gf deghi- e---hf fg---i fh---
+b---c acd-- a--db bc-ef- d---gf deghi-- e---hf fg--i fh---
+b---c acd-- a--db bc-efg- d---f de--hg dfhi-- f---ig gh---
+b---c acd-- a--db bc-efg- d---f de-hig dfi--- f---i fh---g
+b---c acd-- a--db bc-efg- d---hf deh--ig dfi-- e---f f---g
+b---c acd-- a--db bc-efg- d---hf deh-ig dfi--- e---f f---g
+b---c acd-- a--db bc-efgh- d---f de--ig dfi--h dg--- f---g
+b---c acd-- a--edb bce--- c-fg-d e--hig efi-- f---i fh---g
+b---c acd-- a--edb bce--- c-fgh-d e--ig efi--h eg--- f---g
+b---c acd-- a--edb bce--- c-fghi-d e---g ef--h eg--i eh---
+b---c acd-- a--edb bce-fg- c---d d--hg dfhi-- f---ig gh---
+b---c acd-- a--edb bce-fgh- c---d d--ig dfi--h dg--- f---g
+b---c acd-- a--edb bcef--- c--gfd deghi- e---hf fg--i fh---
+b---c acd-- a--edb bcef--- c--ghfd dehi- e---h eg--if fh---
+b---c acd-- a--edb bcef--- c--ghifd dei-- e---h eg--i eh--f
+b---c acd-- a--edb bcef--- c-gfd deghi-- e---hf fg--i fh---
+b---c acd-- a--edb bcef--- c-ghifd dei-- e---h eg---i eh--f
+b---c acd-- a--edb bcef--- c-ghifd dei-- e---h eg--i eh---f
+b---c acd-- a--edb bcefg-- c---fd de-hg dfhi-- f---ig gh---
+b---c acd-- a--edb bcefg-- c---hfd deh-ig dfi-- e---f f---g
+b---c acd-- a--edb bcefg-- c--fd de---hg dfhi- f---ig gh---
+b---c acd-- a--edb bcefg-- c--fd de--hig dfi--- f---i fh--g
+b---c acd-- a--edb bcefg-- c--fd de-hig dfi--- f---i fh---g
+b---c acd-- a--edb bcefg--- c--fd de--hg dfhi- f---ig gh---
+b---c acd-- a--edb bcefg--- c--hifd dei-g df--- e---i eh--f
+b---c acd-- a--edb bcefg--- c-hfd dehi--g df--- e--if fh---
+b---c acd-- a--edb bcefgh-- c---ifd dei-g df--h dg--- e---f
+b---c acd-- a--edb bcefgh-- c--fd de---ig dfi-h dg--- f---g
+b---c acd-- a--edb bcefgh-- c--fd de--g df--ih dgi--- g---h
+b---c acd-- a--edb bcefghi-- c--fd de--g df---h dg--i dh---
+b---c acd-- a--efdb bcf-- c--gf ceghi--d e--hf fg---i fh---
+b---c acd-- a--efdb bcf-- c--ghif cei--d e---h eg---i eh--f
+b---c acd-- a--efdb bcf-- c-ghf ceh---d e---ih egi--f g---h
+b---c acd-- a--efdb bcf-- c-ghf cehi--d e---h eg---if fh---
+b---c acd-- a--efdb bcf--- c--gf ceghi-d e---hf fg--i fh---
+b---c acd-- a--efdb bcf--- c--ghf ceh---d e--ih egi-f g---h
+b---c acd-- a--efdb bcf--- c--ghif cei-d e---h eg---i eh--f
+b---c acd-- a--efdb bcf--- c--ghif cei-d e---h eg--i eh---f
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e---h eg--i eh---
+b---c acd-- a--efdb bcf--- c-ghif cei--d e---h eg---i eh--f
+b---c acd-- a--efdb bcfg- c---f ce---hgd dfhi- f---ig gh---
+b---c acd-- a--efdb bcfg- c---f ce--higd dfi-- f---i fh---g
+b---c acd-- a--efdb bcfg- c---hf ceh--igd dfi-- e---f f---g
+b---c acd-- a--efdb bcfg- c--hf ceh--igd dfi--- e---f f---g
+b---c acd-- a--efdb bcfg--- c---f ce--hgd dfhi- f--ig gh---
+b---c acd-- a--efdb bcfg--- c---hf cehigd dfi-- e---if fh--g
+b---c acd-- a--efdb bcfg--- c---hf cehigd dfi--- e--if fh--g
+b---c acd-- a--efdb bcfg--- c--hf cehgd dfhi--- e--igf gh---
+b---c acd-- a--efdb bcfg--- c--hf cehigd dfi--- e--if fh---g
+b---c acd-- a--efgdb bcg-- c---f ce--hig cfi-d f---i fh---g
+b---c acd-- a--efgdb bcg-- c---f ce-hg cfhi--d f---ig gh---
+b---c acd-- a--efgdb bcg-- c--hf cehi--g cf--d e---if fh---
+b---c acd-- a--efgdb bcg-- c--hf cehig cfi---d e---if fh---g
+b---c acd-- a--efgdb bcg-- c--hif cei-g cf---d e---i eh---f
+b---c acd-- a--efgdb bcg--- c---f ce-hig cfi-d f---i fh---g
+b---c acd-- a--efgdb bcg--- c---hf cehig cfi---d e--if fh--g
+b---c acd-- a--efgdb bcg--- c---hf cehig cfi-d e---if fh---g
+b---c acd-- a--efgdb bcg--- c--hf cehi-g cf--d e---if fh---
+b---c acd-- a--efgdb bcg--- c-hif cei--g cf--d e---i eh---f
+b---c acd-- a--efgdb bcgh- c---f ce-ig cfi---hd dg--- f---g
+b---c acd-- a--efgdb bcgh-- c---f ce---ig cfihd dgi-- f---hg
+b---c acd-- a--efgdb bcgh--- c---f ce-ig cfihd dgi--- f---hg
+b---c acd-- a--efgdb bcgh--- c--if cei-g cf--hd dg--- e---f
+b---c acd-- a-edb bcef-- c---gfd deghi- e---hf fg---i fh---
+b---c acd-- a-edb bcef-- c---ghfd deh--- e---ih egi-f g---h
+b---c acd-- a-edb bcef-- c---ghfd dehi--- e---h eg-if fh---
+b---c acd-- a-edb bcef-- c--ghfd dehi-- e---h eg---if fh---
+b---c acd-- a-edb bcef-- c--ghfd dehi--- e---h eg--if fh---
+b---c acd-- a-edb bcef-- c--ghifd dei-- e---h eg---i eh---f
+b---c acd-- a-edb bcefg-- c---hfd deh-ig dfi--- e---f f---g
+b---c acd-- a-edb bcefg-- c--hfd deh--ig dfi--- e---f f---g
+b---c acd-- a-edb bcefg--- c---hfd dehi-g df--- e--if fh---
+b---c acd-- a-edb bcefg--- c---hfd dehig dfi-- e---if fh---g
+b---c acd-- a-edb bcefgh-- c---fd de---ig dfi-h dg--- f---g
+b---c acd-- a-ef-db bc--- c---gf ceghi- e--hf fg---i fh---
+b---c acd-- a-ef-gdb bcg-- c---hf cehi- c---d e---if fh---
+b---c acd-- a-ef-gdb bcg-- c--hf cehi-- c---d e---if fh---
+b---c acd-- a-efdb bcf--- c--ghif cei--d e---h eg---i eh--f
+b---c acd-- a-efdb bcfg--- c---hf cehi-gd df--- e--if fh---
+b---c acd-- a-efdb bcfg--- c---hf cehigd dfi--- e---if fh--g
+b---c acd-- a-efgdb bcg-- c---f ce---hg cfhi-d f---ig gh---
+b---c acd-- a-efgdb bcg-- c---hf ceh--ig cfi--d e---f f---g
+b---c acd-- a-efgdb bcg-- c---hf ceh-ig cfi---d e---f f---g
+b---c acd-- a-efgdb bcg-- c--hf cehi--g cf---d e---if fh---
+b---c acd-- a-efgdb bcg--- c---f ce--hig cfi-d f---i fh---g
+b---c acd-- a-efgdb bcg--- c--hf cehi--g cf--d e---if fh---
+b---c acd-- a-efgdb bcg--- c-hif cei---g cf--d e---i eh---f
+b---c acd-- a-efgdb bcgh- c---if cei--g cf---hd dg--- e---f
+b---c acd-- a-efgh-idb bci-- c---f ce--g cf--h cg--- c---d
+b---c acd--- a--edb bce-- c-fg-d e--hig efi-- f---i fh---g
+b---c acd--- a--edb bcef- c---gfd deghi- e--hf fg---i fh---
+b---c acd--- a--edb bcef- c---ghfd dehi- e---h eg--if fh---
+b---c acd--- a--edb bcef- c--gfd deghi-- e--hf fg---i fh---
+b---c acd--- a--edb bcef- c-ghifd dei--- e---h eg---i eh--f
+b---c acd--- a--edb bcefg-- c---hfd dehig dfi-- e---if fh--g
+b---c acd--- a--edb bcefg-- c---hfd dehig dfi--- e--if fh--g
+b---c acd--- a--edb bcefg-- c--fd de-hig dfi-- f---i fh---g
+b---c acd--- a--edb bcefg-- c--hfd dehig dfi-- e---if fh---g
+b---c acd--- a--edb bcefg-- c--hfd dehig dfi--- e--if fh---g
+b---c acd--- a--edb bcefg-- c-hfd dehi-g df--- e---if fh---
+b---c acd--- a--edb bcefg--- c--hfd dehig dfi-- e---if fh--g
+b---c acd--- a--edb bcefg--- c--hfd dehig dfi--- e--if fh--g
+b---c acd--- a--edb bcefg--- c-hfd dehig dfi--- e--if fh---g
+b---c acd--- a--edb bcefgh- c--fd de--g df--ih dgi--- g---h
+b---c acd--- a--efdb bcf-- c--gf ceghi-d e--hf fg---i fh---
+b---c acd--- a--efdb bcf-- c-ghf cehi--d e---h eg--if fh---
+b---c acd--- a--efdb bcf-- c-ghif cei--d e---h eg---i eh--f
+b---c acd--- a--efdb bcfg- c---f ce--hgd dfhi- f---ig gh---
+b---c acd--- a--efdb bcfg- c---hf cehigd dfi-- e---if fh---g
+b---c acd--- a--efdb bcfg- c---hif ceigd dfi--- e---i eh--gf
+b---c acd--- a--efdb bcfg- c--hf cehi-gd df--- e---if fh---
+b---c acd--- a--efdb bcfg- c-hif cei--gd df--- e---i eh---f
+b---c acd--- a--efdb bcfg-- c---hf cehigd dfi--- e--if fh--g
+b---c acd--- a--efdb bcfg-- c---hif ceigd dfi-- e---i eh--gf
+b---c acd--- a--efdb bcfg-- c--hf cehigd dfi--- e--if fh---g
+b---c acd--- a--efgdb bcg-- c--hf cehi-g cf--d e---if fh---
+b---c acd--- a--efgdb bcg-- c-hif cei--g cf--d e---i eh---f
+b---c acd--- a--efgdb bcg--- c---hf cehig cfi--d e--if fh--g
+b---c acd--- a--efgdb bcg--- c---hf cehig cfi-d e---if fh--g
+b---c acd--- a--efgdb bcg--- c--hf cehig cfi--d e--if fh---g
+b---c acd--- a--efgdb bcgh- c---f ce--ig cfi-hd dg--- f---g
+b---c acd--- a--efgdb bcgh- c---f ce--ig cfihd dgi--- f---hg
+b---c acd--- a--efgdb bcgh- c---if cei-g cf--hd dg--- e---f
+b---c acd--- a--efgdb bcgh-- c---f ce--ig cfihd dgi-- f---hg
+b---c acd--- a--efgdb bcgh--- c---f ce--ig cfihd dgi-- f--hg
+b---c acd--- a--efgdb bcgh--- c---f ce-ig cfihd dgi--- f--hg
+b---c acd--- a--efghdb bch-- c---f ce--ig cfi-h cg--d f---g
+b---c acd--- a--efghdb bch-- c---if cei-g cf--h cg--d e---f
+b---c acd--- a-edb bcefg--- c---hfd dehig dfi-- e---if fh--g
+b---c acd--- a-edb bcefg--- c---hfd dehig dfi--- e--if fh--g
+b---c acd--- a-edb bcefg--- c--hfd dehig dfi--- e--if fh---g
+b---c acd--- a-efdb bcf-- c---ghf cehi-d e---h eg--if fh---
+b---c acd--- a-efdb bcf-- c-ghf cehi---d e---h eg--if fh---
+b---c acd--- a-efdb bcfg--- c---hf cehigd dfi-- e---if fh--g
+b---c acd--- a-efdb bcfg--- c---hf cehigd dfi--- e--if fh--g
+b---c acd--- a-efdb bcfg--- c--hf cehgd dfhi--- e--igf gh---
+b---c acd--- a-efdb bcfg--- c--hf cehigd dfi--- e--if fh---g
+b---c acd--- a-efdb bcfgh-- c--if ceigd dfi---h dg--- e---gf
+b---c acd--- a-efgdb bcg-- c---hf cehig cfi---d e--if fh---g
+b---c acd--- a-efgdb bcg-- c--hf cehig cfi---d e---if fh---g
+b---c acd--- a-efgdb bcg--- c--hf cehig cfi---d e--if fh---g
+b---c acd--- a-efgdb bcgh-- c---f ce---ig cfihd dgi-- f---hg
+b---c acd--- a-efgdb bcgh--- c---f ce---ig cfihd dgi-- f--hg
+b---c acde- a---fdb bcf--ghe bdhi- c---d d---h dg--ie eh---
+b---c acde- a---fdb bcfghe bdh-- c---igd dfi--h dg---e f---g
+b---c acde- a---fgdb bcgh---e bd--- c---ig cfihd dgi-- f--hg
+b---c acde- a---fgdb bcgh--e bd--- c--ig cfihd dgi--- f---hg
+b---c acde- a---fgdb bcghie bdi-- c---g cf--hd dg---i dh---e
+b---c acde- a--fdb bcfghe bdh--- c---igd dfi--h dg---e f---g
+b---c acde- a--fgdb bcghe bdhi-- c---g cf---hd dg---ie eh---
+b---c acde- a--fgdb bcghie bdi-- c---g cf---hd dg---i dh---e
+b---c acde- a--fgdb bcghie bdi--- c---g cf---hd dg---i dh--e
+b---c acde-- a---fdb bcfghie bdi-- c---gd df---h dg--i dh--e
+b---c acde-- a---fdb bcfghie bdi-- c---gd df--h dg---i dh--e
+b---c acde-- a---fdb bcfghie bdi--- c---gd df--h dg--i dh--e
+b---c acde-- a---fdb bcfghie bdi--- c--gd df---h dg--i dh--e
+b---c acde-- a---fdb bcfghie bdi--- c--gd df--h dg--i dh---e
+b---c acde-- a---fgdb bcghe bdh-- c---g cf--ihd dgi--e g---h
+b---c acde-- a---fgdb bcghie bdi-- c---g cf--hd dg---i dh--e
+b---c acde-- a--fgdb bcghe bdh-- c---g cf--ihd dgi---e g---h
+b---c acde-- a--fgdb bcghie bdi-- c---g cf---hd dg---i dh--e
+b---c acde-- a--fgdb bcghie bdi--- c---g cf---hd dg--i dh--e
+b---c acde--- a--fgdb bcgh--e bd--- c---ig cfihd dgi-- f--hg
+b---cd ade-- a---fd acfgeb bdgh-- c---igd dfihe egi--- f---hg
+b---cd ade-- a---fgd acgeb bdgh-- c---ig cfihed egi--- f---hg
+b---c acd-- a---db bc-efg- d---hf dehig dfij--- e--if fh-jg gi---
+b---c acd-- a---db bc-efg- d---hif deijg dfj--- e---i eh-jf fi--g
+b---c acd-- a---db bc-efg- d--hf dehig dfij--- e--if fh--jg gi---
+b---c acd-- a---db bc-efgh- d---f de--ig dfijh dgj-- f---jg gi--h
+b---c acd-- a---db bc-efgh- d---f de--ig dfijh dgj--- f--jg gi--h
+b---c acd-- a---db bc-efgh- d---f de-ig dfijh dgj--- f--jg gi---h
+b---c acd-- a---db bc-efgh- d---if deijg dfj--h dg--- e--jf fi--g
+b---c acd-- a---db bc-efgh- d---if deijg dfj-h dg--- e---jf fi--g
+b---c acd-- a---edb bce-- c-fgh-d e---ig efijh egj-- f---jg gi--h
+b---c acd-- a---edb bce-- c-fgh-d e---ig efijh egj--- f--jg gi--h
+b---c acd-- a---edb bce-- c-fgh-d e--ig efijh egj--- f--jg gi---h
+b---c acd-- a---edb bcef- c---ghfd dehi- e---jh egjif fhj-- g---ih
+b---c acd-- a---edb bcef- c-gh-ifd dei-- e--jh egj-- e---f g---h
+b---c acd-- a---edb bcefg- c--hifd deijg dfj-- e---i eh---jf fi--g
+b---c acd-- a---efdb bcfg- c---hif ceigd dfij- e---i eh--jgf gi---
+b---c acd-- a---efdb bcfg-- c--hijf cejgd dfj-- e---i eh---j ei-gf
+b---c acd-- a---efgdb bcg-- c---hif ceijg cfj-d e---i eh--jf fi--g
+b---c acd-- a---efgdb bcgh- c---f ce--ijg cfjhd dgj-- f---j fi--hg
+b---c acd-- a--db bc-ef- d---gf deghij- e--hf fg--i fh---j fi---
+b---c acd-- a--db bc-ef- d--gf deghij- e---hf fg--i fh---j fi---
+b---c acd-- a--db bc-efg- d---hf dehig dfij--- e--if fh--jg gi---
+b---c acd-- a--db bc-efgh- d---f de--g df-ih dgij-- g---jh hi---
+b---c acd-- a--db bc-efgh- d---f de--ig dfijh dgj--- f--jg gi---h
+b---c acd-- a--db bc-efghij- d---f de--g df--h dg--i dh--j di---
+b---c acd-- a--edb bce--- c-fgh-d e---ig efijh egj-- f---jg gi--h
+b---c acd-- a--edb bce--- c-fgh-d e---ig efijh egj--- f--jg gi--h
+b---c acd-- a--edb bce--- c-fgh-d e--ig efijh egj--- f--jg gi---h
+b---c acd-- a--edb bce-fgh- c---d d---ig dfijh dgj-- f---jg gi--h
+b---c acd-- a--edb bce-fgh- c---d d---ig dfijh dgj--- f--jg gi--h
+b---c acd-- a--edb bce-fgh- c---d d--ig dfijh dgj--- f--jg gi---h
+b---c acd-- a--edb bcef--- c--ghfd dehi- e---jh egjif fhj-- g---ih
+b---c acd-- a--edb bcefg-- c--hifd deijg dfj-- e---i eh---jf fi--g
+b---c acd-- a--edb bcefg--- c--hifd deijg dfj-- e---i eh--jf fi--g
+b---c acd-- a--edb bcefg--- c-hfd dehig dfij--- e--if fh--jg gi---
+b---c acd-- a--edb bcefgh-- c--fd de---ig dfijh dgj-- f---jg gi--h
+b---c acd-- a--edb bcefgh--- c--fd de--ig dfijh dgj--- f--jg gi--h
+b---c acd-- a--edb bcefgh--- c--fd de-ig dfijh dgj--- f--jg gi---h
+b---c acd-- a--edb bcefgh--- c--ifd deijg dfj--h dg--- e--jf fi--g
+b---c acd-- a--edb bcefghi-- c--fd de--g df--h dg--ji dhj-- h---i
+b---c acd-- a--efdb bcfgh- c---if cei--gd df-jh dgj-- e---f g---h
+b---c acd-- a--efgdb bcgh- c---f ce--ijg cfjhd dgj-- f---j fi---hg
+b---c acd-- a--efgdb bcgh- c--if cei-g cf--jhd dgj--- e---f g---h
+b---c acd-- a--efgdb bcghi-- c---f ce---jg cfjhd dgj-i dh--- f--hg
+b---c acd-- a--efghdb bch-- c---f ce---ig cfijh cgj--d f--jg gi--h
+b---c acd-- a-edb bcef-- c---gfd degh- e--ijhf fgj-- g---j gi---h
+b---c acd-- a-edb bcef-- c---ghfd dehi- e---h eg-jif fhj--- h---i
+b---c acd-- a-edb bcef-- c---ghfd dehi-- e---jh egjif fhj-- g---ih
+b---c acd-- a-edb bcef-- c---ghfd dehi--- e---jh egjif fhj-- g--ih
+b---c acd-- a-edb bcefg-- c--hifd deijg dfj--- e---i eh---jf fi--g
+b---c acd-- a-efg-db bc--- c---hif ceijg cfj-- e---i eh--jf fi--g
+b---c acd-- a-efg-hdb bch-- c---if ceijg cfj--- c---d e--jf fi--g
+b---c acd-- a-efgdb bcg-- c--hf cehig cfij--d e---if fh---jg gi---
+b---c acd--- a--edb bce-- c-fgh-d e--ig efijh egj--- f--jg gi---h
+b---c acd--- a--edb bcef- c--ghfd dehi--- e---jh egjif fhj-- g--ih
+b---c acd--- a--efdb bcf-- c--ghf cehi--d e---jh egjif fhj-- g--ih
+b---c acd--- a--efdb bcf-- c--ghf cehi--d e--jh egjif fhj--- g--ih
+b---c acd--- a--efdb bcf-- c-ghf cehi--d e--jh egjif fhj--- g---ih
+b---c acd--- a--efdb bcfg- c---hif ceigd dfi-- e---ji ehj-gf h---i
+b---c acd--- a--efdb bcfg- c---hif ceigd dfij- e---i eh--jgf gi---
+b---c acd--- a--efdb bcfg-- c---hif ceigd dfij- e---ji ehjgf gih---
+b---c acd--- a--efgdb bcg-- c---hif ceijg cfj-d e---i eh--jf fi--g
+b---c acd--- a--efgdb bcg-- c--hf cehig cfij--d e--if fh--jg gi---
+b---c acd--- a--efgdb bcgh- c---f ce--ijg cfjhd dgj-- f---j fi--hg
+b---c acd--- a--efgdb bcgh- c---if cei-jg cfjhd dgj-- e---f f---hg
+b---c acd--- a--efgdb bcgh- c---if ceijg cfj--hd dg--- e--jf fi--g
+b---c acd--- a--efgdb bcgh- c--if ceijg cfj--hd dg--- e--jf fi---g
+b---c acd--- a--efghdb bch-- c---if ceijg cfj--h cg--d e--jf fi--g
+b---c acd--- a-edb bce--- c-fgh-d e---ig efijh egj-- f---jg gi--h
+b---c acd--- a-edb bce-fgh- c---d d---ig dfijh dgj--- f--jg gi--h
+b---c acd--- a-edb bcef-- c---ghfd dehi- e---jh egjif fhj-- g---ih
+b---c acd--- a-edb bcefg-- c--hifd deijg dfj-- e---i eh---jf fi--g
+b---c acd--- a-edb bcefg--- c-hfd dehig dfij--- e--if fh--jg gi---
+b---c acd--- a-edb bcefgh-- c--ifd deijg dfj---h dg--- e--jf fi--g
+b---c acd--- a-edb bcefgh-- c-ifd deijg dfj---h dg--- e--jf fi---g
+b---c acd--- a-efdb bcf-- c-ghf cehi---d e--jh egjif fhj--- g---ih
+b---c acd--- a-efgdb bcg-- c---hf cehig cfij---d e--if fh-jg gi---
+b---c acd--- a-efgdb bcg-- c--hf cehig cfi---d e-jif fhj---g h---i
+b---c acd--- a-efgdb bcg-- c--hf cehig cfij---d e--if fh--jg gi---
+b---c acd--- a-efgdb bcgh- c---f ce--ijg cfjhd dgj-- f---j fi---hg
+b---c acd--- a-efgdb bcgh--- c---if ceijg cfj-hd dg--- e--jf fi--g
+b---c acd--- a-efgdb bcgh--- c--if ceijg cfj-hd dg--- e--jf fi---g
+b---c acd--- a-efghdb bch-- c---f ce-ig cfijh cgj---d f--jg gi---h
+b---c acde- a---fdb bcf--ghe bdhi- c---d d---jh dgjie ehj-- g---ih
+b---c acde- a---fdb bcf-ghe bdhi--- c---d d---jh dgjie ehj-- g--ih
+b---c acde- a---fdb bcf-ghe bdhi--- c---d d--jh dgjie ehj--- g--ih
+b---c acde- a---fdb bcfge bdgh- c---igd dfijhe egj--- f---jg gi---h
+b---c acde- a--fgdb bcghe bdhi- c---g cf---jhd dgj--ie eh--- g---h
+b---c acde-- a---fdb bcfge bdgh- c---igd dfihe egij-- f---jhg hi---
+b---c acde-- a---fdb bcfge bdgh- c---ijgd dfjhe egj--- f---j fi--hg
+b---c acde-- a---fdb bcfge bdgh- c--ijgd dfjhe egj--- f---j fi---hg
+b---c acde-- a---fgdb bcghe bdh-- c---ig cfijhd dgj-e f---jg gi---h
+b---c acde-- a---fgdb bcghie bdi--- c---jg cfjhd dgj-i dh---e f--hg
+b---c acde-- a---fghdb bchie bdi--- c---g cf--jh cgjid dhj-e g---ih
+b---c acde-- a--fgdb bcghe bdhi- c---g cf---jhd dgjie ehj--- g---ih
+b---c acde-- a--fghdb bchi-e bd--- c---g cf---jh cgjid dhj-- g--ih
+b---c acde-- a--fghdb bchie bdi--- c---g cf---jh cgjid dhj-e g---ih
+b---c acde--- a--fgdb bcghe bdh-- c---ig cfijhd dgj-e f---jg gi---h
+b---c acde--- a--fgdb bcghe bdhi- c---g cf--jhd dgjie ehj--- g---ih
+b---c acde--- a-fghdb bchie bdi--- c---g cf---jh cgjid dhj-e g---ih
+b---cd ade-- a---fghd acheb bdh-- c---ig cfijh cgj---ed f--jg gi--h
+b---c acd-- a---efdb bcfg- c-hi-jf cejgd dfj-- e--ki ehk-- e---gf h---i
+b---c acd-- a--db bc-efg- d---hf dehig dfijk-- e--if fh-jg gi---k gj---
+b---c acd-- a--db bc-efgh- d---f de--ig dfijh dgjk--- f--jg gi-kh hj---
+b---c acd-- a--db bc-efgh- d---f de--ijg dfjkh dgk-- f---j fi--kg gj--h
+b---c acd-- a--db bc-efgh- d---f de-ig dfijh dgjk--- f--jg gi--kh hj---
+b---c acd-- a--db bc-efgh- d---if deijg dfjkh dgk--- e---jf fi-kg gj---h
+b---c acd-- a-edb bcefg-- c---hfd dehig dfi-- e--jkif fhk-g h---k hj---i
+b---c acd-- a-edb bcefg-- c--hijfd dejkg dfk--- e---i eh---j ei-kf fj--g
+b---c acde--- a--fghdb bchie bdi-- c---jg cfjkh cgk--id dh--e f--kg gj--h
+b---c acde--- a--fghdb bchie bdi-- c---jg cfjkh cgk-id dh--e f---kg gj--h
+b---c acde--- a--fghdb bchie bdi-- c--jg cfjkh cgk--id dh--e f--kg gj---h
+b---cd ade-- a---fd acfeb bdf-- c-ghi-ed f---jh fgjki fhk-- g---kh hj--i
+b---cd ade-- a---fd acfeb bdf-- c-ghi-ed f---jh fgjki fhk--- g--kh hj--i
+b---cd ade-- a---fd acfeb bdf-- c-ghi-ed f--jh fgjki fhk--- g--kh hj---i
+b---cd ade-- a---fd acfeb bdfg- c---higed efij- f---ki fhkjg gik-- h---ji
+b---c acd-- a---edb bcefgh- c---fd de---g df---h dg---
+b---c acd--- a-efghdb bch--- c---f ce---g cf---h cg--d
+b---c acde-- a---fgdb bcgh--e bd--- c---g cf--hd dg---
+b---c acd-- a---db bc-ef- d---gf deghi-- e---hf fg--i fh---
+b---c acd-- a---db bc-ef- d--ghif dei--- e---h eg--i eh---f
+b---c acd-- a---db bc-efg- d---hf deh--ig dfi-- e---f f---g
+b---c acd-- a---db bc-efg- d---hf deh-ig dfi--- e---f f---g
+b---c acd-- a---db bc-efg- d---hf dehi-g df--- e---if fh---
+b---c acd-- a---db bc-efg- d--hf deh--ig dfi--- e---f f---g
+b---c acd-- a---db bc-efgh- d---f de--g df---ih dgi-- g---h
+b---c acd-- a---db bc-efgh- d---f de--ig dfi--h dg--- f---g
+b---c acd-- a---db bc-efgh- d--if dei---g df--h dg--- e---f
+b---c acd-- a---edb bce-- c-fgh-d e---ig efi--h eg--- f---g
+b---c acd-- a---edb bcef- c---gfd degh-- e---ihf fgi-- g---h
+b---c acd-- a---edb bcef- c---gfd degh-- e--ihf fgi--- g---h
+b---c acd-- a---edb bcef- c---gfd degh--- e-ihf fgi--- g---h
+b---c acd-- a---edb bcef- c---gfd deghi- e---hf fg---i fh---
+b---c acd-- a---edb bcef- c---gfd deghi-- e---hf fg--i fh---
+b---c acd-- a---edb bcef- c---ghfd deh-- e--ih egi---f g---h
+b---c acd-- a---edb bcef- c---ghfd deh--- e---ih egi-f g---h
+b---c acd-- a---edb bcef- c---ghfd dehi-- e---h eg--if fh---
+b---c acd-- a---edb bcef- c---ghfd dehi--- e---h eg-if fh---
+b---c acd-- a---edb bcef- c---ghifd dei-- e---h eg--i eh---f
+b---c acd-- a---edb bcef- c---ghifd dei--- e---h eg--i eh--f
+b---c acd-- a---edb bcef- c--ghfd deh--- e---ih egi--f g---h
+b---c acd-- a---edb bcef- c--ghfd deh--- e--ih egi---f g---h
+b---c acd-- a---edb bcef- c--ghfd dehi-- e---h eg---if fh---
+b---c acd-- a---edb bcef- c--ghfd dehi--- e---h eg--if fh---
+b---c acd-- a---edb bcef- c--ghifd dei-- e---h eg---i eh---f
+b---c acd-- a---edb bcef-- c---gfd deghi- e--hf fg---i fh---
+b---c acd-- a---edb bcef-- c---gfd deghi-- e--hf fg--i fh---
+b---c acd-- a---edb bcef-- c---ghfd dehi- e---h eg--if fh---
+b---c acd-- a---edb bcef-- c--ghfd deh-- e---ih egi--f g---h
+b---c acd-- a---edb bcef-- c--ghfd deh-- e--ih egi---f g---h
+b---c acd-- a---edb bcef-- c--ghfd deh--- e---ih egi-f g---h
+b---c acd-- a---edb bcef-- c--ghfd deh--- e--ih egi--f g---h
+b---c acd-- a---edb bcef-- c--ghifd dei-- e---h eg--i eh---f
+b---c acd-- a---edb bcef-- c--ghifd dei--- e---h eg--i eh--f
+b---c acd-- a---edb bcef-- c-ghifd dei-- e---h eg---i eh---f
+b---c acd-- a---edb bcef-- c-ghifd dei--- e---h eg---i eh--f
+b---c acd-- a---edb bcef-- c-ghifd dei--- e---h eg--i eh---f
+b---c acd-- a---edb bcef--- c--gfd deghi- e---hf fg--i fh---
+b---c acd-- a---edb bcef--- c--ghfd dehi- e---h eg--if fh---
+b---c acd-- a---edb bcef--- c--ghifd dei-- e---h eg--i eh--f
+b---c acd-- a---edb bcef--- c-gfd deghi-- e---hf fg--i fh---
+b---c acd-- a---edb bcef--- c-gfd deghi--- e--hf fg--i fh---
+b---c acd-- a---edb bcef--- c-ghifd dei-- e---h eg---i eh--f
+b---c acd-- a---edb bcef--- c-ghifd dei-- e---h eg--i eh---f
+b---c acd-- a---edb bcef-ghi- c--fd de--- d---h dg--i dh---
+b---c acd-- a---edb bcefg- c---hfd deh-ig dfi--- e---f f---g
+b---c acd-- a---edb bcefg- c---hfd dehi-g df--- e---if fh---
+b---c acd-- a---edb bcefg- c--hifd dei---g df--- e---i eh--f
+b---c acd-- a---edb bcefg-- c---fd de--hig dfi-- f---i fh--g
+b---c acd-- a---edb bcefg-- c---hfd deh-ig dfi-- e---f f---g
+b---c acd-- a---edb bcefg-- c--fd de---hg dfhi- f---ig gh---
+b---c acd-- a---edb bcefg-- c--fd de--hg dfhi-- f---ig gh---
+b---c acd-- a---edb bcefg-- c--fd de--hig dfi--- f---i fh--g
+b---c acd-- a---edb bcefg-- c--fd de-hig dfi--- f---i fh---g
+b---c acd-- a---edb bcefg-- c--hfd dehi--g df--- e--if fh---
+b---c acd-- a---edb bcefg-- c-hfd deh---ig dfi-- e---f f---g
+b---c acd-- a---edb bcefg-- c-hfd deh--ig dfi--- e---f f---g
+b---c acd-- a---edb bcefg--- c--fd de--hg dfhi- f---ig gh---
+b---c acd-- a---edb bcefg--- c--hifd dei-g df--- e---i eh--f
+b---c acd-- a---edb bcefg--- c-hfd deh-ig dfi--- e---f f---g
+b---c acd-- a---edb bcefg--- c-hfd dehi--g df--- e--if fh---
+b---c acd-- a---edb bcefgh- c---fd de--g df---ih dgi-- g---h
+b---c acd-- a---edb bcefgh- c--fd de---ig dfi--h dg--- f---g
+b---c acd-- a---edb bcefgh- c--fd de--ig dfi---h dg--- f---g
+b---c acd-- a---edb bcefgh- c--ifd dei---g df--h dg--- e---f
+b---c acd-- a---edb bcefgh- c-ifd dei---g df---h dg--- e---f
+b---c acd-- a---edb bcefgh-- c---fd de--ig dfi-h dg--- f---g
+b---c acd-- a---edb bcefgh-- c---fd de-ig dfi--h dg--- f---g
+b---c acd-- a---edb bcefgh-- c--fd de---g df--ih dgi-- g---h
+b---c acd-- a---edb bcefgh-- c--fd de---g df-ih dgi--- g---h
+b---c acd-- a---edb bcefgh-- c--fd de---ig dfi-h dg--- f---g
+b---c acd-- a---edb bcefgh-- c--fd de--g df---ih dgi-- g---h
+b---c acd-- a---edb bcefgh-- c--fd de--g df--ih dgi--- g---h
+b---c acd-- a---edb bcefgh-- c-ifd dei---g df--h dg--- e---f
+b---c acd-- a---edb bcefgh--- c--fd de--g df-ih dgi--- g---h
+b---c acd-- a---edb bcefgh--- c-ifd dei--g df--h dg--- e---f
+b---c acd-- a---edb bcefghi- c---fd de--g df---h dg--i dh---
+b---c acd-- a---edb bcefghi- c---fd de--g df--h dg---i dh---
+b---c acd-- a---edb bcefghi- c--fd de---g df---h dg--i dh---
+b---c acd-- a---edb bcefghi-- c---fd de--g df--h dg--i dh---
+b---c acd-- a---edb bcefghi--- c--fd de--g df--h dg--i dh---
+b---c acd-- a---efdb bcf-- c---gf ceghi--d e--hf fg--i fh---
+b---c acd-- a---efdb bcf-- c---gf ceghi-d e---hf fg--i fh---
+b---c acd-- a---efdb bcf-- c---ghf ceh-d e---ih egi--f g---h
+b---c acd-- a---efdb bcf-- c---ghf cehi-d e---h eg--if fh---
+b---c acd-- a---efdb bcf-- c--gf cegh---d e-ihf fgi--- g---h
+b---c acd-- a---efdb bcf-- c--gf ceghi-d e---hf fg---i fh---
+b---c acd-- a---efdb bcf-- c--ghf cehi--d e---h eg--if fh---
+b---c acd-- a---efdb bcf-- c--ghif cei--d e---h eg--i eh---f
+b---c acd-- a---efdb bcf-- c--ghif cei-d e---h eg---i eh---f
+b---c acd-- a---efdb bcf-- c-ghf cehi---d e---h eg--if fh---
+b---c acd-- a---efdb bcf-- c-ghif cei--d e---h eg---i eh---f
+b---c acd-- a---efdb bcf--- c--gf ceghi-d e---hf fg--i fh---
+b---c acd-- a---efdb bcf--- c--ghif cei-d e---h eg--i eh---f
+b---c acd-- a---efdb bcf--- c-ghf cehi--d e---h eg--if fh---
+b---c acd-- a---efdb bcf--- c-ghif cei--d e---h eg---i eh--f
+b---c acd-- a---efdb bcf--- c-ghif cei--d e---h eg--i eh---f
+b---c acd-- a---efdb bcfg- c---f ce-higd dfi--- f---i fh---g
+b---c acd-- a---efdb bcfg- c---hf ceh-igd dfi--- e---f f---g
+b---c acd-- a---efdb bcfg- c---hf cehigd dfi--- e---if fh---g
+b---c acd-- a---efdb bcfg-- c---f ce--higd dfi-- f---i fh--g
+b---c acd-- a---efdb bcfg-- c---f ce-higd dfi--- f---i fh--g
+b---c acd-- a---efdb bcfg-- c---hf ceh-igd dfi-- e---f f---g
+b---c acd-- a---efdb bcfg-- c---hf cehi-gd df--- e--if fh---
+b---c acd-- a---efdb bcfg-- c---hf cehigd dfi--- e--if fh---g
+b---c acd-- a---efdb bcfg-- c--hf ceh-igd dfi--- e---f f---g
+b---c acd-- a---efdb bcfg-- c--hf cehi--gd df--- e--if fh---
+b---c acd-- a---efdb bcfg-- c--hf cehi-gd df--- e---if fh---
+b---c acd-- a---efdb bcfg-- c--hf cehigd dfi--- e---if fh---g
+b---c acd-- a---efdb bcfg--- c---hf cehigd dfi-- e---if fh--g
+b---c acd-- a---efdb bcfg--- c---hf cehigd dfi--- e--if fh--g
+b---c acd-- a---efdb bcfg--- c---hif ceigd dfi-- e---i eh--gf
+b---c acd-- a---efdb bcfg--- c--hf cehi-gd df--- e--if fh---
+b---c acd-- a---efdb bcfg--- c--hf cehigd dfi--- e---if fh--g
+b---c acd-- a---efdb bcfg--- c--hif cei-gd df--- e---i eh--f
+b---c acd-- a---efdb bcfg--- c--hif ceigd dfi--- e---i eh--gf
+b---c acd-- a---efdb bcfg--- c-hif cei-gd df--- e---i eh---f
+b---c acd-- a---efdb bcfgh- c---if cei-gd df---h dg--- e---f
+b---c acd-- a---efdb bcfgh-- c---f ce-gd df--ih dgi--- g---h
+b---c acd-- a---efdb bcfgh--- c---if ceigd dfi--h dg--- e--gf
+b---c acd-- a---efdb bcfghi- c---f ce-gd df---h dg---i dh---
+b---c acd-- a---efdb bcfghi-- c---f ce--gd df--h dg--i dh---
+b---c acd-- a---efdb bcfghi-- c---f ce-gd df---h dg--i dh---
+b---c acd-- a---efgdb bcg-- c---hf ceh--ig cfi-d e---f f---g
+b---c acd-- a---efgdb bcg-- c---hf ceh-ig cfi--d e---f f---g
+b---c acd-- a---efgdb bcg-- c--hf ceh-ig cfi---d e---f f---g
+b---c acd-- a---efgdb bcg-- c--hf cehi--g cf---d e--if fh---
+b---c acd-- a---efgdb bcg-- c-hif cei---g cf--d e---i eh---f
+b---c acd-- a---efgdb bcg--- c--hf cehi--g cf--d e--if fh---
+b---c acd-- a---efgdb bcgh- c---if cei-g cf---hd dg--- e---f
+b---c acd-- a---efgdb bcgh-- c---if cei--g cf-hd dg--- e---f
+b---c acd-- a---efgdb bcgh--- c---f ce--ig cfihd dgi--- f--hg
+b---c acd-- a---efgdb bcgh--- c---if cei-g cf-hd dg--- e---f
+b---c acd-- a---efghdb bch-- c---f ce--ig cfi--h cg--d f---g
+b---c acd-- a---efghdb bch-- c---f ce--ig cfi-h cg---d f---g
+b---c acd-- a---efghdb bch--- c---f ce--ig cfi-h cg--d f---g
+b---c acd-- a--edb bce--- c-fg-d e--hig efi--- f---i fh---g
+b---c acd-- a--edb bcef-- c--ghfd deh--- e---ih egi--f g---h
+b---c acd-- a--edb bcef--- c--gfd deghi- e---hf fg---i fh---
+b---c acd-- a--edb bcef--- c--ghfd deh-- e---ih egi--f g---h
+b---c acd-- a--edb bcef--- c--ghfd dehi-- e---h eg--if fh---
+b---c acd-- a--edb bcef--- c-ghifd dei-- e---h eg---i eh---f
+b---c acd-- a--edb bcefg- c---hfd dehi--g df--- e---if fh---
+b---c acd-- a--edb bcefg-- c---fd de---hg dfhi- f---ig gh---
+b---c acd-- a--edb bcefg-- c---fd de--hg dfhi-- f---ig gh---
+b---c acd-- a--edb bcefg-- c---fd de--hig dfi--- f---i fh--g
+b---c acd-- a--edb bcefg-- c---fd de-hig dfi--- f---i fh---g
+b---c acd-- a--edb bcefg-- c---hfd deh-ig dfi--- e---f f---g
+b---c acd-- a--edb bcefg-- c--hfd deh--ig dfi--- e---f f---g
+b---c acd-- a--edb bcefgh-- c---fd de---g df-ih dgi--- g---h
+b---c acd-- a--edb bcefgh-- c---fd de--g df--ih dgi--- g---h
+b---c acd-- a--edb bcefgh-- c---fd de--ig dfi--h dg--- f---g
+b---c acd-- a--edb bcefgh-- c--fd de---g df--ih dgi--- g---h
+b---c acd-- a--edb bcefgh-- c--ifd dei---g df--h dg--- e---f
+b---c acd-- a--edb bcefghi- c---fd de---g df---h dg--i dh---
+b---c acd-- a--edb bcefghi-- c---fd de--g df---h dg--i dh---
+b---c acd-- a--efdb bcf-- c---gf cegh--d e--ihf fgi--- g---h
+b---c acd-- a--efdb bcf-- c---ghf ceh---d e---ih egi-f g---h
+b---c acd-- a--efdb bcf-- c---ghf cehi---d e---h eg-if fh---
+b---c acd-- a--efdb bcf-- c---ghf cehi--d e---h eg--if fh---
+b---c acd-- a--efdb bcf-- c--ghf ceh---d e---ih egi--f g---h
+b---c acd-- a--efdb bcf-- c--ghf cehi--d e---h eg---if fh---
+b---c acd-- a--efdb bcf-- c--ghif cei---d e---h eg--i eh---f
+b---c acd-- a--efdb bcf-- c-ghif cei---d e---h eg---i eh---f
+b---c acd-- a--efdb bcf--- c---gf cegh--d e-ihf fgi--- g---h
+b---c acd-- a--efdb bcf--- c---gf ceghi--d e--hf fg--i fh---
+b---c acd-- a--efdb bcf--- c---gf ceghi-d e---hf fg--i fh---
+b---c acd-- a--efdb bcf--- c---ghf ceh--d e---ih egi-f g---h
+b---c acd-- a--efdb bcf--- c---ghf ceh-d e---ih egi--f g---h
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e---h eg--if fh---
+b---c acd-- a--efdb bcf--- c--gf cegh--d e--ihf fgi--- g---h
+b---c acd-- a--efdb bcf--- c--gf ceghi-d e---hf fg---i fh---
+b---c acd-- a--efdb bcf--- c--ghif cei--d e---h eg--i eh---f
+b---c acd-- a--efdb bcf--- c-ghf cehi---d e---h eg--if fh---
+b---c acd-- a--efdb bcf--- c-ghif cei--d e---h eg---i eh---f
+b---c acd-- a--efdb bcf-ghi- c---f ce---d d---h dg--i dh---
+b---c acd-- a--efdb bcfg- c---f ce--higd dfi--- f---i fh---g
+b---c acd-- a--efdb bcfg- c---hf cehi--gd df--- e---if fh---
+b---c acd-- a--efdb bcfg- c--hif cei---gd df--- e---i eh---f
+b---c acd-- a--efdb bcfg-- c---f ce--hgd dfhi-- f---ig gh---
+b---c acd-- a--efdb bcfg-- c---f ce--higd dfi--- f---i fh--g
+b---c acd-- a--efdb bcfg-- c---hf cehi-gd df--- e---if fh---
+b---c acd-- a--efdb bcfg--- c---f ce--hgd dfhi- f---ig gh---
+b---c acd-- a--efdb bcfg--- c---f ce--higd dfi-- f---i fh--g
+b---c acd-- a--efdb bcfg--- c---f ce-higd dfi-- f---i fh---g
+b---c acd-- a--efdb bcfg--- c---hf cehgd dfhi--- e--igf gh---
+b---c acd-- a--efdb bcfg--- c---hf cehigd dfi-- e---if fh---g
+b---c acd-- a--efdb bcfg--- c--hf ceh-igd dfi--- e---f f---g
+b---c acd-- a--efdb bcfg--- c--hf cehi--gd df--- e--if fh---
+b---c acd-- a--efdb bcfg--- c--hf cehigd dfi--- e---if fh---g
+b---c acd-- a--efdb bcfg--- c--hif cei-gd df--- e---i eh---f
+b---c acd-- a--efdb bcfghi- c---f ce---gd df---h dg--i dh---
+b---c acd-- a--efdb bcfghi- c---f ce---gd df--h dg---i dh---
+b---c acd-- a--efdb bcfghi-- c---f ce--gd df---h dg--i dh---
+b---c acd-- a--efgdb bcg-- c---f ce--hg cfhi--d f---ig gh---
+b---c acd-- a--efgdb bcg-- c---f ce--hig cfi--d f---i fh---g
+b---c acd-- a--efgdb bcg-- c---f ce-hig cfi---d f---i fh---g
+b---c acd-- a--efgdb bcg-- c---hf ceh--ig cfi--d e---f f---g
+b---c acd-- a--efgdb bcg-- c---hf ceh-ig cfi---d e---f f---g
+b---c acd-- a--efgdb bcg-- c---hf cehi--g cf--d e---if fh---
+b---c acd-- a--efgdb bcg-- c--hif cei---g cf--d e---i eh---f
+b---c acd-- a--efgdb bcg-- c-hif cei---g cf---d e---i eh---f
+b---c acd-- a--efgdb bcg--- c---hf ceh--ig cfi-d e---f f---g
+b---c acd-- a--efgdb bcg--- c---hf cehi-g cf--d e---if fh---
+b---c acd-- a--efgdb bcg--- c--hf ceh-ig cfi---d e---f f---g
+b---c acd-- a--efgdb bcg--- c-hif cei---g cf--d e---i eh---f
+b---c acd-- a--efgdb bcgh--- c---if cei--g cf-hd dg--- e---f
+b---c acd-- a--efgdb bcghi- c---f ce---g cf--hd dg---i dh---
+b---c acd-- a--efghdb bch-- c---if cei--g cf---h cg--d e---f
+b---c acd-- a--efghdb bch--- c---f ce--ig cfi-h cg---d f---g
+b---c acd-- a--efghdb bch--- c---f ce-ig cfi--h cg---d f---g
+b---c acd-- a--efghidb bci-- c---f ce---g cf---h cg--i ch--d
+b---c acd-- a--efghidb bci-- c---f ce--g cf---h cg---i ch--d
+b---c acd-- a-ef-gdb bcg-- c---hf cehi-- c---d e---if fh---
+b---c acd-- a-efdb bcf--- c---ghf ceh--d e---ih egi--f g---h
+b---c acd-- a-efdb bcf--- c--ghif cei--d e---h eg---i eh---f
+b---c acd-- a-efdb bcfg--- c---f ce-higd dfi--- f---i fh---g
+b---c acd-- a-efdb bcfg--- c---hf cehi-gd df--- e---if fh---
+b---c acd-- a-efdb bcfgh-- c---f ce---gd df--ih dgi--- g---h
+b---c acd-- a-efgdb bcg-- c---f ce--hig cfi---d f---i fh---g
+b---c acd-- a-efgdb bcg-- c---hf cehi--g cf---d e---if fh---
+b---c acd-- a-efgdb bcg--- c---f ce---hg cfhi-d f---ig gh---
+b---c acd-- a-efgdb bcg--- c---f ce-hig cfi---d f---i fh---g
+b---c acd-- a-efgdb bcg--- c---hf cehi--g cf--d e---if fh---
+b---c acd-- a-efgdb bcg--- c--hif cei---g cf--d e---i eh---f
+b---c acd-- a-efgdb bcg--- c--hif cei--g cf---d e---i eh---f
+b---c acd-- a-efgdb bcg--- c-hif cei---g cf---d e---i eh---f
+b---c acd-- a-efgdb bcgh--- c---f ce--ig cfi--hd dg--- f---g
+b---c acd-- a-efgdb bcghi- c---f ce---g cf---hd dg---i dh---
+b---c acd-- a-efghdb bch--- c---f ce--ig cfi---h cg--d f---g
+b---c acd-- a-efghidb bci--- c---f ce---g cf---h cg--i ch--d
+b---c acd--- a--edb bce-- c-fg-d e--hig efi--- f---i fh---g
+b---c acd--- a--edb bcef- c--ghfd deh--- e---ih egi--f g---h
+b---c acd--- a--edb bcef-- c---gfd deghi- e--hf fg---i fh---
+b---c acd--- a--edb bcef-- c---ghfd dehi- e---h eg--if fh---
+b---c acd--- a--edb bcef-- c--ghfd deh--- e---ih egi-f g---h
+b---c acd--- a--edb bcef--- c-ghifd dei-- e---h eg---i eh--f
+b---c acd--- a--edb bcefg- c---hfd deh-ig dfi--- e---f f---g
+b---c acd--- a--edb bcefg-- c---fd de--hg dfhi- f---ig gh---
+b---c acd--- a--edb bcefg-- c---fd de-hig dfi-- f---i fh---g
+b---c acd--- a--edb bcefg-- c---hfd dehig dfi--- e---if fh--g
+b---c acd--- a--edb bcefg-- c--fd de---hg dfhi- f---ig gh---
+b---c acd--- a--edb bcefg-- c--fd de--hig dfi-- f---i fh---g
+b---c acd--- a--edb bcefg-- c--fd de-hig dfi--- f---i fh---g
+b---c acd--- a--edb bcefg-- c--hfd deh-ig dfi--- e---f f---g
+b---c acd--- a--edb bcefg-- c--hfd dehi-g df--- e---if fh---
+b---c acd--- a--edb bcefg--- c--hfd dehig dfi--- e---if fh--g
+b---c acd--- a--edb bcefgh- c---fd de--g df--ih dgi--- g---h
+b---c acd--- a--edb bcefgh- c---fd de-ig dfi---h dg--- f---g
+b---c acd--- a--edb bcefghi- c---fd de--g df--h dg---i dh---
+b---c acd--- a--efdb bcf-- c--gf ceghi-d e---hf fg---i fh---
+b---c acd--- a--efdb bcf-- c--ghf cehi--d e---h eg--if fh---
+b---c acd--- a--efdb bcf-- c-ghif cei--d e---h eg---i eh---f
+b---c acd--- a--efdb bcfg-- c---hf cehigd dfi-- e---if fh---g
+b---c acd--- a--efdb bcfg-- c---hif ceigd dfi--- e---i eh--gf
+b---c acd--- a--efdb bcfg-- c--hf cehi-gd df--- e---if fh---
+b---c acd--- a--efdb bcfg-- c--hf cehigd dfi--- e---if fh---g
+b---c acd--- a--efdb bcfg--- c---f ce-hgd dfhi- f---ig gh---
+b---c acd--- a--efdb bcfg--- c---hf cehigd dfi-- e---if fh--g
+b---c acd--- a--efdb bcfg--- c---hf cehigd dfi-- e--if fh---g
+b---c acd--- a--efdb bcfg--- c--hf cehgd dfhi--- e--igf gh---
+b---c acd--- a--efdb bcfg--- c--hf cehigd dfi--- e---if fh--g
+b---c acd--- a--efdb bcfg--- c--hf cehigd dfi--- e--if fh---g
+b---c acd--- a--efdb bcfgh-- c---f ce-igd dfi--h dg--- f---g
+b---c acd--- a--efdb bcfgh--- c---f ce-gd df-ih dgi--- g---h
+b---c acd--- a--efdb bcfgh--- c---if ceigd dfi--h dg--- e--gf
+b---c acd--- a--efdb bcfgh--- c--if ceigd dfi--h dg--- e---gf
+b---c acd--- a--efdb bcfghi- c---f ce--gd df--h dg---i dh---
+b---c acd--- a--efgdb bcg--- c---hf ceh-ig cfi-d e---f f---g
+b---c acd--- a-edb bcef-- c---gfd degh--- e-ihf fgi--- g---h
+b---c acd--- a-edb bcef-- c---gfd deghi- e---hf fg---i fh---
+b---c acd--- a-edb bcef--- c---gfd deghi- e--hf fg---i fh---
+b---c acd--- a-edb bcef--- c---ghfd deh-- e---ih egi-f g---h
+b---c acd--- a-edb bcef--- c---ghfd dehi- e---h eg--if fh---
+b---c acd--- a-edb bcef--- c--gfd deghi- e---hf fg---i fh---
+b---c acd--- a-edb bcef--- c--ghfd dehi-- e---h eg--if fh---
+b---c acd--- a-edb bcef--- c-ghifd dei-- e---h eg---i eh---f
+b---c acd--- a-edb bcefg-- c---fd de-hig dfi--- f---i fh---g
+b---c acd--- a-edb bcefg-- c---hfd deh-ig dfi--- e---f f---g
+b---c acd--- a-edb bcefg-- c---hfd dehi-g df--- e---if fh---
+b---c acd--- a-edb bcefg--- c---hfd dehig dfi-- e---if fh---g
+b---c acd--- a-edb bcefg--- c---hfd dehig dfi--- e--if fh---g
+b---c acd--- a-edb bcefg--- c--hfd dehi-g df--- e---if fh---
+b---c acd--- a-edb bcefgh- c---fd de--ig dfi---h dg--- f---g
+b---c acd--- a-edb bcefgh-- c---fd de---ig dfi-h dg--- f---g
+b---c acd--- a-edb bcefgh--- c---fd de--g df-ih dgi--- g---h
+b---c acd--- a-edb bcefgh--- c---fd de-ig dfi--h dg--- f---g
+b---c acd--- a-edb bcefghi- c---fd de--g df---h dg---i dh---
+b---c acd--- a-efdb bcf-- c---ghf cehi--d e---h eg--if fh---
+b---c acd--- a-efdb bcf-- c--ghf cehi--d e---h eg---if fh---
+b---c acd--- a-efdb bcf--- c---ghf cehi-d e---h eg--if fh---
+b---c acd--- a-efdb bcf--- c-ghif cei--d e---h eg---i eh---f
+b---c acd--- a-efdb bcfg--- c---f ce-higd dfi-- f---i fh---g
+b---c acd--- a-efdb bcfg--- c---hf cehigd dfi-- e---if fh---g
+b---c acd--- a-efdb bcfg--- c---hf cehigd dfi--- e--if fh---g
+b---c acd--- a-efdb bcfg--- c--hf cehi-gd df--- e---if fh---
+b---c acd--- a-efdb bcfg--- c--hf cehigd dfi--- e---if fh---g
+b---c acd--- a-efdb bcfgh-- c---f ce-igd dfi---h dg--- f---g
+b---c acd--- a-efdb bcfgh--- c---f ce-igd dfi--h dg--- f---g
+b---c acd--- a-efdb bcfghi- c---f ce---gd df--h dg---i dh---
+b---c acd--- a-efgdb bcg--- c---hf cehig cfi---d e--if fh---g
+b---c acd--- a-efgdb bcg--- c--hf cehig cfi---d e---if fh---g
+b---c acd--- a-efgdb bcgh--- c---f ce---ig cfihd dgi-- f---hg
+b---c acd--- a-efghdb bch-- c---f ce---g cf-ih cgi---d g---h
+b---c acd--- a-efghdb bch-- c---f ce---ig cfi-h cg---d f---g
+b---c acd--- a-efghdb bch-- c---f ce-ig cfi---h cg---d f---g
+b---c acd--- a-efghdb bch--- c---f ce---g cf-ih cgi--d g---h
+b---c acd--- a-efghidb bci-- c---f ce---g cf---h cg--i ch--d
+b---c acde- a---fdb bcf-ghe bdhi-- c---d d---h dg---ie eh---
+b---c acde- a---fdb bcfgh---e bd--- c-igd dfi--h dg--- f---g
+b---c acde- a---fdb bcfghe bdh--- c---igd dfi--h dg---e f---g
+b---c acde- a---fdb bcfghie bdi--- c---gd df---h dg--i dh---e
+b---c acde- a---fgdb bcghie bdi--- c---g cf--hd dg---i dh---e
+b---c acde- a--fdb bcf---ghe bdhi-- c---d d---h dg--ie eh---
+b---c acde- a--fdb bcf--ghe bdhi-- c---d d---h dg---ie eh---
+b---c acde- a--fdb bcf--ghe bdhi--- c---d d---h dg--ie eh---
+b---c acde-- a---fdb bcfge bdgh-- c---igd dfi--he eg--- f---g
+b---c acde-- a---fdb bcfghie bdi-- c---gd df---h dg---i dh--e
+b---c acde-- a---fdb bcfghie bdi-- c---gd df---h dg--i dh---e
+b---c acde-- a---fdb bcfghie bdi-- c---gd df--h dg---i dh---e
+b---c acde-- a---fdb bcfghie bdi--- c---gd df---h dg--i dh--e
+b---c acde-- a---fdb bcfghie bdi--- c---gd df--h dg---i dh--e
+b---c acde-- a---fdb bcfghie bdi--- c---gd df--h dg--i dh---e
+b---c acde-- a---fdb bcfghie bdi--- c--gd df---h dg--i dh---e
+b---c acde-- a---fdb bcfghie bdi--- c--gd df--h dg---i dh---e
+b---c acde-- a---fgdb bcgh--e bd--- c---ig cfihd dgi--- f--hg
+b---c acde-- a--fgdb bcghie bdi-- c---g cf---hd dg---i dh---e
+b---c acde-- a--fgdb bcghie bdi--- c---g cf---hd dg--i dh---e
+b---c acd-- a---db bc-efg- d---hf dehijg dfj-- e---if fh---j fi--g
+b---c acd-- a---db bc-efg- d--hf dehijg dfj--- e--if fh---j fi---g
+b---c acd-- a---db bc-efgh- d---f de--g df-ih dgij--- g--jh hi---
+b---c acd-- a---db bc-efgh- d---if dei--g df-jh dgj-- e---f g---h
+b---c acd-- a---db bc-efgh- d---ijf dej-g df--h dg--- e---j ei--f
+b---c acd-- a---edb bce-- c-fgh-d e---g ef--ijh egj-- g---j gi--h
+b---c acd-- a---edb bce-- c-fgh-d e---ijg efj-h eg--- f---j fi--g
+b---c acd-- a---edb bce-- c-fgh-d e--ig efi--jh egj-- f---g g---h
+b---c acd-- a---edb bce-- c-fgh-d e--ig efij--h eg--- f--jg gi---
+b---c acd-- a---edb bce-- c-fghi-d e---g ef--h eg--ji ehj-- h---i
+b---c acd-- a---edb bce-- c-fghi-d e---jg efj-h eg--i eh--- f---g
+b---c acd-- a---edb bcef- c---gfd degh- e--ijhf fgj--- g---j gi--h
+b---c acd-- a---edb bcef- c---gfd deghij- e--hf fg---i fh--j fi---
+b---c acd-- a---edb bcef- c---ghfd deh--- e-ijh egj--f g---j gi--h
+b---c acd-- a---edb bcef- c---ghfd dehi--- e---jh egjif fhj-- g--ih
+b---c acd-- a---edb bcef- c---ghfd dehi--- e--jh egjif fhj--- g--ih
+b---c acd-- a---edb bcef- c--ghfd deh-- e--ih egij--f g---jh hi---
+b---c acd-- a---edb bcef- c--ghfd deh--- e---ijh egj-f g---j gi--h
+b---c acd-- a---edb bcef- c--ghfd dehi- e---h eg--jif fhj--- h---i
+b---c acd-- a---edb bcef- c--ghfd dehi- e--jh egj---if fh--- g---h
+b---c acd-- a---edb bcef- c--ghfd dehij-- e---h eg-if fh---j fi---
+b---c acd-- a---edb bcef- c-ghi-fd de--- e--jh egj--i eh--- g---h
+b---c acd-- a---edb bcef- c-ghifd dei-- e---jh egj--i eh---f g---h
+b---c acd-- a---edb bcef-- c---ghfd dehi- e---jh egjif fhj-- g---ih
+b---c acd-- a---edb bcef-- c---ghfd dehi-- e---jh egjif fhj-- g--ih
+b---c acd-- a---edb bcef-- c---ghfd dehi-- e--jh egjif fhj--- g--ih
+b---c acd-- a---edb bcef-- c--ghfd dehi--- e---jh egjif fhj-- g--ih
+b---c acd-- a---edb bcef-- c--ghifd dei-- e--jh egj--i eh--f g---h
+b---c acd-- a---edb bcef--- c--ghfd dehi- e---jh egjif fhj-- g---ih
+b---c acd-- a---edb bcef-gh- c-ifd dei--- d--jh dgj-- e---f g---h
+b---c acd-- a---edb bcefg- c---hfd dehig dfi-- e---jif fhj--g h---i
+b---c acd-- a---edb bcefg- c---hfd dehijg dfj--- e---if fh--j fi--g
+b---c acd-- a---edb bcefg- c---hfd dehijg dfj--- e--if fh--j fi---g
+b---c acd-- a---edb bcefg- c-hi-fd de---g df--- e--ji ehj-- h---i
+b---c acd-- a---edb bcefg- c-hij-fd de--g df--- e---i eh--j ei---
+b---c acd-- a---edb bcefg-- c---hifd deijg dfj-- e---i eh--jf fi--g
+b---c acd-- a---edb bcefg-- c--fd de-hijg dfj-- f---i fh--j fi---g
+b---c acd-- a---edb bcefg-- c-hfd deh-ijg dfj-- e---f f---j fi---g
+b---c acd-- a---edb bcefg-- c-hi-fd de--g df--- e--ji ehj-- h---i
+b---c acd-- a---edb bcefg--- c--hifd deijg dfj-- e---i eh--jf fi--g
+b---c acd-- a---edb bcefg--- c-hfd dehig dfij--- e--if fh--jg gi---
+b---c acd-- a---edb bcefg-hi- c--fd de--g df--- d--ji dhj-- h---i
+b---c acd-- a---edb bcefgh- c---ifd dei--g df-jh dgj-- e---f g---h
+b---c acd-- a---edb bcefgh- c--fd de--ijg dfj-h dg--- f---j fi---g
+b---c acd-- a---edb bcefgh- c--ijfd dej-g df--h dg--- e---j ei---f
+b---c acd-- a---edb bcefgh-- c---fd de--ig dfijh dgj-- f---jg gi--h
+b---c acd-- a---edb bcefgh-- c---fd de--ig dfijh dgj--- f--jg gi--h
+b---c acd-- a---edb bcefgh-- c--fd de---ig dfijh dgj-- f---jg gi--h
+b---c acd-- a---edb bcefgh-- c--fd de---ig dfijh dgj--- f--jg gi--h
+b---c acd-- a---edb bcefgh-- c--fd de--g df-ijh dgj-- g---j gi---h
+b---c acd-- a---edb bcefgh--- c--fd de--ig dfijh dgj--- f--jg gi--h
+b---c acd-- a---edb bcefgh--- c--ifd deijg dfj--h dg--- e--jf fi--g
+b---c acd-- a---efdb bcf-- c--ghf cehi---d e--jh egjif fhj--- g--ih
+b---c acd-- a---efdb bcf-- c-ghijf cej-d e---h eg---i eh--j ei---f
+b---c acd-- a---efdb bcfg-- c--hijf cejgd dfj-- e---i eh---j ei--gf
+b---c acd-- a---efdb bcfgh-- c---if ceigd dfi--jh dgj-- e--gf g---h
+b---c acd-- a---efdb bcfghi- c---f ce-gd df-jh dgj---i dh--- g---h
+b---c acd-- a---efdb bcfghi- c--jf cej-gd df---h dg--i dh--- e---f
+b---c acd-- a---efdb bcfghi- c--jf cejgd dfj---h dg---i dh--- e--gf
+b---c acd-- a---efdb bcfghi-- c--jf cejgd dfj---h dg--i dh--- e--gf
+b---c acd-- a---efdb bcfghi--- c--jf cejgd dfj--h dg--i dh--- e--gf
+b---c acd-- a---efgdb bcg-- c---hf cehig cfij---d e--if fh-jg gi---
+b---c acd-- a---efgdb bcg-- c--hf cehijg cfj--d e--if fh---j fi---g
+b---c acd-- a---efgdb bcg--- c---hif ceijg cfj-d e---i eh--jf fi--g
+b---c acd-- a---efgdb bcgh- c--if cei--g cf--jhd dgj-- e---f g---h
+b---c acd-- a---efgdb bcgh-- c-ijf cej--g cf--hd dg--- e---j ei--f
+b---c acd-- a---efgdb bcgh--- c---if ceijg cfj-hd dg--- e--jf fi--g
+b---c acd-- a---efgdb bcgh--- c---if ceijg cfjhd dgj--- e---jf fi-hg
+b---c acd-- a---efgdb bcgh--- c--if ceijg cfj-hd dg--- e--jf fi---g
+b---c acd-- a---efghdb bch-- c--if ceijg cfj---h cg--d e--jf fi---g
+b---c acd-- a---efghdb bchi- c---f ce--g cf---jh cgjid dhj-- g---ih
+b---c acd-- a--db bc-ef- d---gf deghij- e--hf fg---i fh---j fi---
+b---c acd-- a--db bc-efg- d---f de-hg dfhij-- f---ig gh---j gi---
+b---c acd-- a--db bc-efg- d---f de-hijg dfj-- f---i fh---j fi---g
+b---c acd-- a--db bc-efg- d---hf deh-ijg dfj-- e---f f---j fi---g
+b---c acd-- a--db bc-efg- d---hf deh-ijg dfj--- e---f f---j fi--g
+b---c acd-- a--db bc-efg- d---hf dehijg dfj-- e---if fh---j fi---g
+b---c acd-- a--db bc-efgh- d---f de--ig dfij-h dg--- f---jg gi---
+b---c acd-- a--db bc-efghij- d---f de--g df---h dg--i dh--j di---
+b---c acd-- a--edb bce--- c-fg-d e--hijg efj-- f---i fh---j fi--g
+b---c acd-- a--edb bce--- c-fg-d e-hijg efj--- f---i fh---j fi--g
+b---c acd-- a--edb bce-fg- c---d d--hg dfhij-- f---ig gh--j gi---
+b---c acd-- a--edb bcef--- c--ghfd dehi- e---h eg--jif fhj-- h---i
+b---c acd-- a--edb bcef--- c--ghfd dehi- e--jh egj--if fh--- g---h
+b---c acd-- a--edb bcef--- c--ghifd dei-- e--jh egj--i eh--f g---h
+b---c acd-- a--edb bcef--- c-ghijfd dej-- e---h eg--i eh--j ei---f
+b---c acd-- a--edb bcef-gh- c--fd de--- d--ih dgij-- g---jh hi---
+b---c acd-- a--edb bcefg-- c---hfd deh-ijg dfj-- e---f f---j fi--g
+b---c acd-- a--edb bcefg-- c--fd de--hig dfij- f---i fh---jg gi---
+b---c acd-- a--edb bcefg-- c--hifd dei-jg dfj-- e---i eh---f f---g
+b---c acd-- a--edb bcefg-- c-hfd dehi-jg dfj--- e---if fh--- f---g
+b---c acd-- a--edb bcefg-- c-hfd dehijg dfj--- e---if fh---j fi---g
+b---c acd-- a--edb bcefg--- c--fd de-hg dfhij-- f---ig gh--j gi---
+b---c acd-- a--edb bcefg--- c--hfd dehijg dfj-- e---if fh---j fi--g
+b---c acd-- a--edb bcefg--- c--hfd dehijg dfj-- e---if fh--j fi---g
+b---c acd-- a--edb bcefg--- c-hijfd dej-g df--- e---i eh--j ei---f
+b---c acd-- a--edb bcefgh-- c---fd de---ig dfijh dgj--- f--jg gi--h
+b---c acd-- a--edb bcefgh-- c---fd de-ig dfij-h dg--- f---jg gi---
+b---c acd-- a--edb bcefgh-- c--fd de--g df---ih dgij- g---jh hi---
+b---c acd-- a--edb bcefgh-- c--fd de--g df--ih dgij-- g---jh hi---
+b---c acd-- a--edb bcefgh-- c--fd de--g df--ijh dgj-- g---j gi---h
+b---c acd-- a--edb bcefgh-- c--fd de--g df--ijh dgj--- g---j gi--h
+b---c acd-- a--edb bcefgh-- c--fd de--g df-ijh dgj--- g---j gi---h
+b---c acd-- a--edb bcefgh-- c--ijfd dej-g df--h dg--- e---j ei---f
+b---c acd-- a--edb bcefgh-- c-ifd dei---jg dfj-h dg--- e---f f---g
+b---c acd-- a--edb bcefgh-- c-ifd dei--jg dfj--h dg--- e---f f---g
+b---c acd-- a--edb bcefghij-- c--fd de--g df--h dg---i dh--j di---
+b---c acd-- a--efdb bcf-- c---f ce-gh-d f--ijh fgj-- g---j gi---h
+b---c acd-- a--efdb bcf-- c-ghf ceh---d e--ih egij--f g---jh hi---
+b---c acd-- a--efdb bcf-- c-ghf cehi--d e---jh egj--if fh--- g---h
+b---c acd-- a--efdb bcf--- c---ghf ceh--d e-ijh egj--f g---j gi--h
+b---c acd-- a--efdb bcf--- c---ghf cehi--d e--jh egjif fhj--- g--ih
+b---c acd-- a--efdb bcf--- c--ghif cei-d e---h eg---ji ehj-f h---i
+b---c acd-- a--efdb bcf--- c--ghif cei-d e---jh egj-i eh---f g---h
+b---c acd-- a--efdb bcf--- c--ghif ceij-d e---h eg---i eh-jf fi---
+b---c acd-- a--efdb bcf--- c-ghi-jf cej-d e---h eg--i eh--- e---f
+b---c acd-- a--efdb bcf--- c-ghij-f ce--d e---h eg--i eh--j ei---
+b---c acd-- a--efdb bcf--- c-ghijf cej--d e---h eg--i eh---j ei--f
+b---c acd-- a--efdb bcf-gh- c---f ce--d d---ih dgij- g---jh hi---
+b---c acd-- a--efdb bcf-gh- c---f ce--d d--ih dgij-- g---jh hi---
+b---c acd-- a--efdb bcfg- c---f ce---hgd dfhij- f--ig gh---j gi---
+b---c acd-- a--efdb bcfg- c---f ce--higd dfij- f---i fh---jg gi---
+b---c acd-- a--efdb bcfg- c---hf ceh--igd dfij- e---f f---jg gi---
+b---c acd-- a--efdb bcfg- c--hijf cej--gd df--- e---i eh---j ei--f
+b---c acd-- a--efdb bcfg--- c---hif ceijgd dfj-- e---i eh--jf fi--g
+b---c acd-- a--efdb bcfg--- c---hif ceijgd dfj--- e---i eh-jf fi--g
+b---c acd-- a--efdb bcfg--- c--hf cehijgd dfj--- e---if fh--j fi--g
+b---c acd-- a--efdb bcfg--- c--hf cehijgd dfj--- e--if fh--j fi---g
+b---c acd-- a--efdb bcfg--- c--hif cei--gd df--- e--ji ehj-f h---i
+b---c acd-- a--efdb bcfghi- c---jf cej--gd df--h dg--i dh--- e---f
+b---c acd-- a--efdb bcfghi-- c--jf cejgd dfj---h dg--i dh--- e---gf
+b---c acd-- a--efgdb bcg-- c--hf cehig cfi---d e--jif fhj---g h---i
+b---c acd-- a--efgdb bcg-- c--hif cei---g cf---d e--ji ehj-f h---i
+b---c acd-- a--efgdb bcg-- c--hijf cej--g cf--d e---i eh---j ei--f
+b---c acd-- a--efgdb bcg--- c--hf cehi-jg cfj-d e---if fh--- f---g
+b---c acd-- a--efgdb bcgh- c---if ceijg cfj---hd dg--- e---jf fi--g
+b---c acd-- a--efgdb bcgh-- c--if cei-g cf--jhd dgj--- e---f g---h
+b---c acd-- a--efgdb bcgh--- c---f ce-ig cfihd dgij--- f--jhg hi---
+b---c acd-- a--efgdb bcgh--- c---if cei--jg cfjhd dgj-- e---f f--hg
+b---c acd-- a--efgdb bcgh--- c---if ceijg cfj--hd dg--- e--jf fi--g
+b---c acd-- a--efgdb bcghi- c--jf cej-g cf---hd dg---i dh--- e---f
+b---c acd-- a--efgdb bcghij- c---f ce---g cf-hd dg---i dh--j di---
+b---c acd-- a--efghdb bch-- c---f ce--g cf-ih cgij--d g---jh hi---
+b---c acd-- a--efghdb bch-- c---f ce--ijg cfj-h cg--d f---j fi---g
+b---c acd-- a--efghdb bch-- c---f ce-ig cfij--h cg--d f---jg gi---
+b---c acd-- a--efghdb bch-- c---if ceijg cfj---h cg---d e--jf fi--g
+b---c acd-- a--efghdb bch-- c--ijf cej-g cf---h cg--d e---j ei---f
+b---c acd-- a--efghdb bch--- c--if ceijg cfj---h cg--d e--jf fi---g
+b---c acd-- a--efghdb bch--- c-ijf cej--g cf--h cg--d e---j ei---f
+b---c acd-- a--efghdb bchi-- c---f ce---g cf---jh cgjid dhj-- g--ih
+b---c acd-- a--efghdb bchi-- c---f ce---jg cfj-h cg-id dh--- f---g
+b---c acd-- a-edb bcef-- c---gfd deghij- e---hf fg---i fh--j fi---
+b---c acd-- a-edb bcef-- c---ghfd deh-- e---ih egij-f g---jh hi---
+b---c acd-- a-edb bcef-- c---ghfd deh-- e-ijh egj---f g---j gi---h
+b---c acd-- a-edb bcef-- c--ghfd dehi-- e---h eg--jif fhj--- h---i
+b---c acd-- a-edb bcef-- c--ghifd deij-- e---h eg---i eh--jf fi---
+b---c acd-- a-edb bcefg-- c---hfd deh-ijg dfj-- e---f f---j fi---g
+b---c acd-- a-edb bcefg-- c--hifd dei-jg dfj--- e---i eh---f f---g
+b---c acd-- a-edb bcefg--- c---hfd dehig dfi-- e---jif fhj--g h---i
+b---c acd-- a-edb bcefgh- c--ijfd dej--g df---h dg--- e---j ei---f
+b---c acd-- a-ef-db bc--- c---gf ceghij- e--hf fg---i fh--j fi---
+b---c acd-- a-ef-gdb bcg-- c---hf cehij- c---d e--if fh---j fi---
+b---c acd-- a-ef-gdb bcg-- c--hf cehij-- c---d e--if fh---j fi---
+b---c acd-- a-efdb bcf--- c---ghf ceh--d e--ijh egj-f g---j gi---h
+b---c acd-- a-efg-db bc--- c---hf cehijg cfj-- e---if fh---j fi--g
+b---c acd-- a-efgdb bcg--- c---f ce---hg cfhi-d f-jig ghj--- h---i
+b---c acd-- a-efgdb bcg--- c---hf cehi--g cf--d e-jif fhj--- h---i
+b---c acd-- a-efgdb bcg--- c---hf cehij-g cf--d e--if fh---j fi---
+b---c acd-- a-efgdb bcg--- c--hf cehi--jg cfj-d e---if fh--- f---g
+b---c acd-- a-efgdb bcg--- c--hif cei---g cf--d e---ji ehj-f h---i
+b---c acd-- a-efgdb bcg--- c--hijf cej--g cf--d e---i eh---j ei--f
+b---c acd-- a-efgdb bcg--- c-hif cei---jg cfj-d e---i eh---f f---g
+b---c acd-- a-efgdb bcg--- c-hif ceij---g cf--d e---i eh--jf fi---
+b---c acd-- a-efgdb bcg--- c-hif ceij--g cf--d e---i eh---jf fi---
+b---c acd-- a-efgdb bcg--- c-hijf cej---g cf--d e---i eh---j ei--f
+b---c acd-- a-efgdb bcgh- c---f ce--ig cfi--jhd dgj--- f---g g---h
+b---c acd-- a-efgdb bcgh--- c---f ce---ig cfijhd dgj-- f---jg gi--h
+b---c acd-- a-efgdb bcgh--- c---f ce---ig cfijhd dgj--- f--jg gi--h
+b---c acd-- a-efghdb bch-- c---f ce---ig cfij-h cg--d f---jg gi---
+b---c acd-- a-efghdb bch-- c--if ceij--g cf---h cg--d e---jf fi---
+b---c acd-- a-efghdb bch-- c--if ceij--g cf--h cg---d e---jf fi---
+b---c acd--- a--edb bce-- c-fg-d e--hijg efj-- f---i fh---j fi--g
+b---c acd--- a--edb bce-- c-fg-d e-hijg efj--- f---i fh---j fi--g
+b---c acd--- a--edb bce--- c-fgh-d e---ig efijh egj-- f---jg gi--h
+b---c acd--- a--edb bce--- c-fgh-d e---ig efijh egj--- f--jg gi--h
+b---c acd--- a--edb bce--- c-fgh-d e--ig efijh egj--- f--jg gi---h
+b---c acd--- a--edb bce-fgh- c---d d---ig dfijh dgj-- f---jg gi--h
+b---c acd--- a--edb bcef- c---gfd deghi-- e--jhf fgj-i fh--- g---h
+b---c acd--- a--edb bcef-- c--ghfd dehi--- e---jh egjif fhj-- g--ih
+b---c acd--- a--edb bcef--- c--ghfd dehi- e---jh egjif fhj-- g---ih
+b---c acd--- a--edb bcefg- c---hfd dehig dfi-- e---jif fhj--g h---i
+b---c acd--- a--edb bcefg- c---hfd dehijg dfj--- e--if fh--j fi---g
+b---c acd--- a--edb bcefg-- c--hfd dehig dfij--- e--if fh--jg gi---
+b---c acd--- a--edb bcefg--- c--hifd deijg dfj-- e---i eh--jf fi--g
+b---c acd--- a--edb bcefg--- c-hfd dehig dfij--- e--if fh--jg gi---
+b---c acd--- a--edb bcefgh-- c---fd de--ig dfijh dgj-- f---jg gi--h
+b---c acd--- a--edb bcefgh-- c---fd de--ig dfijh dgj--- f--jg gi--h
+b---c acd--- a--efdb bcf-- c---gf ceghi-d e-jhf fgj--i fh--- g---h
+b---c acd--- a--efdb bcf-- c---ghf cehi-d e---jh egjif fhj--- g--ih
+b---c acd--- a--efdb bcf-- c--gf ceghi--d e-jhf fgj--i fh--- g---h
+b---c acd--- a--efdb bcf-- c--gf ceghi-d e-jhf fgj---i fh--- g---h
+b---c acd--- a--efdb bcf-- c--ghf cehi--d e---jh egjif fhj--- g--ih
+b---c acd--- a--efdb bcf-- c-ghf cehi--d e---jh egj-if fh--- g---h
+b---c acd--- a--efdb bcf-- c-ghif ceij--d e---h eg---i eh-jf fi---
+b---c acd--- a--efdb bcf-- c-ghijf cej--d e---h eg---i eh--j ei--f
+b---c acd--- a--efdb bcf-- c-ghijf cej-d e---h eg---i eh--j ei---f
+b---c acd--- a--efdb bcf--- c--ghf cehi--d e---jh egjif fhj-- g--ih
+b---c acd--- a--efdb bcf--- c--ghf cehi--d e--jh egjif fhj--- g--ih
+b---c acd--- a--efdb bcf--- c-ghf cehi--d e--jh egjif fhj--- g---ih
+b---c acd--- a--efdb bcfg- c---f ce--higd dfij- f---i fh--jg gi---
+b---c acd--- a--efdb bcfg- c---f ce-higd dfij--- f---i fh-jg gi---
+b---c acd--- a--efdb bcfg- c---hf cehijgd dfj--- e---if fh--j fi--g
+b---c acd--- a--efdb bcfg- c---hif ceigd dfij-- e---i eh--jgf gi---
+b---c acd--- a--efdb bcfg- c---hif ceijgd dfj-- e---i eh--jf fi---g
+b---c acd--- a--efdb bcfg- c--hf cehi--gd df--- e-jif fhj--- h---i
+b---c acd--- a--efdb bcfg- c--hif ceij--gd df--- e---i eh-jf fi---
+b---c acd--- a--efdb bcfg- c-hif ceij--gd df--- e---i eh--jf fi---
+b---c acd--- a--efdb bcfg-- c---hf cehijgd dfj-- e---if fh--j fi--g
+b---c acd--- a--efdb bcfg-- c---hif ceigd dfi-- e---ji ehj-gf h---i
+b---c acd--- a--efdb bcfg-- c---hif ceijgd dfj--- e---i eh-jf fi--g
+b---c acd--- a--efdb bcfgh--- c---f ce-igd dfijh dgj--- f--jg gi--h
+b---c acd--- a--efdb bcfgh--- c---if ceigd dfijh dgj--- e-jgf gi---h
+b---c acd--- a--efgdb bcg-- c---hf cehig cfij--d e--if fh--jg gi---
+b---c acd--- a--efgdb bcg-- c---hf cehijg cfj--d e--if fh---j fi--g
+b---c acd--- a--efgdb bcg-- c--hf cehijg cfj--d e--if fh---j fi---g
+b---c acd--- a--efgdb bcg-- c-hif cei--jg cfj-d e---i eh---f f---g
+b---c acd--- a--efgdb bcgh- c---f ce--ig cfijhd dgj-- f---jg gi---h
+b---c acd--- a--efgdb bcgh-- c---f ce--ijg cfjhd dgj-- f---j fi--hg
+b---c acd--- a--efgdb bcgh--- c---if ceijg cfjhd dgj--- e---jf fi-hg
+b---c acd--- a-edb bcef-- c---ghfd dehi--- e--jh egjif fhj--- g--ih
+b---c acd--- a-edb bcef--- c---ghfd dehi- e---jh egjif fhj-- g---ih
+b---c acd--- a-edb bcef--- c---ghfd dehi-- e---jh egjif fhj-- g--ih
+b---c acd--- a-edb bcefg-- c---hfd dehig dfi-- e---jif fhj--g h---i
+b---c acd--- a-edb bcefg-- c---hfd dehijg dfj--- e--if fh--j fi---g
+b---c acd--- a-edb bcefg-- c---hifd deijg dfj-- e---i eh--jf fi---g
+b---c acd--- a-edb bcefg--- c--hfd dehig dfij--- e--if fh--jg gi---
+b---c acd--- a-edb bcefg--- c-hfd dehijg dfj--- e--if fh---j fi---g
+b---c acd--- a-edb bcefgh-- c---fd de---ig dfijh dgj-- f---jg gi--h
+b---c acd--- a-edb bcefgh-- c---fd de---ig dfijh dgj--- f--jg gi--h
+b---c acd--- a-edb bcefgh-- c---fd de-ig dfij-h dg--- f---jg gi---
+b---c acd--- a-edb bcefgh-- c--ifd deijg dfj---h dg--- e--jf fi---g
+b---c acd--- a-edb bcefgh-- c-ifd dei---jg dfj-h dg--- e---f f---g
+b---c acd--- a-edb bcefghi-- c--fd de--g df-jh dgj---i dh--- g---h
+b---c acd--- a-efdb bcfg- c---hif ceijgd dfj--- e---i eh--jf fi---g
+b---c acd--- a-efdb bcfgh-- c--if ceigd dfij--h dg--- e---jgf gi---
+b---c acd--- a-efdb bcfgh--- c---f ce--igd dfijh dgj--- f--jg gi--h
+b---c acd--- a-efdb bcfgh--- c---if ceijgd dfj-h dg--- e---jf fi--g
+b---c acd--- a-efgdb bcg-- c---hf cehig cfij---d e--if fh--jg gi---
+b---c acd--- a-efgdb bcg-- c--hf cehig cfi---d e--jif fhj---g h---i
+b---c acd--- a-efgdb bcg-- c--hf cehijg cfj---d e--if fh---j fi---g
+b---c acd--- a-efgdb bcg--- c---hf cehig cfij---d e--if fh-jg gi---
+b---c acd--- a-efgdb bcg--- c---hif ceijg cfj--d e---i eh--jf fi--g
+b---c acd--- a-efgdb bcgh-- c---f ce---ig cfihd dgij- f---jhg hi---
+b---c acd--- a-efgdb bcgh-- c---f ce---ijg cfjhd dgj-- f---j fi--hg
+b---c acd--- a-efgdb bcghi-- c---f ce--jg cfjhd dgj---i dh--- f--hg
+b---c acd--- a-efghdb bch-- c---if ceijg cfj---h cg---d e--jf fi--g
+b---c acd--- a-efghdb bch--- c---f ce---ig cfijh cgj--d f--jg gi--h
+b---c acd--- a-efghdb bchi-- c---f ce---g cf---jh cgjid dhj-- g--ih
+b---c acde- a---fdb bcf-ghe bdhi--- c---d d---jh dgjie ehj--- g--ih
+b---c acde- a---fdb bcf-ghe bdhi--- c---d d--jh dgjie ehj--- g---ih
+b---c acde- a---fdb bcfge bdgh-- c---igd dfijhe egj--- f---jg gi---h
+b---c acde- a---fdb bcfgh---e bd--- c-igd dfijh dgj--- f--jg gi---h
+b---c acde- a---fdb bcfghe bdh-- c---igd dfi--jh dgj--e f---g g---h
+b---c acde- a---fgdb bcgh--e bd--- c--ig cfihd dgij--- f--jhg hi---
+b---c acde- a---fgdb bcghi-e bd--- c--jg cfjhd dgj---i dh--- f---hg
+b---c acde- a--fdb bcf---ghe bdhi--- c---d d---jh dgjie ehj-- g--ih
+b---c acde- a--fgdb bcghie bdi-- c---g cf--jhd dgj---i dh---e g---h
+b---c acde- a--fghdb bchie bdi-- c---g cf--jh cgj---id dh---e g---h
+b---c acde-- a---fdb bcf--ghe bdhi- c---d d---jh dgjie ehj-- g---ih
+b---c acde-- a---fdb bcf--ghe bdhi-- c---d d--jh dgjie ehj--- g--ih
+b---c acde-- a---fdb bcf-ghe bdhi--- c---d d--jh dgjie ehj--- g--ih
+b---c acde-- a---fdb bcfge bdgh- c---igd dfijhe egj--- f---jg gi---h
+b---c acde-- a---fdb bcfge bdgh-- c---igd dfijhe egj-- f---jg gi---h
+b---c acde-- a---fdb bcfgh--e bd--- c--igd dfijh dgj-- f---jg gi--h
+b---c acde-- a---fdb bcfgh--e bd--- c--igd dfijh dgj--- f--jg gi--h
+b---c acde-- a---fdb bcfghie bdi-- c--jgd dfj---h dg--i dh--e f---g
+b---c acde-- a---fgdb bcghe bdh-- c---ig cfijhd dgj--e f---jg gi---h
+b---c acde-- a---fghdb bch--e bd--- c---ig cfijh cgj-d f---jg gi--h
+b---c acde-- a--fdb bcf--ghe bdhi--- c---d d---jh dgjie ehj-- g--ih
+b---c acde-- a--fgdb bcghie bdi-- c---g cf--jhd dgj---i dh--e g---h
+b---c acde-- a--fgdb bcghije bdj-- c---g cf---hd dg---i dh--j di--e
+b---c acde-- a--fgdb bcghije bdj-- c---g cf---hd dg--i dh---j di--e
+b---c acde--- a--fgdb bcgh-e bd--- c---ig cfijhd dgj--- f--jg gi--h
+b---c acde--- a--fgdb bcgh-e bd--- c--ig cfijhd dgj--- f--jg gi---h
+b---c acde--- a--fgdb bcghe bdh-- c---ig cfijhd dgj--e f---jg gi---h
+b---c acd-- a---db bc-efg- d---hf dehig dfijk-- e--if fh-jg gi---k gj---
+b---c acd-- a---db bc-efg- d---hf dehig dfijk--- e--if fh-jg gi--k gj---
+b---c acd-- a---db bc-efg- d--hijf dejkg dfk--- e---i eh---j ei-kf fj--g
+b---c acd-- a---db bc-efgh- d---f de--ijg dfjkh dgk-- f---j fi--kg gj--h
+b---c acd-- a---db bc-efgh- d---if deijg dfjkh dgk--- e---jf fi-kg gj---h
+b---c acd-- a---db bc-efgh- d---ijf dejkg dfk-h dg--- e---j ei--kf fj--g
+b---c acd-- a---db bc-efgh- d--if dei--g df--jh dgjk- e---f g--kh hj---
+b---c acd-- a---edb bce-- c-fgh-d e---ig efijh egjk--- f--jg gi-kh hj---
+b---c acd-- a---edb bce-- c-fgh-d e---ijg efjkh egk-- f---j fi--kg gj--h
+b---c acd-- a---edb bce-- c-fgh-d e---ijg efjkh egk--- f---j fi-kg gj--h
+b---c acd-- a---edb bce-- c-fgh-d e--ig efijh egjk--- f--jg gi--kh hj---
+b---c acd-- a---edb bce-- c-fghi-d e---g ef--jh egjki ehk-- g---kh hj--i
+b---c acd-- a---edb bce-- c-fghi-d e---g ef--jh egjki ehk--- g--kh hj--i
+b---c acd-- a---edb bce-- c-fghi-d e---jg efjkh egk--i eh--- f--kg gj--h
+b---c acd-- a---edb bce-- c-fghi-d e---jg efjkh egk-i eh--- f---kg gj--h
+b---c acd-- a---edb bce-- c-fghi-d e--jg efjkh egk--i eh--- f--kg gj---h
+b---c acd-- a---edb bcef- c---ghfd dehi- e---jkh egkif fhk-- g---k gj--ih
+b---c acd-- a---edb bcef- c--ghfd dehij-- e--kh egkif fhk---j fi--- g--ih
+b---c acd-- a---edb bcef- c--ghifd deij- e---h eg---ki ehkjf fik-- h---ji
+b---c acd-- a---edb bcef- c-ghi-fd de--- e---jh egjki ehk--- g--kh hj--i
+b---c acd-- a---edb bcef- c-ghi-fd de--- e--jh egjki ehk--- g--kh hj---i
+b---c acd-- a---edb bcef-gh- c--ifd deij- d--kh dgk-- e--jf fi--- g---h
+b---c acd-- a---edb bcefg- c---hfd dehig dfi-- e--jkif fhk-g h---k hj---i
+b---c acd-- a---edb bcefg- c--hijfd dejkg dfk--- e---i eh---j ei-kf fj--g
+b---c acd-- a---edb bcefgh- c--ijfd dejkg dfk-h dg--- e---j ei---kf fj--g
+b---c acd-- a---efdb bcf-- c-ghi-f ce--d e--jh egjki ehk--- g--kh hj---i
+b---c acd-- a---efdb bcfg- c---hif ceigd dfi-- e--ji ehjk-gf h---ki ij---
+b---c acd-- a---efdb bcfg- c---hif ceigd dfij- e---ki ehkjgf gik--- h---ji
+b---c acd-- a---efdb bcfg-hi- c--jf cejgd dfj--- d--ki dhk-- e--gf h---i
+b---c acd-- a---efdb bcfgh-- c--if ceigd dfi-jkh dgk-- e--gf g---k gj---h
+b---c acd-- a---efdb bcfghi-- c--jf cejgd dfj--h dg--ki dhk-- e--gf h---i
+b---c acd-- a--db bc-efg- d---hif deijg dfjk--- e---i eh--jf fi-kg gj---
+b---c acd-- a--db bc-efg- d--hf dehi-jg dfjk-- e--if fh--- f---kg gj---
+b---c acd-- a--db bc-efgh- d---f de--g df-ih dgijk-- g---jh hi--k hj---
+b---c acd-- a--db bc-efgh- d---f de--ig dfijkh dgk-- f---jg gi---k gj--h
+b---c acd-- a--db bc-efghi- d---f de--g df---h dg--ji dhjk- h--ki ij---
+b---c acd-- a--db bc-efghi- d---f de--g df---jh dgjki dhk--- g--kh hj--i
+b---c acd-- a--db bc-efghi- d---f de--g df--jkh dgk-i dh--- g---k gj--h
+b---c acd-- a--edb bce-fgh- c---d d---ijg dfjkh dgk-- f---j fi--kg gj--h
+b---c acd-- a--edb bcef--- c--ghfd dehi- e---jkh egkif fhk-- g---k gj--ih
+b---c acd-- a--edb bcefgh-- c---ifd dei-jg dfjkh dgk--- e---f f--kg gj--h
+b---c acd-- a--edb bcefgh-- c-ifd dei---jg dfjkh dgk--- e---f f--kg gj--h
+b---c acd-- a--edb bcefgh--- c--fd de--ijg dfjkh dgk-- f---j fi--kg gj--h
+b---c acd-- a--edb bcefgh--- c-ifd deijg dfjk--h dg--- e--jf fi--kg gj---
+b---c acd-- a--efdb bcf-- c--ghf cehij--d e--kh egkif fhk---j fi--- g--ih
+b---c acd-- a--efdb bcf--- c---ghif cei-d e---jh egjki ehk-f g---kh hj--i
+b---c acd-- a--efdb bcf--- c--ghif ceij-d e---h eg---ki ehkjf fik-- h--ji
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e---jh egjki ehk-- g---kh hj--i
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e---jh egjki ehk--- g--kh hj--i
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e--jh egjki ehk--- g--kh hj---i
+b---c acd-- a--efdb bcfg- c---f ce---higd dfij- f---ki fhkjg gik-- h---ji
+b---c acd-- a--efdb bcfg- c---hf ceh--igd dfij-- e---f f-kjg gik-- i---j
+b---c acd-- a--efdb bcfgh- c---if cei--jgd dfjkh dgk--- e---f f--kg gj--h
+b---c acd-- a--efghdb bch-- c--if cei-g cf--jkh cgk-d e---f g---k gj---h
+b---c acd-- a-edb bcef-- c---ghifd dei-- e--jh egjki ehk---f g--kh hj---i
+b---c acd-- a-edb bcefg- c--hifd deijkg dfk--- e---i eh---jf fi---k fj--g
+b---c acd-- a-edb bcefg-- c---hfd dehig dfi-- e--jkif fhk--g h---k hj---i
+b---c acd-- a-edb bcefg-- c---hfd dehig dfi--- e--jkif fhk-g h---k hj---i
+b---c acd-- a-edb bcefgh- c--ijfd dejkg dfk---h dg--- e---j ei---kf fj--g
+b---c acd-- a-edb bcefghi- c---fd de--jkg dfk-h dg--i dh--- f---k fj---g
+b---c acd-- a-efg-db bc--- c---hf cehig cfijk-- e--if fh-jg gi---k gj---
+b---c acd-- a-efgdb bcg--- c-hif ceij---g cf--d e--ki ehkjf fik--- h---ji
+b---c acd--- a--edb bce-- c-fgh-d e--ig efijh egjk--- f--jg gi--kh hj---
+b---c acd--- a--efdb bcf-- c---gf ceghi-d e--jhf fgjki fhk--- g--kh hj--i
+b---c acd--- a--efdb bcf-- c---gf ceghi-d e-jhf fgjki fhk--- g--kh hj---i
+b---c acd--- a--efdb bcf-- c---ghif ceij-d e---h eg--ki ehkjf fik-- h--ji
+b---c acd--- a--efdb bcf-- c---ghif ceij-d e---h eg-ki ehkjf fik--- h--ji
+b---c acd--- a--efdb bcf-- c--gf ceghi--d e--jhf fgjki fhk-- g---kh hj--i
+b---c acd--- a--efdb bcf-- c--gf ceghi--d e-jhf fgjki fhk--- g--kh hj---i
+b---c acd--- a--efdb bcf-- c--ghf cehij--d e---kh egkif fhk-j fi--- g--ih
+b---c acd--- a--efdb bcf-- c--ghif cei--d e---jh egjki ehk--f g--kh hj--i
+b---c acd--- a--efdb bcf-- c--ghif cei-d e---jh egjki ehk---f g--kh hj--i
+b---c acd--- a--efdb bcf-- c--ghif cei-d e--jh egjki ehk---f g--kh hj---i
+b---c acd--- a--efdb bcf-- c--ghif ceij--d e---h eg--ki ehkjf fik-- h--ji
+b---c acd--- a--efdb bcf-- c-ghf cehi--d e--jh egjif fhjk--- g--kih ij---
+b---c acd--- a--efdb bcf-- c-ghi-f ce--d e---jh egjki ehk-- g---kh hj--i
+b---c acd--- a--efdb bcf-- c-ghi-f ce--d e---jh egjki ehk--- g--kh hj--i
+b---c acd--- a--efdb bcf-- c-ghi-f ce--d e--jh egjki ehk--- g--kh hj---i
+b---c acd--- a--efdb bcfg- c---f ce--higd dfij- f---ki fhkjg gik-- h---ji
+b---c acd--- a--efdb bcfg- c---f ce-higd dfij--- f---ki fhkjg gik-- h--ji
+b---c acd--- a--efdb bcfg- c---hif ceigd dfi-- e--ji ehjk-gf h---ki ij---
+b---c acd--- a--efdb bcfg- c---hif ceigd dfi-- e-jki ehk--gf h---k hj---i
+b---c acd--- a--efdb bcfg- c---hif ceigd dfij- e---ki ehkjgf gik--- h---ji
+b---c acd--- a--efdb bcfg- c---hijf cejgd dfj-- e---ki ehk-j ei--gf h---i
+b---c acd--- a--efdb bcfg- c--hif ceij--gd df--- e---ki ehkjf fik-- h--ji
+b---c acd--- a--efdb bcfg- c-hif ceij--gd df--- e--ki ehkjf fik--- h---ji
+b---c acd--- a--efdb bcfg-- c---hif ceigd dfij- e---kji ehjgf gihk-- h---j
+b---c acd--- a--efdb bcfg-- c---hijf cejgd dfjk- e---i eh--kj eikgf gji---
+b---c acd--- a--efghdb bch-- c---f ce--ijg cfjkh cgk-d f---j fi--kg gj--h
+b---c acd--- a--efghdb bch-- c--if ceijg cfjk--h cg--d e--jf fi--kg gj---
+b---c acd--- a-edb bcef-- c--ghifd deij- e---h eg---ki ehkjf fik-- h---ji
+b---c acd--- a-efdb bcf-- c-ghf cehi---d e--jh egjif fhjk--- g--kih ij---
+b---c acd--- a-efdb bcf-- c-ghf cehij--d e--kh egkif fhk---j fi--- g---ih
+b---c acd--- a-efdb bcf-- c-ghi-f ce---d e---jh egjki ehk--- g--kh hj--i
+b---c acd--- a-efdb bcf-- c-ghi-f ce---d e--jh egjki ehk--- g--kh hj---i
+b---c acd--- a-efdb bcfg--- c-hif ceij-gd df--- e--ki ehkjf fik--- h---ji
+b---c acd--- a-efgdb bcg-- c--hf cehig cfij---d e-kif fhk--jg gi--- h---i
+b---c acd--- a-efgdb bcgh-- c---f ce---ijg cfjhd dgjk- f---kj fikhg hji---
+b---c acde- a---fdb bcf--ghe bdhi- c---d d---jkh dgkie ehk-- g---k gj--ih
+b---c acde- a---fdb bcf-ghe bdhi--- c---d d--jh dgjie ehjk--- g-kih ij---
+b---c acde- a--fdb bcf---e bd-ghi- c---d e---jh egjki ehk-- g---kh hj--i
+b---c acde- a--fdb bcf---e bd-ghi- c---d e---jh egjki ehk--- g--kh hj--i
+b---c acde- a--fdb bcf---e bd-ghi- c---d e--jh egjki ehk--- g--kh hj---i
+b---c acde-- a---fdb bcfge bdgh- c---ijgd dfjhe egjk-- f---j fi--khg hj---
+b---c acde-- a---fdb bcfge bdgh- c--ijgd dfjhe egjk--- f---j fi--khg hj---
+b---c acde-- a---fghdb bchie bdi-- c---g cf--jh cgjkid dhk-e g---kh hj---i
+b---c acde-- a--fgdb bcghe bdhi- c---g cf--jkhd dgkie ehk--- g---k gj---ih
+b---c acde-- a--fghdb bchije bdj--- c---g cf---kh cgkid dhk-j di---e g--ih
+b---c acde--- a--fgdb bcghe bdh-- c---ig cfijkhd dgk-e f---jg gi---k gj--h
+b---c acde--- a--fgdb bcghe bdh-- c---ig cfijkhd dgk-e f---jg gi--k gj---h
+b---cd ade-- a---fd acfeb bdf-- c-ghi-ed f--jh fgjki fhk--- g---kh hj---i
+b---cd ade-- a---fd acfeb bdfg- c---higed efij--- f---ki fhkjg gik-- h--ji
+b---cd ade-- a---fd acfeb bdfg- c---higed efij--- f--ki fhkjg gik--- h--ji
+b---cd ade-- a---fgd acgeb bdg-- c--hig cfij---ed f---ki fhkjg gik-- h--ji
+b---cd ade-- a--fghid acieb bdi-- c---jg cfjkh cgk---i ch---ed f--kg gj--h
+b---c acd-- a--db bc-efgh- d---f de--ig dfijh dgjkl-- f--jg gi-kh hj---l hk---
+b---c acd-- a--db bc-efgh- d---if deijg dfj-klh dgl-- e--jf fi--g g---l gk---h
+b---c acd-- a--db bc-efgh- d---if deijg dfjkh dgkl--- e---jf fi-kg gj--lh hk---
+b---c acd-- a-edb bcef-- c---ghfd dehi-- e--jklh eglif fhl-- g---k gj---l gk-ih
+b---c acde- a-fgh-idb bcije bdj-- c--kg cfklh cgl--- c---jd di---e f--lg gk---h
+b---c acde-- a---fdb bcfge bdg-- c-hij-gd df--e f---ki fhklj fil-- h---li ik--j
+b---c acde-- a---fdb bcfge bdg-- c-hij-gd df--e f---ki fhklj fil--- h--li ik--j
+b---c acde-- a---fdb bcfge bdg-- c-hij-gd df--e f--ki fhklj fil--- h--li ik---j
+b---c acd-- a---edb bcef--- c--gfd deghi- e---hf fg---i fh---
+b---c acd-- a---edb bcef--- c--ghfd dehi-- e---h eg--if fh---
+b---c acd-- a---edb bcef--- c-ghifd dei-- e---h eg---i eh---f
+b---c acd-- a---edb bcefg-- c---fd de--hg dfhi-- f---ig gh---
+b---c acd-- a---edb bcefgh-- c---fd de--ig dfi--h dg--- f---g
+b---c acd-- a---edb bcefghi- c--fd de---g df---h dg---i dh---
+b---c acd-- a---efdb bcf-- c---gf ceghi-d e---hf fg---i fh---
+b---c acd-- a---efdb bcf--- c--gf ceghi-d e---hf fg---i fh---
+b---c acd-- a---efdb bcfg-- c---hf ceh-igd dfi--- e---f f---g
+b---c acd-- a---efdb bcfg-- c---hf cehi-gd df--- e---if fh---
+b---c acd-- a--efdb bcf--- c---gf ceghi-d e---hf fg---i fh---
+b---c acd--- a--edb bcefg-- c--fd de--hig dfi--- f---i fh---g
+b---c acd--- a--edb bcefghi- c---fd de--g df---h dg---i dh---
+b---c acd--- a--efdb bcf--- c--gf ceghi-d e---hf fg---i fh---
+b---c acd--- a--efdb bcf--- c-ghif cei--d e---h eg---i eh---f
+b---c acd--- a--efdb bcfg--- c--hf cehigd dfi--- e---if fh---g
+b---c acd--- a-edb bcef--- c-ghifd dei--- e---h eg---i eh---f
+b---c acd--- a-efdb bcfg--- c---f ce-higd dfi--- f---i fh---g
+b---c acd--- a-efdb bcfg--- c---hf ceh-igd dfi--- e---f f---g
+b---c acd--- a-efdb bcfgh--- c---f ce--igd dfi--h dg--- f---g
+b---c acd--- a-efgdb bcgh--- c---f ce---ig cfi-hd dg--- f---g
+b---c acde-- a---fdb bcfgh-e bd--- c---igd dfi--h dg--- f---g
+b---c acde-- a---fdb bcfghie bdi--- c---gd df---h dg---i dh--e
+b---c acd-- a---db bc-efg- d---f de-hg dfhij-- f---ig gh---j gi---
+b---c acd-- a---db bc-efg- d---hf deh-ijg dfj-- e---f f---j fi---g
+b---c acd-- a---db bc-efgh- d---if dei-g df---jh dgj-- e---f g---h
+b---c acd-- a---db bc-efgh- d---ijf dej--g df--h dg--- e---j ei--f
+b---c acd-- a---db bc-efghi- d---f de--g df---h dg-ji dhj--- h---i
+b---c acd-- a---db bc-efghi- d---f de--g df--h dg---ji dhj-- h---i
+b---c acd-- a---db bc-efghi- d---jf dej-g df---h dg--i dh--- e---f
+b---c acd-- a---edb bce-- c-fgh-d e---ig efi--jh egj-- f---g g---h
+b---c acd-- a---edb bce-- c-fgh-d e---ig efi-jh egj--- f---g g---h
+b---c acd-- a---edb bce-- c-fgh-d e---ig efij--h eg--- f--jg gi---
+b---c acd-- a---edb bce-- c-fgh-d e---ig efij-h eg--- f---jg gi---
+b---c acd-- a---edb bce-- c-fgh-d e--ijg efj--h eg--- f---j fi---g
+b---c acd-- a---edb bce-- c-fghi-d e---g ef--h eg---ji ehj-- h---i
+b---c acd-- a---edb bce-- c-fghi-d e--jg efj---h eg--i eh--- f---g
+b---c acd-- a---edb bcef- c---gfd degh-- e--ijhf fgj--- g---j gi--h
+b---c acd-- a---edb bcef- c---gfd degh-- e-ijhf fgj--- g---j gi---h
+b---c acd-- a---edb bcef- c---gfd degh--- e--ijhf fgj-- g---j gi--h
+b---c acd-- a---edb bcef- c---gfd deghi-- e--jhf fgj--i fh--- g---h
+b---c acd-- a---edb bcef- c---gfd deghij- e---hf fg---i fh--j fi---
+b---c acd-- a---edb bcef- c---gfd deghij- e--hf fg---i fh---j fi---
+b---c acd-- a---edb bcef- c---gfd deghij-- e---hf fg--i fh--j fi---
+b---c acd-- a---edb bcef- c---ghfd dehi-- e---jh egj-if fh--- g---h
+b---c acd-- a---edb bcef- c---ghfd dehi--- e---jh egjif fhj--- g--ih
+b---c acd-- a---edb bcef- c---ghifd deij--- e---h eg--i eh-jf fi---
+b---c acd-- a---edb bcef- c--ghfd deh-- e---ih egij--f g---jh hi---
+b---c acd-- a---edb bcef- c--ghfd deh-- e---ijh egj---f g---j gi--h
+b---c acd-- a---edb bcef- c--ghfd deh--- e---ijh egj--f g---j gi--h
+b---c acd-- a---edb bcef- c--ghfd deh--- e-ijh egj---f g---j gi---h
+b---c acd-- a---edb bcef- c--ghfd dehi--- e---h eg--jif fhj-- h---i
+b---c acd-- a---edb bcef- c--ghfd dehi--- e---h eg-jif fhj--- h---i
+b---c acd-- a---edb bcef- c--ghfd dehi--- e---jh egj-if fh--- g---h
+b---c acd-- a---edb bcef- c--ghifd dei--- e--jh egj---i eh--f g---h
+b---c acd-- a---edb bcef- c--ghifd deij-- e---h eg--i eh---jf fi---
+b---c acd-- a---edb bcef- c-gh-fd de--- e---ih egij-- g---jh hi---
+b---c acd-- a---edb bcef- c-ghifd deij--- e---h eg---i eh--jf fi---
+b---c acd-- a---edb bcef-- c---gfd degh- e---ijhf fgj-- g---j gi--h
+b---c acd-- a---edb bcef-- c---gfd degh- e--ijhf fgj--- g---j gi--h
+b---c acd-- a---edb bcef-- c---gfd degh-- e-ijhf fgj--- g---j gi--h
+b---c acd-- a---edb bcef-- c---gfd deghi-- e-jhf fgj--i fh--- g---h
+b---c acd-- a---edb bcef-- c---gfd deghij- e--hf fg---i fh--j fi---
+b---c acd-- a---edb bcef-- c---gfd deghij- e--hf fg--i fh---j fi---
+b---c acd-- a---edb bcef-- c---ghfd dehi- e---h eg--jif fhj-- h---i
+b---c acd-- a---edb bcef-- c--ghfd deh-- e-ijh egj---f g---j gi---h
+b---c acd-- a---edb bcef-- c--ghfd deh--- e-ijh egj---f g---j gi--h
+b---c acd-- a---edb bcef-- c--ghfd dehi- e--jh egj---if fh--- g---h
+b---c acd-- a---edb bcef-- c--ghfd dehi--- e--jh egj-if fh--- g---h
+b---c acd-- a---edb bcef-- c--ghifd dei-- e--jh egj--i eh---f g---h
+b---c acd-- a---edb bcef-- c-ghifd dei--- e---h eg---ji ehj-f h---i
+b---c acd-- a---edb bcef-- c-ghijfd dej--- e---h eg---i eh--j ei--f
+b---c acd-- a---edb bcef--- c--gfd deghij- e--hf fg--i fh---j fi---
+b---c acd-- a---edb bcef--- c--gfd deghij-- e--hf fg--i fh--j fi---
+b---c acd-- a---edb bcef--- c--ghfd deh-- e--ih egij--f g--jh hi---
+b---c acd-- a---edb bcef--- c--ghfd deh-- e--ih egij-f g---jh hi---
+b---c acd-- a---edb bcef--- c--ghfd dehi- e---h eg--jif fhj-- h---i
+b---c acd-- a---edb bcef--- c-ghijfd dej--- e---h eg--i eh--j ei--f
+b---c acd-- a---edb bcef-gh- c--fd de--- d-ijh dgj--- g---j gi---h
+b---c acd-- a---edb bcef-ghi- c--fd de--- d---h dg--ji dhj-- h---i
+b---c acd-- a---edb bcefg- c---hfd deh--ijg dfj-- e---f f---j fi--g
+b---c acd-- a---edb bcefg- c---hfd deh-ijg dfj--- e---f f---j fi--g
+b---c acd-- a---edb bcefg- c---hfd dehi-jg dfj-- e---if fh--- f---g
+b---c acd-- a---edb bcefg- c---hfd dehij-g df--- e--if fh---j fi---
+b---c acd-- a---edb bcefg- c---hfd dehijg dfj--- e--if fh---j fi---g
+b---c acd-- a---edb bcefg- c---hifd dei---g df--- e--ji ehj-f h---i
+b---c acd-- a---edb bcefg- c---hifd deij-g df--- e---i eh--jf fi---
+b---c acd-- a---edb bcefg- c--hifd dei---g df--- e---ji ehj-f h---i
+b---c acd-- a---edb bcefg- c--hifd dei---g df--- e--ji ehj--f h---i
+b---c acd-- a---edb bcefg- c-hijfd dej---g df--- e---i eh--j ei---f
+b---c acd-- a---edb bcefg-- c---fd de--hg dfhij- f--ig gh---j gi---
+b---c acd-- a---edb bcefg-- c---fd de--hig dfij- f---i fh--jg gi---
+b---c acd-- a---edb bcefg-- c---fd de-hg dfhij-- f---ig gh--j gi---
+b---c acd-- a---edb bcefg-- c---fd de-hijg dfj-- f---i fh--j fi---g
+b---c acd-- a---edb bcefg-- c---hfd deh-ig dfij- e---f f---jg gi---
+b---c acd-- a---edb bcefg-- c---hfd deh-ig dfij-- e---f f--jg gi---
+b---c acd-- a---edb bcefg-- c---hfd deh-ijg dfj-- e---f f---j fi--g
+b---c acd-- a---edb bcefg-- c---hfd dehig dfi-- e---jif fhj--g h---i
+b---c acd-- a---edb bcefg-- c---hfd dehijg dfj--- e--if fh---j fi--g
+b---c acd-- a---edb bcefg-- c---hfd dehijg dfj--- e--if fh--j fi---g
+b---c acd-- a---edb bcefg-- c--fd de--hg dfhij- f---ig gh---j gi---
+b---c acd-- a---edb bcefg-- c--fd de--hg dfhij-- f---ig gh--j gi---
+b---c acd-- a---edb bcefg-- c--fd de--hig dfij-- f---i fh--jg gi---
+b---c acd-- a---edb bcefg-- c--fd de--hijg dfj--- f---i fh--j fi--g
+b---c acd-- a---edb bcefg-- c--fd de-hijg dfj-- f---i fh---j fi---g
+b---c acd-- a---edb bcefg-- c--fd de-hijg dfj--- f---i fh--j fi---g
+b---c acd-- a---edb bcefg-- c--hfd deh-ijg dfj-- e---f f---j fi---g
+b---c acd-- a---edb bcefg-- c--hfd deh-ijg dfj--- e---f f---j fi--g
+b---c acd-- a---edb bcefg-- c--hifd dei-g df--- e--ji ehj---f h---i
+b---c acd-- a---edb bcefg-- c-hfd deh---ig dfij- e---f f---jg gi---
+b---c acd-- a---edb bcefg-- c-hfd deh--ig dfij-- e---f f---jg gi---
+b---c acd-- a---edb bcefg-- c-hfd deh-ijg dfj--- e---f f---j fi---g
+b---c acd-- a---edb bcefg-- c-hfd dehi-jg dfj--- e---if fh--- f---g
+b---c acd-- a---edb bcefg-- c-hfd dehijg dfj--- e---if fh---j fi---g
+b---c acd-- a---edb bcefg-- c-hifd dei--jg dfj-- e---i eh---f f---g
+b---c acd-- a---edb bcefg--- c--fd de--hg dfhij- f---ig gh--j gi---
+b---c acd-- a---edb bcefg--- c-hfd deh--ig dfij- e---f f---jg gi---
+b---c acd-- a---edb bcefg--- c-hfd dehij-g df--- e---if fh--j fi---
+b---c acd-- a---edb bcefg--- c-hfd dehijg dfj--- e--if fh---j fi---g
+b---c acd-- a---edb bcefg--- c-hijfd dej-g df--- e---i eh--j ei---f
+b---c acd-- a---edb bcefgh- c---fd de---g df---ih dgij- g--jh hi---
+b---c acd-- a---edb bcefgh- c---fd de--g df---ih dgij- g---jh hi---
+b---c acd-- a---edb bcefgh- c---fd de-ig dfi---jh dgj-- f---g g---h
+b---c acd-- a---edb bcefgh- c---fd de-ig dfi--jh dgj--- f---g g---h
+b---c acd-- a---edb bcefgh- c---fd de-ijg dfj---h dg--- f---j fi--g
+b---c acd-- a---edb bcefgh- c---ifd dei--g df--jh dgj-- e---f g---h
+b---c acd-- a---edb bcefgh- c--fd de--ig dfi--jh dgj--- f---g g---h
+b---c acd-- a---edb bcefgh- c--fd de--ijg dfj---h dg--- f---j fi--g
+b---c acd-- a---edb bcefgh- c-ijfd dej---g df--h dg--- e---j ei---f
+b---c acd-- a---edb bcefgh-- c---fd de-ig dfi-jh dgj--- f---g g---h
+b---c acd-- a---edb bcefgh-- c---ifd dei-g df-jh dgj--- e---f g---h
+b---c acd-- a---edb bcefgh-- c---ifd deijg dfj--h dg--- e---jf fi--g
+b---c acd-- a---edb bcefgh-- c--fd de--g df---ih dgij- g---jh hi---
+b---c acd-- a---edb bcefgh-- c--fd de--g df--ih dgij-- g---jh hi---
+b---c acd-- a---edb bcefgh-- c--fd de--g df--ijh dgj-- g---j gi---h
+b---c acd-- a---edb bcefgh-- c--fd de--g df--ijh dgj--- g---j gi--h
+b---c acd-- a---edb bcefgh-- c--fd de--g df-ijh dgj--- g---j gi---h
+b---c acd-- a---edb bcefgh-- c--fd de--ig dfij-h dg--- f---jg gi---
+b---c acd-- a---edb bcefgh-- c--ifd dei-g df---jh dgj-- e---f g---h
+b---c acd-- a---edb bcefgh-- c--ifd dei-g df--jh dgj--- e---f g---h
+b---c acd-- a---edb bcefgh-- c-ifd dei---g df--jh dgj-- e---f g---h
+b---c acd-- a---edb bcefgh-- c-ifd dei---g df-jh dgj--- e---f g---h
+b---c acd-- a---edb bcefgh-- c-ifd dei---jg dfj-h dg--- e---f f---g
+b---c acd-- a---edb bcefgh--- c-ifd deij--g df--h dg--- e--jf fi---
+b---c acd-- a---edb bcefghi- c---fd de--g df--h dg---ji dhj-- h---i
+b---c acd-- a---edb bcefghi- c---jfd dej-g df---h dg--i dh--- e---f
+b---c acd-- a---edb bcefghi- c--fd de---g df---jh dgj-i dh--- g---h
+b---c acd-- a---edb bcefghi- c--fd de---jg dfj-h dg---i dh--- f---g
+b---c acd-- a---edb bcefghi- c-jfd dej---g df---h dg--i dh--- e---f
+b---c acd-- a---edb bcefghi-- c--fd de--g df---h dg-ji dhj--- h---i
+b---c acd-- a---edb bcefghi-- c--fd de--g df---jh dgj-i dh--- g---h
+b---c acd-- a---edb bcefghi--- c--fd de--g df-jh dgj--i dh--- g---h
+b---c acd-- a---edb bcefghij- c---fd de--g df--h dg--i dh---j di---
+b---c acd-- a---edb bcefghij- c--fd de---g df---h dg--i dh--j di---
+b---c acd-- a---edb bcefghij- c--fd de--g df---h dg---i dh--j di---
+b---c acd-- a---efdb bcf-- c---ghf ceh-d e---ih egij--f g--jh hi---
+b---c acd-- a---efdb bcf-- c---ghf ceh-d e-ijh egj---f g---j gi---h
+b---c acd-- a---efdb bcf-- c--gf cegh--d e--ijhf fgj--- g---j gi--h
+b---c acd-- a---efdb bcf-- c--ghijf cej---d e---h eg--i eh--j ei--f
+b---c acd-- a---efdb bcf--- c--ghijf cej--d e---h eg--i eh--j ei--f
+b---c acd-- a---efdb bcfg- c--hijf cej--gd df--- e---i eh--j ei---f
+b---c acd-- a---efdb bcfg-- c---hf cehijgd dfj--- e---if fh--j fi--g
+b---c acd-- a---efdb bcfg-- c--hijf cej-gd df--- e---i eh--j ei---f
+b---c acd-- a---efdb bcfg--- c---hf cehijgd dfj-- e--if fh--j fi---g
+b---c acd-- a---efdb bcfg--- c--hf cehijgd dfj-- e---if fh--j fi---g
+b---c acd-- a---efdb bcfg--- c--hf cehijgd dfj--- e--if fh---j fi--g
+b---c acd-- a---efdb bcfg--- c-hif ceij-gd df--- e---i eh--jf fi---
+b---c acd-- a---efdb bcfg--- c-hijf cej-gd df--- e---i eh--j ei---f
+b---c acd-- a---efdb bcfgh- c--if ceij-gd df---h dg--- e---jf fi---
+b---c acd-- a---efdb bcfgh-- c---f ce-gd df---ih dgij- g---jh hi---
+b---c acd-- a---efdb bcfghi- c---f ce-gd df---jh dgj--i dh--- g---h
+b---c acd-- a---efdb bcfghi- c---f ce-gd df--jh dgj---i dh--- g---h
+b---c acd-- a---efdb bcfghi- c--jf cejgd dfj---h dg---i dh--- e---gf
+b---c acd-- a---efdb bcfghi-- c---f ce-gd df---jh dgj-i dh--- g---h
+b---c acd-- a---efdb bcfghi-- c---f ce-gd df--jh dgj--i dh--- g---h
+b---c acd-- a---efgdb bcg-- c---f ce-hijg cfj-d f---i fh---j fi---g
+b---c acd-- a---efgdb bcgh-- c---f ce--g cf-ijhd dgj--- g---j gi--h
+b---c acd-- a---efgdb bcgh-- c---if cei-jg cfj-hd dg--- e---f f---g
+b---c acd-- a---efgdb bcgh-- c---if ceijg cfj--hd dg--- e--jf fi---g
+b---c acd-- a---efghdb bchi-- c---f ce--jg cfj--h cg-id dh--- f---g
+b---c acd-- a---efghdb bchi--- c---f ce--jg cfj-h cg-id dh--- f---g
+b---c acd-- a--db bc-efg- d---f de-hijg dfj--- f---i fh---j fi---g
+b---c acd-- a--db bc-efg- d---hf deh-ijg dfj--- e---f f---j fi---g
+b---c acd-- a--edb bce--- c-fgh-d e---ig efi-jh egj--- f---g g---h
+b---c acd-- a--edb bce-fg- c---d d--hg dfhij-- f---ig gh---j gi---
+b---c acd-- a--edb bce-fg- c---d d--hijg dfj--- f---i fh--j fi---g
+b---c acd-- a--edb bce-fgh- c---d d---g df-ijh dgj--- g---j gi---h
+b---c acd-- a--edb bcef-- c---gfd deghij- e---hf fg---i fh--j fi---
+b---c acd-- a--edb bcef-- c--ghfd dehij-- e---h eg---if fh--j fi---
+b---c acd-- a--edb bcef--- c--ghfd deh-- e---ih egij--f g--jh hi---
+b---c acd-- a--edb bcef--- c--ghfd deh-- e--ijh egj--f g---j gi---h
+b---c acd-- a--edb bcef--- c--ghfd dehi- e---jh egj--if fh--- g---h
+b---c acd-- a--edb bcef--- c-ghifd dei-- e---jh egj--i eh---f g---h
+b---c acd-- a--edb bcefg- c--hifd dei---g df--- e---ji ehj--f h---i
+b---c acd-- a--edb bcefg-- c---fd de--hg dfhij-- f---ig gh--j gi---
+b---c acd-- a--edb bcefg-- c---fd de-hijg dfj--- f---i fh--j fi---g
+b---c acd-- a--edb bcefg-- c---hfd dehig dfi--- e---jif fhj--g h---i
+b---c acd-- a--edb bcefg-- c--hfd deh-ijg dfj--- e---f f---j fi---g
+b---c acd-- a--edb bcefg-- c--hfd dehi-jg dfj--- e---if fh--- f---g
+b---c acd-- a--edb bcefg-- c--hifd dei-jg dfj--- e---i eh---f f---g
+b---c acd-- a--edb bcefg--- c-hijfd dej-g df--- e---i eh---j ei---f
+b---c acd-- a--edb bcefgh- c---fd de--ig dfi--jh dgj--- f---g g---h
+b---c acd-- a--edb bcefgh- c---fd de--ig dfij--h dg--- f---jg gi---
+b---c acd-- a--edb bcefgh- c--ifd dei---g df--jh dgj--- e---f g---h
+b---c acd-- a--edb bcefgh-- c---fd de---ig dfi-jh dgj-- f---g g---h
+b---c acd-- a--edb bcefgh-- c---fd de--g df---ih dgij- g---jh hi---
+b---c acd-- a--edb bcefgh-- c---fd de--g df--ijh dgj--- g---j gi--h
+b---c acd-- a--edb bcefgh-- c---fd de--ig dfi-jh dgj--- f---g g---h
+b---c acd-- a--edb bcefgh-- c---ifd dei-g df--jh dgj--- e---f g---h
+b---c acd-- a--edb bcefgh-- c--fd de---ig dfij-h dg--- f---jg gi---
+b---c acd-- a--edb bcefgh-- c--ijfd dej--g df--h dg--- e---j ei---f
+b---c acd-- a--edb bcefgh-- c-ifd dei---g df--jh dgj--- e---f g---h
+b---c acd-- a--edb bcefgh-- c-ijfd dej---g df--h dg--- e---j ei---f
+b---c acd-- a--edb bcefghi- c---jfd dej-g df---h dg---i dh--- e---f
+b---c acd-- a--efdb bcf-- c---f ce-gh-d f---ih fgij-- g---jh hi---
+b---c acd-- a--efdb bcf-- c---f ce-gh-d f--ijh fgj--- g---j gi---h
+b---c acd-- a--efdb bcf-- c---gf ceghi-d e---jhf fgj--i fh--- g---h
+b---c acd-- a--efdb bcf-- c---ghf cehi---d e---h eg-jif fhj-- h---i
+b---c acd-- a--efdb bcf-- c---ghf cehi--d e---h eg--jif fhj-- h---i
+b---c acd-- a--efdb bcf-- c---ghf cehij-d e---h eg--if fh---j fi---
+b---c acd-- a--efdb bcf-- c--ghf ceh---d e---ih egij--f g--jh hi---
+b---c acd-- a--efdb bcf-- c--ghf cehi---d e---h eg-jif fhj--- h---i
+b---c acd-- a--efdb bcf-- c--ghf cehi--d e---h eg--jif fhj--- h---i
+b---c acd-- a--efdb bcf-- c--ghf cehi--d e---jh egj--if fh--- g---h
+b---c acd-- a--efdb bcf-- c--ghif ceij--d e---h eg--i eh---jf fi---
+b---c acd-- a--efdb bcf-- c-ghf ceh---d e---ih egij--f g---jh hi---
+b---c acd-- a--efdb bcf-- c-ghif cei---d e---h eg--ji ehj---f h---i
+b---c acd-- a--efdb bcf-- c-ghijf cej---d e---h eg--i eh---j ei---f
+b---c acd-- a--efdb bcf--- c---gf ceghi--d e-jhf fgj--i fh--- g---h
+b---c acd-- a--efdb bcf--- c---ghf ceh-d e---ih egij--f g--jh hi---
+b---c acd-- a--efdb bcf--- c---ghf ceh-d e-ijh egj---f g---j gi---h
+b---c acd-- a--efdb bcf--- c---ghf cehi--d e---h eg-jif fhj-- h---i
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e---jh egj-if fh--- g---h
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e--jh egj--if fh--- g---h
+b---c acd-- a--efdb bcf--- c---ghf cehij--d e---h eg-if fh--j fi---
+b---c acd-- a--efdb bcf--- c---ghif cei--d e---h eg--ji ehj-f h---i
+b---c acd-- a--efdb bcf--- c--gf cegh--d e---ihf fgij- g---jh hi---
+b---c acd-- a--efdb bcf--- c--gf cegh--d e--ijhf fgj-- g---j gi---h
+b---c acd-- a--efdb bcf--- c--gf cegh--d e-ijhf fgj--- g---j gi---h
+b---c acd-- a--efdb bcf--- c--ghf ceh---d e---ih egij-f g--jh hi---
+b---c acd-- a--efdb bcf--- c--ghf ceh---d e--ih egij-f g---jh hi---
+b---c acd-- a--efdb bcf--- c--ghf cehi--d e---h eg--jif fhj-- h---i
+b---c acd-- a--efdb bcf--- c--ghf cehi--d e---jh egj-if fh--- g---h
+b---c acd-- a--efdb bcf--- c--ghf cehi--d e--jh egj--if fh--- g---h
+b---c acd-- a--efdb bcf--- c--ghif cei---d e---h eg--ji ehj-f h---i
+b---c acd-- a--efdb bcf--- c--ghif cei--d e---h eg--ji ehj--f h---i
+b---c acd-- a--efdb bcf--- c--ghif cei-d e---jh egj--i eh---f g---h
+b---c acd-- a--efdb bcf--- c--ghif ceij-d e---h eg--i eh---jf fi---
+b---c acd-- a--efdb bcf--- c--ghijf cej--d e---h eg--i eh---j ei--f
+b---c acd-- a--efdb bcf--- c-ghf cehi--d e---h eg--jif fhj--- h---i
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e---jh egj--i eh--- g---h
+b---c acd-- a--efdb bcf--- c-ghij-f ce---d e---h eg--i eh--j ei---
+b---c acd-- a--efdb bcf--- c-ghijf cej---d e---h eg---i eh--j ei--f
+b---c acd-- a--efdb bcf--- c-ghijf cej---d e---h eg--i eh---j ei--f
+b---c acd-- a--efdb bcf--- c-ghijf cej--d e---h eg---i eh--j ei---f
+b---c acd-- a--efdb bcf-gh- c---f ce---d d--ijh dgj-- g---j gi---h
+b---c acd-- a--efdb bcfg- c---f ce---hgd dfhi--- f-jig ghj--- h---i
+b---c acd-- a--efdb bcfg- c---f ce--hgd dfhi--- f--jig ghj--- h---i
+b---c acd-- a--efdb bcfg- c---f ce--hgd dfhij-- f---ig gh---j gi---
+b---c acd-- a--efdb bcfg- c---hf cehi-jgd dfj--- e---if fh--- f---g
+b---c acd-- a--efdb bcfg- c--hijf cej--gd df--- e---i eh---j ei---f
+b---c acd-- a--efdb bcfg-- c---f ce-higd dfij-- f---i fh---jg gi---
+b---c acd-- a--efdb bcfg-- c---hf cehi-jgd dfj-- e---if fh--- f---g
+b---c acd-- a--efdb bcfg-- c--hijf cejgd dfj--- e---i eh---j ei---gf
+b---c acd-- a--efdb bcfg--- c---f ce-higd dfi--- f---ji fhj-g h---i
+b---c acd-- a--efdb bcfg--- c---hf cehijgd dfj-- e---if fh--j fi---g
+b---c acd-- a--efdb bcfg--- c---hf cehijgd dfj--- e--if fh---j fi--g
+b---c acd-- a--efdb bcfg--- c--hf cehijgd dfj--- e--if fh---j fi---g
+b---c acd-- a--efdb bcfg--- c--hif cei--gd df--- e---ji ehj-f h---i
+b---c acd-- a--efdb bcfg--- c--hijf cej-gd df--- e---i eh---j ei--f
+b---c acd-- a--efdb bcfg--- c-hif ceij--gd df--- e---i eh--jf fi---
+b---c acd-- a--efdb bcfg--- c-hijf cej-gd df--- e---i eh---j ei---f
+b---c acd-- a--efdb bcfgh- c---f ce---igd dfij-h dg--- f---jg gi---
+b---c acd-- a--efdb bcfgh- c---if ceij--gd df---h dg--- e--jf fi---
+b---c acd-- a--efdb bcfgh-- c---f ce--gd df--ijh dgj-- g---j gi---h
+b---c acd-- a--efdb bcfgh-- c---f ce-gd df---ih dgij-- g---jh hi---
+b---c acd-- a--efdb bcfgh-- c---f ce-gd df--ijh dgj--- g---j gi---h
+b---c acd-- a--efdb bcfghi--- c---f ce--gd df-jh dgj--i dh--- g---h
+b---c acd-- a--efgdb bcg-- c---f ce---hg cfhij-d f--ig gh---j gi---
+b---c acd-- a--efgdb bcg-- c---f ce--hg cfhi--d f--jig ghj--- h---i
+b---c acd-- a--efgdb bcg-- c---f ce--hig cfij--d f---i fh--jg gi---
+b---c acd-- a--efgdb bcg-- c---f ce-hijg cfj---d f---i fh---j fi--g
+b---c acd-- a--efgdb bcg-- c---hf ceh-ig cfij--d e---f f---jg gi---
+b---c acd-- a--efgdb bcg-- c---hf ceh-ijg cfj---d e---f f---j fi--g
+b---c acd-- a--efgdb bcg-- c---hf cehij-g cf---d e---if fh--j fi---
+b---c acd-- a--efgdb bcg-- c---hif cei--g cf--d e---ji ehj--f h---i
+b---c acd-- a--efgdb bcg-- c---hif ceij--g cf--d e---i eh--jf fi---
+b---c acd-- a--efgdb bcg-- c--hijf cej--g cf--d e---i eh---j ei---f
+b---c acd-- a--efgdb bcg--- c--hif cei--jg cfj-d e---i eh---f f---g
+b---c acd-- a--efgdb bcg--- c-hijf cej--g cf--d e---i eh---j ei---f
+b---c acd-- a--efgdb bcgh-- c---if ceij--g cf-hd dg--- e---jf fi---
+b---c acd-- a--efgdb bcgh-- c-ijf cej---g cf--hd dg--- e---j ei---f
+b---c acd-- a--efgdb bcgh--- c---if cei-g cf-jhd dgj--- e---f g---h
+b---c acd-- a--efgdb bcgh--- c--if ceij--g cf-hd dg--- e---jf fi---
+b---c acd-- a--efgdb bcgh--- c-ijf cej---g cf-hd dg--- e---j ei---f
+b---c acd-- a--efghdb bch--- c---if cei-g cf---jh cgj-d e---f g---h
+b---c acd-- a--efghdb bch--- c---if ceijg cfj--h cg---d e---jf fi--g
+b---c acd-- a--efghdb bchi--- c---f ce--jg cfj--h cg-id dh--- f---g
+b---c acd-- a--efghidb bci-- c---f ce--g cf---jh cgj-i ch---d g---h
+b---c acd-- a-ef-gdb bcg-- c---hf cehij- c---d e---if fh---j fi---
+b---c acd-- a-efdb bcf--- c---ghf ceh--d e--ijh egj--f g---j gi---h
+b---c acd-- a-efdb bcf--- c--ghif cei---d e---jh egj--i eh--f g---h
+b---c acd-- a-efdb bcfg--- c---hf cehijgd dfj-- e---if fh---j fi---g
+b---c acd-- a-efdb bcfgh--- c---f ce-ijgd dfj--h dg--- f---j fi---g
+b---c acd-- a-efdb bcfghi-- c---f ce---gd df---jh dgj-i dh--- g---h
+b---c acd-- a-efg-db bc--- c---f ce-hg cfhij-- f---ig gh---j gi---
+b---c acd-- a-efg-db bc--- c---hf ceh-ijg cfj-- e---f f---j fi---g
+b---c acd-- a-efg-db bc--- c---hf cehi-jg cfj-- e---if fh--- f---g
+b---c acd-- a-efgdb bcg-- c---f ce---hg cfhi--d f--jig ghj--- h---i
+b---c acd-- a-efgdb bcg--- c---f ce---hg cfhi-d f--jig ghj--- h---i
+b---c acd-- a-efgdb bcg--- c---f ce---hg cfhij-d f--ig gh---j gi---
+b---c acd-- a-efgdb bcg--- c---f ce---hig cfi--d f---ji fhj-g h---i
+b---c acd-- a-efgdb bcg--- c---f ce-hijg cfj---d f---i fh---j fi--g
+b---c acd-- a-efgdb bcg--- c---hf cehi---g cf--d e-jif fhj--- h---i
+b---c acd-- a-efgdb bcg--- c---hif cei---g cf--d e---ji ehj-f h---i
+b---c acd-- a-efgdb bcg--- c---hif ceij---g cf--d e---i eh-jf fi---
+b---c acd-- a-efgdb bcg--- c---hif ceij--g cf---d e---i eh-jf fi---
+b---c acd-- a-efgdb bcg--- c---hif ceij--g cf--d e---i eh--jf fi---
+b---c acd-- a-efgdb bcg--- c--hif cei---g cf---d e---ji ehj-f h---i
+b---c acd-- a-efgdb bcg--- c--hif cei---g cf--d e---ji ehj--f h---i
+b---c acd-- a-efgdb bcg--- c--hif ceij--g cf--d e---i eh---jf fi---
+b---c acd-- a-efgdb bcg--- c--hijf cej--g cf---d e---i eh---j ei--f
+b---c acd-- a-efgdb bcg--- c-hijf cej---g cf---d e---i eh---j ei--f
+b---c acd-- a-efgdb bcgh--- c---f ce---ig cfijhd dgj--- f---jg gi--h
+b---c acd-- a-efgdb bcgh--- c---f ce--ig cfij-hd dg--- f---jg gi---
+b---c acd-- a-efgdb bcghi--- c---f ce---g cf-jhd dgj--i dh--- g---h
+b---c acd-- a-efghdb bch-- c---f ce---g cf--ih cgij--d g---jh hi---
+b---c acd-- a-efghdb bch-- c---f ce--g cf---ih cgij--d g---jh hi---
+b---c acd-- a-efghdb bch-- c---f ce--ijg cfj---h cg--d f---j fi---g
+b---c acd-- a-efghdb bch--- c---f ce---ig cfij-h cg--d f---jg gi---
+b---c acd-- a-efghdb bch--- c---f ce--ig cfij--h cg--d f---jg gi---
+b---c acd-- a-efghdb bch--- c---if cei-jg cfj---h cg--d e---f f---g
+b---c acd-- a-efghdb bchi--- c---f ce---jg cfj--h cg-id dh--- f---g
+b---c acd-- a-efghdb bchi--- c---f ce--jg cfj--h cg--id dh--- f---g
+b---c acd-- a-efghdb bchi--- c---jf cej--g cf---h cg-id dh--- e---f
+b---c acd-- a-efghdb bchij- c---f ce---g cf--h cg---id dh---j di---
+b---c acd-- a-efghidb bci-- c---f ce--jg cfj---h cg---i ch--d f---g
+b---c acd-- a-efghidb bci--- c---f ce---g cf---jh cgj-i ch--d g---h
+b---c acd--- a--edb bce--- c-fg-d e--hijg efj-- f---i fh---j fi--g
+b---c acd--- a--edb bce--- c-fg-d e-hijg efj--- f---i fh---j fi--g
+b---c acd--- a--edb bcef- c---gfd deghij- e--hf fg---i fh---j fi---
+b---c acd--- a--edb bcef-- c---gfd deghij- e--hf fg--i fh---j fi---
+b---c acd--- a--edb bcef-- c--ghfd dehij-- e---h eg-if fh---j fi---
+b---c acd--- a--edb bcef--- c--gfd deghij- e--hf fg--i fh---j fi---
+b---c acd--- a--edb bcef--- c--ghfd dehi- e---jh egj-if fh--- g---h
+b---c acd--- a--edb bcefg- c---hfd dehij-g df--- e--if fh---j fi---
+b---c acd--- a--edb bcefg-- c---fd de--hig dfij- f---i fh--jg gi---
+b---c acd--- a--edb bcefg-- c---fd de-hg dfhij-- f--ig gh---j gi---
+b---c acd--- a--edb bcefg-- c---hfd dehijg dfj--- e--if fh---j fi--g
+b---c acd--- a--edb bcefg-- c--fd de--hig dfij- f---i fh---jg gi---
+b---c acd--- a--edb bcefg-- c--hfd deh-ijg dfj-- e---f f---j fi---g
+b---c acd--- a--edb bcefg-- c-hfd dehi-jg dfj--- e---if fh--- f---g
+b---c acd--- a--edb bcefg--- c--hifd deijg dfj--- e---i eh--jf fi--g
+b---c acd--- a--edb bcefgh- c---fd de---ig dfijh dgj--- f--jg gi---h
+b---c acd--- a--edb bcefghi- c---fd de--g df---h dg-ji dhj--- h---i
+b---c acd--- a--efdb bcf-- c--gf cegh--d e-ijhf fgj--- g---j gi---h
+b---c acd--- a--efdb bcf-- c--ghf cehi--d e---h eg-jif fhj--- h---i
+b---c acd--- a--efdb bcf-- c--ghif cei--d e---h eg--ji ehj--f h---i
+b---c acd--- a--efdb bcf-- c-ghf cehi--d e---h eg--jif fhj--- h---i
+b---c acd--- a--efdb bcf-- c-ghijf cej--d e---h eg---i eh---j ei--f
+b---c acd--- a--efdb bcf--- c--gf ceghi--d e-jhf fgj--i fh--- g---h
+b---c acd--- a--efdb bcf--- c-ghijf cej--d e---h eg---i eh--j ei--f
+b---c acd--- a--efdb bcfg- c---f ce-higd dfij--- f---i fh--jg gi---
+b---c acd--- a--efdb bcfg-- c---f ce--higd dfij- f---i fh--jg gi---
+b---c acd--- a--efdb bcfg-- c---hif ceigd dfij-- e---i eh--jgf gi---
+b---c acd--- a--efdb bcfg-- c--hf cehi--gd df--- e-jif fhj--- h---i
+b---c acd--- a--efdb bcfg-- c--hf cehijgd dfj--- e---if fh--j fi---g
+b---c acd--- a--efdb bcfg-- c-hif ceij--gd df--- e---i eh--jf fi---
+b---c acd--- a--efdb bcfg--- c---f ce-hgd dfhij- f--ig gh---j gi---
+b---c acd--- a--efdb bcfg--- c--hf cehijgd dfj--- e---if fh--j fi--g
+b---c acd--- a--efdb bcfgh- c---f ce--igd dfi-jh dgj--- f---g g---h
+b---c acd--- a--efdb bcfgh- c---f ce--igd dfij-h dg--- f---jg gi---
+b---c acd--- a--efdb bcfgh-- c---f ce--gd df--ih dgij- g---jh hi---
+b---c acd--- a--efdb bcfgh-- c---f ce--gd df-ijh dgj-- g---j gi---h
+b---c acd--- a--efdb bcfgh-- c---f ce-gd df---ih dgij- g---jh hi---
+b---c acd--- a--efdb bcfghi-- c---f ce--gd df--jh dgj-i dh--- g---h
+b---c acd--- a--efdb bcfghi-- c---f ce-gd df---jh dgj-i dh--- g---h
+b---c acd--- a--efgdb bcg-- c---f ce-hg cfhij-d f---ig gh---j gi---
+b---c acd--- a--efgdb bcg-- c--hf cehij-g cf--d e---if fh---j fi---
+b---c acd--- a-edb bcef-- c---gfd deghij- e--hf fg---i fh---j fi---
+b---c acd--- a-edb bcef-- c--ghfd dehi--- e---jh egj-if fh--- g---h
+b---c acd--- a-edb bcef--- c---gfd deghi-- e-jhf fgj--i fh--- g---h
+b---c acd--- a-edb bcef--- c--ghfd deh-- e---ih egij-f g---jh hi---
+b---c acd--- a-edb bcef--- c--ghfd deh-- e-ijh egj---f g---j gi---h
+b---c acd--- a-edb bcef--- c--ghfd deh--- e--ih egij-f g---jh hi---
+b---c acd--- a-edb bcef--- c--ghfd dehi--- e--jh egjif fhj--- g---ih
+b---c acd--- a-edb bcef--- c--ghifd dei-- e---jh egj-i eh---f g---h
+b---c acd--- a-edb bcef--- c-ghifd dei-- e---h eg--ji ehj---f h---i
+b---c acd--- a-edb bcef--- c-ghifd dei--- e---h eg---ji ehj-f h---i
+b---c acd--- a-edb bcefg-- c---fd de--hg dfhij- f---ig gh---j gi---
+b---c acd--- a-edb bcefg-- c---hfd deh-ijg dfj-- e---f f---j fi---g
+b---c acd--- a-edb bcefg-- c---hfd dehig dfi--- e---jif fhj--g h---i
+b---c acd--- a-edb bcefg-- c---hfd dehig dfij--- e---if fh--jg gi---
+b---c acd--- a-edb bcefg-- c--hfd deh-ijg dfj--- e---f f---j fi---g
+b---c acd--- a-edb bcefg--- c---hfd dehig dfi-- e---jif fhj--g h---i
+b---c acd--- a-edb bcefg--- c---hfd dehijg dfj--- e--if fh--j fi---g
+b---c acd--- a-edb bcefg--- c--hifd deijg dfj--- e---i eh--jf fi---g
+b---c acd--- a-edb bcefgh-- c---ifd dei--g df-jh dgj--- e---f g---h
+b---c acd--- a-edb bcefgh--- c--ifd dei--g df-jh dgj--- e---f g---h
+b---c acd--- a-efdb bcf-- c---ghf cehij-d e---h eg--if fh---j fi---
+b---c acd--- a-efdb bcfg--- c---hf cehijgd dfj--- e---if fh--j fi--g
+b---c acd--- a-efdb bcfg--- c---hf cehijgd dfj--- e--if fh--j fi---g
+b---c acd--- a-efdb bcfg--- c--hf cehijgd dfj--- e--if fh---j fi---g
+b---c acd--- a-efdb bcfg--- c-hif ceij-gd df--- e---i eh---jf fi---
+b---c acd--- a-efdb bcfghi- c---f ce---jgd dfj-h dg---i dh--- f---g
+b---c acd--- a-efdb bcfghi-- c---f ce-gd df--jh dgj---i dh--- g---h
+b---c acd--- a-efdb bcfghi--- c---f ce--gd df-jh dgj--i dh--- g---h
+b---c acd--- a-efdb bcfghij- c---f ce---gd df--h dg--i dh---j di---
+b---c acd--- a-efgdb bcg-- c---f ce-hijg cfj---d f---i fh---j fi--g
+b---c acd--- a-efgdb bcg-- c---hf cehig cfi---d e--jif fhj---g h---i
+b---c acd--- a-efgdb bcg-- c---hf cehijg cfj---d e--if fh---j fi---g
+b---c acd--- a-efgdb bcg-- c---hif ceij--g cf--d e---i eh--jf fi---
+b---c acd--- a-efgdb bcg-- c--hif ceij--g cf--d e---i eh---jf fi---
+b---c acd--- a-efgdb bcg--- c--hf cehig cfi---d e--jif fhj---g h---i
+b---c acd--- a-efgdb bcg--- c--hf cehig cfij---d e---if fh--jg gi---
+b---c acd--- a-efgdb bcg--- c--hf cehijg cfj---d e--if fh---j fi---g
+b---c acd--- a-efgdb bcg--- c-hif ceij---g cf--d e---i eh--jf fi---
+b---c acd--- a-efgdb bcgh- c---f ce---ig cfijhd dgj--- f---jg gi---h
+b---c acd--- a-efgdb bcgh-- c---f ce---ig cfihd dgij-- f---jhg hi---
+b---c acd--- a-efgdb bcgh--- c---f ce--ig cfihd dgij--- f--jhg hi---
+b---c acd--- a-efgdb bcgh--- c---f ce--ig cfijhd dgj--- f--jg gi---h
+b---c acd--- a-efghidb bci-- c---f ce---jg cfj-h cg---i ch--d f---g
+b---c acd--- a-efghidb bci--- c---f ce-jg cfj---h cg--i ch--d f---g
+b---c acde- a---fdb bcfghie bdi--- c---gd df---jh dgj--i dh--e g---h
+b---c acde- a---fdb bcfghie bdi--- c---jgd dfj--h dg---i dh--e f---g
+b---c acde- a---fdb bcfghie bdi--- c--gd df---jh dgj--i dh---e g---h
+b---c acde- a---fdb bcfghie bdi--- c--jgd dfj---h dg---i dh--e f---g
+b---c acde- a--fdb bcf--ge bdghi-- c---d d---jhe egj--i eh--- g---h
+b---c acde- a--fgdb bcghie bdi--- c---g cf---hd dg---ji dhj--e h---i
+b---c acde- a--fgdb bcghije bdj--- c---g cf---hd dg---i dh---j di--e
+b---c acde-- a---fdb bcfghe bdh-- c---igd dfi--jh dgj--e f---g g---h
+b---c acde-- a---fdb bcfghie bdi--- c--gd df---h dg--ji dhj--e h---i
+b---c acde-- a---fdb bcfghije bdj-- c---gd df---h dg--i dh--j di---e
+b---c acde-- a---fgdb bcghije bdj-- c---g cf--hd dg---i dh---j di--e
+b---c acde-- a---fgdb bcghije bdj--- c---g cf--hd dg---i dh--j di--e
+b---c acde-- a--fgdb bcghije bdj--- c---g cf---hd dg--i dh---j di--e
+b---c acde-- a--fgdb bcghije bdj--- c---g cf---hd dg--i dh--j di---e
+b---c acde--- a--fgdb bcgh--e bd--- c---ig cfijhd dgj-- f--jg gi---h
+b---c acd-- a---db bc-efg- d--hf deh-ig dfijk-- e---f f---jg gi--k gj---
+b---c acd-- a---db bc-efgh- d---if deijkg dfk--h dg--- e---jf fi--k fj--g
+b---c acd-- a---db bc-efgh- d--ijkf dek-g df--h dg--- e---j ei--k ej---f
+b---c acd-- a---edb bce-- c-fgh-d e---ig efijh egjk--- f--jg gi--kh hj---
+b---c acd-- a---edb bce-- c-fgh-d e---ig efijkh egk-- f---jg gi---k gj--h
+b---c acd-- a---edb bce-- c-fgh-d e---ijg efj-kh egk-- f---j fi--g g---h
+b---c acd-- a---edb bce-- c-fgh-d e--ig efi--jh egjk- f---g g---kh hj---
+b---c acd-- a---edb bce-- c-fgh-d e--ig efi--jkh egk-- f---g g---k gj--h
+b---c acd-- a---edb bce-- c-fgh-d e--ig efi-jh egjk--- f---g g--kh hj---
+b---c acd-- a---edb bce-- c-fgh-d e--ig efi-jkh egk-- f---g g---k gj---h
+b---c acd-- a---edb bce-- c-fgh-d e--ig efij-kh egk-- f---jg gi--- g---h
+b---c acd-- a---edb bce-- c-fgh-d e--ig efijk--h eg--- f--jg gi--k gj---
+b---c acd-- a---edb bce-- c-fgh-d e--ig efijk-h eg--- f---jg gi--k gj---
+b---c acd-- a---edb bce-- c-fgh-d e--ig efijkh egk--- f--jg gi---k gj---h
+b---c acd-- a---edb bce-- c-fgh-d e--ijkg efk--h eg--- f---j fi--k fj--g
+b---c acd-- a---edb bce-- c-fgh-d e--ijkg efk-h eg--- f---j fi--k fj---g
+b---c acd-- a---edb bce-- c-fgh-d e-ijg efj--kh egk-- f---j fi---g g---h
+b---c acd-- a---edb bce-- c-fgh-d e-ijg efjk--h eg--- f---j fi--kg gj---
+b---c acd-- a---edb bce-- c-fghi-d e---jkg efk-h eg--i eh--- f---k fj--g
+b---c acd-- a---edb bcef- c---ghfd dehi--- e---jkh egkif fhk-- g---k gj-ih
+b---c acd-- a---edb bcef- c---ghfd dehijk- e---h eg-if fh---j fi--k fj---
+b---c acd-- a---edb bcef- c---ghifd dei-- e--jh egjki ehk---f g--kh hj---i
+b---c acd-- a---edb bcef- c--ghfd deh--- e--ih egijk-f g---jh hi--k hj---
+b---c acd-- a---edb bcef- c--ghfd dehi--- e---jh egjkif fhk-- g---kh hj--i
+b---c acd-- a---edb bcef- c--ghfd dehi--- e---jh egjkif fhk--- g--kh hj--i
+b---c acd-- a---edb bcef- c--ghfd dehij-- e---kh egkif fhk---j fi--- g--ih
+b---c acd-- a---edb bcef- c--ghifd dei-- e---h eg-ji ehjk--f h---ki ij---
+b---c acd-- a---edb bcef- c--ghifd dei-- e--jh egjk--i eh--f g---kh hj---
+b---c acd-- a---edb bcef- c--ghifd dei--- e---h eg-jki ehk-f h---k hj---i
+b---c acd-- a---edb bcef- c--ghifd deij- e---h eg---i eh--kjf fik-- i---j
+b---c acd-- a---edb bcef- c--ghifd deij--- e--kh egk--i eh-jf fi--- g---h
+b---c acd-- a---edb bcef- c--ghifd deijk-- e---h eg--i eh-jf fi---k fj---
+b---c acd-- a---edb bcef- c-gh-fd de--- e---ijh egjk- g---j gi--kh hj---
+b---c acd-- a---edb bcef- c-gh-fd de--- e--ijkh egk-- g---j gi---k gj--h
+b---c acd-- a---edb bcef- c-gh-fd de--- e--ijkh egk-- g---j gi--k gj---h
+b---c acd-- a---edb bcef- c-gh-ifd deij--- e--kh egk-- e--jf fi--- g---h
+b---c acd-- a---edb bcef- c-ghifd deij- e---h eg---i eh--kjf fik--- i---j
+b---c acd-- a---edb bcef-- c--ghifd dei-- e--jh egjki ehk---f g--kh hj---i
+b---c acd-- a---edb bcef-- c-ghifd deij--- e---h eg---ki ehkjf fik-- h--ji
+b---c acd-- a---edb bcef-- c-ghifd deij--- e--kh egk-i eh--jf fi--- g---h
+b---c acd-- a---edb bcef--- c--ghfd dehi- e---jkh egkif fhk-- g---k gj--ih
+b---c acd-- a---edb bcefg- c--hifd dei--jg dfj--- e--ki ehk-f f---g h---i
+b---c acd-- a---edb bcefg- c--hifd deijkg dfk--- e---i eh---jf fi--k fj--g
+b---c acd-- a---edb bcefg-- c-hfd deh-ijg dfjk- e---f f---j fi---kg gj---
+b---c acd-- a---edb bcefg-- c-hijfd dej-kg dfk-- e---i eh--j ei---f f---g
+b---c acd-- a---edb bcefg--- c--hifd dei-jg dfjk- e---i eh--f f--kg gj---
+b---c acd-- a---edb bcefgh- c---fd de--g df-ijkh dgk-- g---j gi--k gj---h
+b---c acd-- a---edb bcefgh- c--fd de---ig dfijkh dgk--- f--jg gi--k gj---h
+b---c acd-- a---edb bcefgh- c-ifd dei---g df-jh dgjk-- e---f g---kh hj---
+b---c acd-- a---edb bcefgh-- c---ifd dei-jg dfjkh dgk-- e---f f---kg gj--h
+b---c acd-- a---edb bcefgh-- c-ifd dei---jg dfjkh dgk--- e---f f--kg gj--h
+b---c acd-- a---edb bcefgh--- c-ifd dei--jg dfjkh dgk-- e---f f---kg gj--h
+b---c acd-- a---edb bcefghi- c---fd de--g df---jh dgjki dhk-- g---kh hj--i
+b---c acd-- a---edb bcefghi-- c--fd de--g df---jh dgjki dhk--- g--kh hj--i
+b---c acd-- a---efdb bcf-- c---ghif cei--d e---jh egjki ehk--f g--kh hj--i
+b---c acd-- a---efdb bcf-- c-gh-f ce--d e--ijkh egk-- g---j gi---k gj--h
+b---c acd-- a---efdb bcf-- c-ghi-f ce--d e--jh egj--ki ehk-- g---h h---i
+b---c acd-- a---efdb bcfg- c---hif ceigd dfi-- e---ji ehjk-gf h---ki ij---
+b---c acd-- a---efdb bcfg- c---hif ceigd dfij-- e---i eh-kjgf gik--- i---j
+b---c acd-- a---efdb bcfgh-- c---f ce-gd df-ijkh dgk-- g---j gi--k gj---h
+b---c acd-- a---efdb bcfgh-- c--if ceigd dfijkh dgk--- e--jgf gi---k gj---h
+b---c acd-- a---efdb bcfghi- c---f ce-gd df--jkh dgk-i dh--- g---k gj---h
+b---c acd-- a---efdb bcfghi- c---f ce-gd df-jh dgjk--i dh--- g---kh hj---
+b---c acd-- a---efdb bcfghi- c-jkf cek-gd df---h dg--i dh--- e---k ej---f
+b---c acd-- a---efdb bcfghi-- c---f ce-gd df---jh dgjki dhk--- g--kh hj--i
+b---c acd-- a---efgdb bcgh--- c---ijf cejkg cfkhd dgk--- e---j ei--kf fj-hg
+b---c acd-- a--db bc-efgh- d---f de--g df--ih dgijk-- g---jh hi--k hj---
+b---c acd-- a--db bc-efgh- d---if dei-g df---jh dgjk- e---f g---kh hj---
+b---c acd-- a--edb bce--- c-fgh-d e---g ef--ih egijk-- g--jh hi--k hj---
+b---c acd-- a--edb bce-fgh- c---d d--ig dfijkh dgk--- f--jg gi---k gj---h
+b---c acd-- a--edb bcef-gh- c--fd de--- d--ih dgijk-- g---jh hi--k hj---
+b---c acd-- a--edb bcefg-- c--hifd deijg dfj-- e---i eh--kjf fik---g i---j
+b---c acd-- a--edb bcefgh-- c--fd de---g df-ih dgijk-- g--jh hi---k hj---
+b---c acd-- a--edb bcefgh-- c--fd de--g df--ih dgijk-- g--jh hi---k hj---
+b---c acd-- a--edb bcefgh-- c--fd de-ig dfijk-h dg--- f---jg gi---k gj---
+b---c acd-- a--edb bcefgh-- c--ifd deijg dfj--kh dgk--- e--jf fi---g g---h
+b---c acd-- a--edb bcefghi- c---jfd dej--g df-kh dgk--i dh--- e---f g---h
+b---c acd-- a--efdb bcf-- c---f ce-gh-d f---ih fgijk- g--jh hi---k hj---
+b---c acd-- a--efdb bcf-- c---f ce-gh-d f--ih fgijk-- g---jh hi--k hj---
+b---c acd-- a--efdb bcf-- c---f ce-gh-d f--ijkh fgk-- g---j gi--k gj---h
+b---c acd-- a--efdb bcf-- c---gf ceghi-d e--hf fg--jki fhk-- h---k hj---i
+b---c acd-- a--efdb bcf-- c---gf ceghi-d e--jkhf fgk-i fh--- g---k gj---h
+b---c acd-- a--efdb bcf-- c---gf ceghi-d e-jhf fgjk--i fh--- g---kh hj---
+b---c acd-- a--efdb bcf-- c--gf cegh--d e--ijhf fgjk- g---j gi---kh hj---
+b---c acd-- a--efdb bcf-- c--gf ceghi-d e---hf fg--jki fhk-- h---k hj---i
+b---c acd-- a--efdb bcf-- c--ghif ceijk--d e---h eg---i eh-jf fi--k fj---
+b---c acd-- a--efdb bcf-- c-ghf cehij-d e---kh egk--if fh---j fi--- g---h
+b---c acd-- a--efdb bcf--- c---gf ceghi--d e--jhf fgjki fhk-- g---kh hj--i
+b---c acd-- a--efdb bcf--- c---gf ceghi--d e--jhf fgjki fhk--- g--kh hj--i
+b---c acd-- a--efdb bcf--- c---gf ceghi--d e-jhf fgjki fhk--- g--kh hj---i
+b---c acd-- a--efdb bcf--- c---ghf ceh-d e--ih egijk-f g---jh hi--k hj---
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e---jh egjkif fhk-- g---kh hj--i
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e---jh egjkif fhk--- g--kh hj--i
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e---jkh egkif fhk-- g---k gj--ih
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e--jh egjkif fhk--- g--kh hj---i
+b---c acd-- a--efdb bcf--- c---ghf cehij-d e---h eg--if fh-kj fik-- i---j
+b---c acd-- a--efdb bcf--- c---ghf cehij-d e--kh egkif fhk---j fi--- g--ih
+b---c acd-- a--efdb bcf--- c---ghif cei--d e---jh egjki ehk-f g---kh hj--i
+b---c acd-- a--efdb bcf--- c--ghif cei--d e---h eg-jki ehk-f h---k hj---i
+b---c acd-- a--efdb bcf--- c--ghif cei--d e---jh egjki ehk---f g--kh hj--i
+b---c acd-- a--efdb bcf--- c--ghif cei-d e---h eg--jki ehk-f h---k hj---i
+b---c acd-- a--efdb bcf--- c--ghif cei-d e---h eg-ji ehjk--f h---ki ij---
+b---c acd-- a--efdb bcf--- c--ghif cei-d e--jkh egk-i eh---f g---k gj---h
+b---c acd-- a--efdb bcf--- c-ghi-f ce---d e---jh egjki ehk--- g--kh hj--i
+b---c acd-- a--efdb bcf--- c-ghi-f ce---d e--jh egjki ehk--- g--kh hj---i
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e--jh egj--ki ehk-- g---h h---i
+b---c acd-- a--efdb bcf--- c-ghi-jf cejk-d e---h eg--i eh--- e--kf fj---
+b---c acd-- a--efdb bcf--- c-ghijf cej-d e---kh egk--i eh---j ei--f g---h
+b---c acd-- a--efdb bcf-gh- c---f ce--d d---ijh dgjk- g---j gi--kh hj---
+b---c acd-- a--efdb bcf-gh- c---f ce--d d--ih dgijk-- g--jh hi---k hj---
+b---c acd-- a--efdb bcf-gh- c---if cei-d d--jh dgjk-- e---f g---kh hj---
+b---c acd-- a--efdb bcfg- c--hijf cej--kgd dfk-- e---i eh---j ei--f f---g
+b---c acd-- a--efdb bcfg--- c---f ce--higd dfij- f---ki fhkjg gik-- h---ji
+b---c acd-- a--efdb bcfg--- c--hijf cejkgd dfk--- e---i eh---j ei-kf fj--g
+b---c acd-- a--efdb bcfgh- c--ijkf cek--gd df--h dg--- e---j ei---k ej--f
+b---c acd-- a--efdb bcfgh--- c---f ce--ijgd dfjkh dgk--- f---j fi-kg gj--h
+b---c acd-- a--efdb bcfgh--- c--if ceijkgd dfk--h dg--- e---jf fi--k fj--g
+b---c acd-- a--efdb bcfghi- c---f ce---gd df---jh dgjki dhk-- g---kh hj--i
+b---c acd-- a--efdb bcfghi- c---f ce-gd df---h dg--jki dhk-- h---k hj---i
+b---c acd-- a--efdb bcfghi-- c---f ce-gd df--jkh dgk-i dh--- g---k gj---h
+b---c acd-- a--efdb bcfghij- c---kf cek--gd df--h dg--i dh--j di--- e---f
+b---c acd-- a--efgdb bcg-- c---f ce-hg cfhi--d f--jkig ghk-- h---k hj---i
+b---c acd-- a--efgdb bcg-- c--hf cehi-jg cfjk--d e--if fh--- f---kg gj---
+b---c acd-- a--efgdb bcg-- c--hf cehig cfi---d e--jif fhjk--g h---ki ij---
+b---c acd-- a--efgdb bcg-- c--hf cehig cfij--d e---kif fhk--jg gi--- h---i
+b---c acd-- a--efgdb bcg-- c--hijf cejk--g cf--d e---i eh---j ei-kf fj---
+b---c acd-- a--efgdb bcgh- c---f ce--ijg cfj-khd dgk-- f---j fi---g g---h
+b---c acd-- a--efgdb bcgh- c---f ce--ijg cfjhd dgjk--- f---j fi--khg hj---
+b---c acd-- a--efgdb bcgh- c--ijkf cek-g cf---hd dg--- e---j ei---k ej--f
+b---c acd-- a--efgdb bcgh-- c--ijkf cek--g cf-hd dg--- e---j ei---k ej--f
+b---c acd-- a--efgdb bcgh--- c---if ceijg cfj-khd dgk--- e--jf fi--g g---h
+b---c acd-- a--efgdb bcgh--- c---if ceijg cfjk--hd dg--- e--jf fi-kg gj---
+b---c acd-- a--efgdb bcgh--- c--if cei-g cf-jkhd dgk-- e---f g---k gj---h
+b---c acd-- a--efghidb bci--- c--jf cejkg cfk---h cg--i ch--d e--kf fj---g
+b---c acd-- a-edb bcef-- c---ghfd dehi-- e--jh egjk-if fh--- g---kh hj---
+b---c acd-- a-edb bcef-- c--ghifd dei-- e---h eg--jki ehk--f h---k hj---i
+b---c acd-- a-edb bcef-- c--ghifd deij-- e---kh egk--i eh--jf fi--- g---h
+b---c acd-- a-edb bcef-- c-ghifd dei--- e---h eg---ji ehjk-f h---ki ij---
+b---c acd-- a-edb bcefg-- c--hifd dei-jg dfjk-- e---i eh---f f---kg gj---
+b---c acd-- a-edb bcefg--- c--hifd deijg dfjk--- e---i eh--jf fi--kg gj---
+b---c acd-- a-edb bcefgh- c---fd de---ig dfi-jkh dgk-- f---g g---k gj---h
+b---c acd-- a-edb bcefgh-- c--ijfd dej--g df-kh dgk--- e---j ei---f g---h
+b---c acd-- a-edb bcefghi- c--jkfd dek---g df--h dg--i dh--- e---k ej---f
+b---c acd-- a-ef-gdb bcg-- c---hf cehijk- c---d e--if fh--j fi---k fj---
+b---c acd-- a-efdb bcf--- c---ghf cehi--d e---jkh egkif fhk-- g---k gj--ih
+b---c acd-- a-efdb bcfg--- c--hijf cejk-gd df--- e---i eh---j ei-kf fj---
+b---c acd-- a-efdb bcfgh-- c---f ce---gd df-ih dgijk-- g--jh hi---k hj---
+b---c acd-- a-efdb bcfgh-- c---if ceij-gd df--kh dgk--- e--jf fi--- g---h
+b---c acd-- a-efgdb bcg--- c---f ce--hig cfi-d f--ji fhjk--g h---ki ij---
+b---c acd-- a-efgdb bcg--- c---f ce--hig cfij---d f--ki fhkjg gik--- h--ji
+b---c acd-- a-efgdb bcg--- c---hif ceij---g cf--d e---ki ehkjf fik-- h--ji
+b---c acd-- a-efgdb bcg--- c---hif ceij--g cf---d e--ki ehkjf fik--- h--ji
+b---c acd-- a-efgdb bcg--- c--hf cehi--g cf--d e---jif fhjk- h---ki ij---
+b---c acd-- a-efgdb bcg--- c--hf cehi--g cf--d e--jkif fhk-- h---k hj---i
+b---c acd-- a-efgdb bcg--- c--hif ceij---g cf---d e---ki ehkjf fik-- h--ji
+b---c acd-- a-efgdb bcg--- c-hif ceij--g cf--d e---ki ehk--jf fi--- h---i
+b---c acd-- a-efgdb bcg--- c-hijkf cek---g cf--d e---i eh--j ei---k ej--f
+b---c acd-- a-efgdb bcghi-- c---f ce---g cf-hd dg--jki dhk-- h---k hj---i
+b---c acd-- a-efgdb bcghi--- c---f ce---g cf--jhd dgjki dhk--- g--kh hj--i
+b---c acd-- a-efghdb bch-- c--ijkf cek--g cf---h cg--d e---j ei---k ej--f
+b---c acd-- a-efghdb bchi- c---f ce---jg cfj-h cg--kid dhk--- f---g h---i
+b---c acd-- a-efghidb bci--- c---jf cejkg cfk---h cg--i ch---d e--kf fj--g
+b---c acd-- a-efghidb bcij- c---f ce---g cf--h cg--i ch--kjd dik--- i---j
+b---c acd--- a--edb bce--- c-fgh-d e--ig efijh egjk--- f--jg gi--kh hj---
+b---c acd--- a--edb bcef- c-ghifd dei--- e---h eg--jki ehk-f h---k hj---i
+b---c acd--- a--edb bcef--- c--ghfd dehi- e---jkh egkif fhk-- g---k gj--ih
+b---c acd--- a--edb bcefgh-- c---ifd dei-jg dfjkh dgk-- e---f f---kg gj--h
+b---c acd--- a--edb bcefgh--- c-ifd deijg dfjk--h dg--- e--jf fi--kg gj---
+b---c acd--- a--edb bcefghi- c---fd de--g df---jh dgjki dhk--- g--kh hj--i
+b---c acd--- a--edb bcefghi- c---fd de--jg dfjkh dgk---i dh--- f--kg gj--h
+b---c acd--- a--efdb bcf-- c---ghf cehi-d e---jh egjkif fhk-- g--kh hj---i
+b---c acd--- a--efdb bcf-- c---ghf cehi-d e---jh egjkif fhk--- g--kh hj--i
+b---c acd--- a--efdb bcf-- c---ghf cehi-d e--jh egjkif fhk--- g---kh hj--i
+b---c acd--- a--efdb bcf-- c---ghf cehi-d e--jh egjkif fhk--- g--kh hj---i
+b---c acd--- a--efdb bcf-- c--ghf cehi--d e---jh egjkif fhk-- g---kh hj--i
+b---c acd--- a--efdb bcf-- c--ghif ceij--d e---h eg--ki ehkjf fik-- h---ji
+b---c acd--- a--efdb bcf-- c--ghif ceij--d e---h eg--ki ehkjf fik--- h--ji
+b---c acd--- a--efdb bcf-- c-gh-f ce--d e-ijkh egk--- g---j gi---k gj--h
+b---c acd--- a--efdb bcf-- c-ghijf cej--d e---h eg--ki ehk-j ei---f h---i
+b---c acd--- a--efdb bcf--- c--ghf cehij--d e--kh egkif fhk--j fi--- g--ih
+b---c acd--- a--efdb bcf--- c--ghif cei-d e---jh egjki ehk---f g--kh hj--i
+b---c acd--- a--efdb bcf--- c--ghif cei-d e--jh egjki ehk---f g--kh hj---i
+b---c acd--- a--efdb bcf--- c--ghif ceij--d e---h eg--ki ehkjf fik-- h--ji
+b---c acd--- a--efdb bcf--- c--ghif ceij--d e---h eg-ki ehkjf fik--- h--ji
+b---c acd--- a--efdb bcf--- c-ghf cehi--d e--jh egjif fhjk--- g--kih ij---
+b---c acd--- a--efdb bcf--- c-ghf cehij--d e--kh egkif fhk--j fi--- g---ih
+b---c acd--- a--efdb bcf--- c-ghi-f ce--d e--jh egjki ehk--- g--kh hj---i
+b---c acd--- a--efdb bcfg- c---f ce--hgd dfhij-- f--kig ghk-j gi--- h---i
+b---c acd--- a--efdb bcfg- c---f ce--hgd dfhij-- f-kig ghk--j gi--- h---i
+b---c acd--- a--efdb bcfg- c---f ce-higd dfijk-- f---i fh-jg gi---k gj---
+b---c acd--- a--efdb bcfg- c---hf cehij-gd df--- e-kif fhk--j fi--- h---i
+b---c acd--- a--efdb bcfg- c---hf cehijgd dfj--- e---if fh--kj fik-g i---j
+b---c acd--- a--efdb bcfg- c---hif ceigd dfij-- e---ki ehkjgf gik--- h---ji
+b---c acd--- a--efdb bcfg- c---hif ceijkgd dfk--- e---i eh--jf fi--k fj--g
+b---c acd--- a--efdb bcfg- c--hf cehi-gd df--- e---jif fhjk- h---ki ij---
+b---c acd--- a--efdb bcfg-- c---f ce--higd dfij- f---ki fhkjg gik-- h---ji
+b---c acd--- a--efdb bcfg-- c---f ce--higd dfij-- f---ki fhkjg gik-- h--ji
+b---c acd--- a--efdb bcfg-- c---f ce--higd dfij-- f--ki fhkjg gik--- h--ji
+b---c acd--- a--efdb bcfg-- c---hif ceigd dfij-- e---ki ehkjgf gik-- h---ji
+b---c acd--- a--efdb bcfg-- c---hijf cejgd dfj-- e---ki ehk-j ei--gf h---i
+b---c acd--- a--efdb bcfg-- c--hijf cejgd dfj-- e---i eh-kj eik---gf i---j
+b---c acd--- a--efdb bcfg-- c-hif ceij--gd df--- e--ki ehkjf fik--- h---ji
+b---c acd--- a--efdb bcfgh- c---f ce--igd dfijkh dgk-- f---jg gi---k gj--h
+b---c acd--- a--efdb bcfgh- c---f ce--igd dfijkh dgk--- f---jg gi--k gj--h
+b---c acd--- a--efdb bcfgh-- c--if ceigd dfijk-h dg--- e--jgf gi---k gj---
+b---c acd--- a--efdb bcfghi-- c---f ce-gd df---jh dgjki dhk--- g--kh hj--i
+b---c acd--- a--efgdb bcg-- c---hf cehijg cfjk--d e---if fh--j fi-kg gj---
+b---c acd--- a-edb bcef--- c---ghfd dehi- e---jkh egkif fhk-- g---k gj--ih
+b---c acd--- a-edb bcef--- c--ghifd dei-- e--jh egjki ehk---f g--kh hj---i
+b---c acd--- a-edb bcefg-- c---hfd dehijg dfjk--- e--if fh--j fi--kg gj---
+b---c acd--- a-edb bcefg-- c--hifd deijg dfjk--- e---i eh---jf fi-kg gj---
+b---c acd--- a-edb bcefghi- c---jfd dejkg dfk---h dg---i dh--- e--kf fj--g
+b---c acd--- a-efdb bcf--- c---ghf cehi-d e---jkh egkif fhk-- g---k gj--ih
+b---c acd--- a-efdb bcf--- c-ghi-f ce---d e---jh egjki ehk--- g--kh hj--i
+b---c acd--- a-efdb bcfg--- c---hif ceij-gd df--- e---ki ehkjf fik-- h--ji
+b---c acd--- a-efdb bcfgh--- c---if cei-jgd dfjkh dgk--- e---f f--kg gj--h
+b---c acd--- a-efdb bcfghi-- c---f ce---gd df--jh dgjki dhk--- g--kh hj--i
+b---c acd--- a-efdb bcfghi-- c---f ce---gd df-jh dgjki dhk--- g--kh hj---i
+b---c acd--- a-efgdb bcg-- c---hijf cej-g cf---d e---i eh--kj eik-f i---j
+b---c acd--- a-efgdb bcg-- c--hf cehig cfij--d e--kif fhk---jg gi--- h---i
+b---c acd--- a-efgdb bcgh- c--if ceijg cfjk--hd dg--- e---jf fi---kg gj---
+b---c acd--- a-efgdb bcgh--- c--if ceijkg cfk-hd dg--- e--jf fi---k fj---g
+b---c acd--- a-efgdb bcghi-- c---f ce-jg cfjhd dgjk--i dh--- f---khg hj---
+b---c acd--- a-efghdb bch-- c---ijf cejkg cfk---h cg---d e---j ei-kf fj--g
+b---c acd--- a-efghdb bchi-- c--jf cejkg cfk--h cg---id dh--- e--kf fj---g
+b---c acd--- a-efghidb bci--- c---f ce---jg cfjkh cgk-i ch--d f---kg gj--h
+b---c acde- a---fdb bcf-ghe bdhi--- c---d d--jh dgjie ehjk--- g--kih ij---
+b---c acde- a---fdb bcf-ghe bdhij-- c---d d---kh dgkie ehk---j ei--- g--ih
+b---c acde- a---fdb bcf-ghie bdij--- c---d d---h dg---ki dhkje eik-- h--ji
+b---c acde- a---fdb bcfghe bdh-- c--ijgd dfjk-h dg---e f---j fi---kg gj---
+b---c acde- a---fdb bcfghije bdj-- c--kgd dfk---h dg--i dh--j di---e f---g
+b---c acde- a---fgdb bcghi-e bd--- c--jg cfjhd dgjk--i dh--- f---khg hj---
+b---c acde- a--fdb bcf--ge bdghi--- c---d d---jhe egjki ehk-- g---kh hj--i
+b---c acde- a--fdb bcf--ghie bdi--- c---d d--jh dgjki dhk---e g--kh hj---i
+b---c acde-- a---fdb bcf-ghe bdhi-- c---d d---jkh dgkie ehk-- g---k gj--ih
+b---c acde-- a---fdb bcf-ghie bdij- c---d d---h dg---ki dhkje eik-- h---ji
+b---c acde-- a---fdb bcfge bdgh- c---igd dfijkhe egk-- f---jg gi---k gj---h
+b---c acde-- a---fdb bcfghie bdi--- c--gd df---jh dgjki dhk---e g--kh hj--i
+b---c acde-- a--fghdb bchij-e bd--- c---g cf---kh cgkid dhk--j di--- g--ih
+b---c acde--- a-fghdb bchie bdi--- c---jg cfjkh cgk---id dh--e f---kg gj--h
+b---c acd-- a---db bc-efgh- d---ijf dejkg dfklh dgl--- e---j ei--kf fj-lg gk---h
+b---c acd-- a---edb bce-- c-fgh-d e---ig efijh egjkl-- f--jg gi-kh hj---l hk---
+b---c acd-- a---edb bce-- c-fgh-d e---ig efijh egjkl--- f--jg gi-kh hj--l hk---
+b---c acd-- a---edb bce-- c-fgh-d e---ijkg efklh egl--- f---j fi--k fj-lg gk--h
+b---c acd-- a---edb bce-- c-fgh-d e--ijkg efklh egl--- f---j fi---k fj-lg gk--h
+b---c acd-- a---edb bce-- c-fghi-d e---jg efjkh egkl--i eh--- f--kg gj-lh hk---
+b---c acd-- a---edb bce-- c-fghi-d e---jg efjkh egkli ehl--- f---kg gj-lh hk---i
+b---c acd-- a---edb bce-- c-fghi-d e---jkg efklh egl-i eh--- f---k fj--lg gk--h
+b---c acd-- a---efdb bcf-- c-ghi-f ce--d e--jh egjki ehkl--- g--kh hj--li ik---
+b---c acd-- a---efdb bcfgh-- c--if ceigd dfi-jkh dgkl- e--gf g---k gj---lh hk---
+b---c acd-- a---efdb bcfghi- c---f ce-gd df--jkh dgkli dhl-- g---k gj---lh hk--i
+b---c acd-- a--db bc-efg- d---hif deijg dfjkl-- e---i eh--jf fi--kg gj--l gk---
+b---c acd-- a--db bc-efg- d---hif deijg dfjkl-- e---i eh--jf fi-kg gj---l gk---
+b---c acd-- a--db bc-efghi- d---jf dej-g df---kh dgkli dhl--- e---f g--lh hk--i
+b---c acd-- a--edb bce--- c-fgh-d e---ig efijh egjkl-- f--jg gi-kh hj---l hk---
+b---c acd-- a--edb bcefghi- c--fd de--jg dfjk--h dg-li dhl-- f---kg gj--- h---i
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e--jklh eglif fhl-- g---k gj---l gk-ih
+b---c acd-- a--efdb bcf--- c---ghif cei-d e---jkh egkli ehl-f g---k gj--lh hk--i
+b---c acd-- a--efdb bcf--- c--ghif cei-d e--jh egjki ehkl--f g--kh hj---li ik---
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e---jkh egkli ehl-- g---k gj--lh hk--i
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e--jh egjki ehkl--- g--kh hj--li ik---
+b---c acd-- a--efdb bcf--- c-ghi-jf cej-d e---kh egkli ehl--- e---f g--lh hk--i
+b---c acd-- a--efgdb bcg-- c-hij-f ce---g cf--d e---ki ehklj eil-- h---li ik--j
+b---c acd-- a--efgdb bcg-- c-hij-f ce---g cf--d e---ki ehklj eil--- h--li ik--j
+b---c acd-- a-edb bcef-- c---ghfd dehijk- e--lh egl-if fh---j fi--k fj--- g---h
+b---c acd-- a-edb bcef-- c--ghifd deij-- e--kh egkl--i eh-jf fi--- g---lh hk---
+b---c acd-- a-edb bcefgh- c---ifd deij-g df--klh dgl-- e--jf fi--- g---l gk---h
+b---c acd-- a-edb bcefgh- c---ifd deijg dfj---h dg--- e--kljf fil-g i---l ik---j
+b---c acd-- a-edb bcefgh- c--ijfd dej-g df--klh dgl-- e---j ei---f g---l gk---h
+b---c acd-- a-edb bcefgh-- c--ijfd dej--kg dfklh dgl-- e---j ei---f f---lg gk--h
+b---c acd-- a-edb bcefgh-- c--ijfd dej--kg dfklh dgl--- e---j ei---f f--lg gk--h
+b---c acd-- a-edb bcefgh-- c--ijfd dej-g df-klh dgl-- e---j ei---f g---l gk---h
+b---c acd-- a-edb bcefgh-- c--ijfd dej-klg dfl-h dg--- e---j ei---f f---l fk--g
+b---c acd-- a-efgdb bcg--- c---f ce--hijg cfjk-d f---i fh---lj filkg gjl-- i--kj
+b---c acd-- a-efgdb bcg--- c---hif ceij-g cf--d e---kli ehljf fil-- h---l hk--ji
+b---c acd--- a--efdb bcf-- c---ghf cehij-d e---h eg-kif fhklj fil-- h---li ik--j
+b---c acd--- a--efdb bcf-- c---ghf cehij-d e---h eg-kif fhklj fil--- h--li ik--j
+b---c acd--- a--efdb bcf-- c--gf ceghi-d e--jkhf fgkli fhl-- g---k gj---lh hk--i
+b---c acd--- a--efdb bcf-- c--gf ceghij-d e---khf fgkli fhl--j fi--- g--lh hk--i
+b---c acd--- a--efdb bcf-- c--ghif cei--d e---jh egjki ehkl--f g--kh hj-li ik---
+b---c acd--- a--efdb bcf-- c--ghif cei-d e---jkh egkli ehl---f g---k gj-lh hk--i
+b---c acd--- a--efdb bcf-- c--ghif cei-d e--jh egjki ehkl--f g--kh hj---li ik---
+b---c acd--- a--efdb bcf-- c--ghijf cej-d e---h eg--ki ehklj eil---f h--li ik--j
+b---c acd--- a--efdb bcf-- c-ghf cehij--d e--kh egkif fhkl--j fi--- g--lih ik---
+b---c acd--- a--efdb bcf-- c-ghf cehij-d e--kh egkif fhkl--j fi--- g---lih ik---
+b---c acd--- a--efdb bcf-- c-ghi-f ce--d e---jkh egkli ehl-- g---k gj--lh hk--i
+b---c acd--- a--efdb bcf-- c-ghi-f ce--d e--jh egjki ehkl--- g--kh hj--li ik---
+b---c acd--- a--efdb bcfg- c---f ce--higd dfij- f---kli fhljg gil-- h---l hk--ji
+b---c acd--- a--efdb bcfg- c---f ce--higd dfijk-- f--li fhljg gil--k gj--- h--ji
+b---c acd--- a--efdb bcfg- c---f ce-higd dfijk-- f--li fhljg gil---k gj--- h--ji
+b---c acd--- a--efdb bcfg- c---hf cehijgd dfjk- e--if fh--j fi--lkg gjl--- j---k
+b---c acd--- a--efdb bcfg- c---hf cehijgd dfjk--- e---if fh--lj filkg gjl-- i--kj
+b---c acd--- a--efdb bcfg- c---hif ceigd dfi-- e-jki ehkl-gf h---k hj---li ik---
+b---c acd--- a--efdb bcfg- c-hif ceij--gd df--- e--ki ehkjf fikl--- h--lji jk---
+b---c acd--- a--efdb bcfg- c-hif ceijk--gd df--- e--li ehljf fil--k fj--- h---ji
+b---c acd--- a--efdb bcfg-- c---hijf cejgd dfjk- e---i eh--lkj eikgf gjil-- i---k
+b---c acd--- a-efdb bcf-- c-ghi-f ce---d e---jh egjki ehkl--- g--kh hj-li ik---
+b---c acd--- a-efdb bcf-- c-ghi-f ce---d e--jh egjki ehkl--- g--kh hj--li ik---
+b---c acd--- a-efdb bcfg--- c-hif ceij-gd df--- e--ki ehkjf fikl--- h--lji jk---
+b---c acd--- a-efgdb bcg-- c-hij-f ce---g cf--d e---ki ehklj eil-- h---li ik--j
+b---c acd--- a-efgdb bcg-- c-hij-f ce---g cf--d e---ki ehklj eil--- h--li ik--j
+b---c acde- a--fdb bcf---e bd-ghi- c---d e---jkh egkli ehl-- g---k gj--lh hk--i
+b---c acde-- a---fdb bcfge bdg-- c---hijgd dfj-e f--ki fhklj fil---g h--li ik---j
+b---c acde--- a--fgdb bcghe bdhi- c---g cf-jkhd dgkie ehkl--- g---k gj--lih ik---
+b---cd ade-- a---fd acfeb bdf-- c-ghi-ed f--jh fgjkli fhl--- g--kh hj---l hk---i
+b---c acd-- a-edb bcefghi- c--jkfd dek-g df---lh dglmi dhm-- e---k ej---f g---mh hl--i
+b---c acde-- a---fdb bcfge bdg-- c-hij-gd df--e f---kli fhlmj fim-- h---l hk--mi il--j
+b---c acd-- a---db bc-efg- d---hf dehi-jg dfj--- e---if fh--- f---g
+b---c acd-- a---db bc-efg- d---hf dehij-g df--- e---if fh---j fi---
+b---c acd-- a---edb bcef-- c---gfd deghij- e--hf fg---i fh---j fi---
+b---c acd-- a---edb bcef-- c--ghfd deh--- e--ijh egj--f g---j gi---h
+b---c acd-- a---edb bcef-- c--ghfd deh--- e-ijh egj---f g---j gi---h
+b---c acd-- a---edb bcef--- c-ghifd dei-- e---jh egj--i eh---f g---h
+b---c acd-- a---edb bcefg- c---hfd dehi-jg dfj--- e---if fh--- f---g
+b---c acd-- a---edb bcefg- c---hfd dehij-g df--- e---if fh---j fi---
+b---c acd-- a---edb bcefg- c--hifd dei---g df--- e--ji ehj---f h---i
+b---c acd-- a---edb bcefg-- c---fd de-hijg dfj-- f---i fh---j fi---g
+b---c acd-- a---edb bcefg-- c---hfd dehig dfi--- e---jif fhj--g h---i
+b---c acd-- a---edb bcefg-- c--hfd deh-ijg dfj--- e---f f---j fi---g
+b---c acd-- a---edb bcefg-- c--hfd dehi-jg dfj--- e---if fh--- f---g
+b---c acd-- a---edb bcefg--- c-hijfd dej-g df--- e---i eh---j ei---f
+b---c acd-- a---edb bcefgh- c---fd de---g df--ih dgij-- g---jh hi---
+b---c acd-- a---edb bcefgh- c---fd de--ig dfij--h dg--- f---jg gi---
+b---c acd-- a---edb bcefgh- c---ifd dei-jg dfj---h dg--- e---f f---g
+b---c acd-- a---edb bcefgh-- c--fd de--g df--ijh dgj--- g---j gi---h
+b---c acd-- a---edb bcefghi- c---fd de--g df---h dg---ji dhj-- h---i
+b---c acd-- a---edb bcefghi- c---jfd dej-g df---h dg---i dh--- e---f
+b---c acd-- a---efdb bcfg--- c---hf cehijgd dfj--- e---if fh--j fi--g
+b---c acd-- a---efdb bcfg--- c--hf cehijgd dfj--- e---if fh---j fi--g
+b---c acd-- a---efdb bcfg--- c--hijf cej-gd df--- e---i eh--j ei---f
+b---c acd-- a--edb bcefg-- c---fd de-hijg dfj--- f---i fh---j fi---g
+b---c acd-- a--efdb bcf--- c---gf cegh--d e--ijhf fgj--- g---j gi--h
+b---c acd-- a--efdb bcf--- c---gf cegh--d e-ijhf fgj--- g---j gi---h
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e---jh egj--if fh--- g---h
+b---c acd-- a--efdb bcf--- c--gf cegh--d e--ijhf fgj--- g---j gi---h
+b---c acd-- a--efdb bcf--- c-ghi-f ce---d e---h eg--ji ehj--- h---i
+b---c acd-- a--efdb bcf--- c-ghi-f ce---d e---jh egj--i eh--- g---h
+b---c acd-- a--efdb bcf--- c-ghijf cej---d e---h eg---i eh---j ei--f
+b---c acd-- a--efdb bcfg-- c---hf cehi-jgd dfj--- e---if fh--- f---g
+b---c acd-- a--efdb bcfgh-- c---f ce--gd df--ijh dgj--- g---j gi---h
+b---c acd-- a--efdb bcfghi- c---f ce---gd df---jh dgj--i dh--- g---h
+b---c acd-- a--efgdb bcg-- c---hf ceh-ijg cfj---d e---f f---j fi---g
+b---c acd-- a--efgdb bcg-- c---hf cehi-jg cfj---d e---if fh--- f---g
+b---c acd-- a--efgdb bcg--- c---hf ceh-ijg cfj--d e---f f---j fi---g
+b---c acd-- a--efgdb bcg--- c---hf cehi-jg cfj--d e---if fh--- f---g
+b---c acd-- a--efgdb bcgh--- c---if ceij--g cf-hd dg--- e---jf fi---
+b---c acd-- a--efghdb bchi--- c---f ce--jg cfj--h cg--id dh--- f---g
+b---c acd-- a-efghijdb bcj-- c---f ce---g cf---h cg---i ch---j ci--d
+b---c acd--- a--edb bcef-- c---gfd degh-- e-ijhf fgj--- g---j gi---h
+b---c acd--- a--edb bcef-- c---gfd deghij- e--hf fg---i fh---j fi---
+b---c acd--- a--edb bcefg-- c---fd de-hg dfhij-- f---ig gh---j gi---
+b---c acd--- a--edb bcefg-- c---fd de-hijg dfj-- f---i fh---j fi---g
+b---c acd--- a--edb bcefgh-- c---fd de--ig dfi-jh dgj--- f---g g---h
+b---c acd--- a--efdb bcf--- c--gf cegh--d e-ijhf fgj--- g---j gi---h
+b---c acd--- a--efdb bcf--- c--ghf cehi--d e---h eg-jif fhj--- h---i
+b---c acd--- a--efdb bcf--- c-ghf cehi--d e---h eg--jif fhj--- h---i
+b---c acd--- a--efdb bcfg--- c--hf cehijgd dfj--- e---if fh---j fi--g
+b---c acd--- a--efdb bcfg--- c--hf cehijgd dfj--- e--if fh---j fi---g
+b---c acd--- a-edb bcef--- c---gfd deghij- e--hf fg---i fh---j fi---
+b---c acd--- a-edb bcefg-- c---hfd dehi-jg dfj--- e---if fh--- f---g
+b---c acd--- a-edb bcefg--- c--fd de-hijg dfj--- f---i fh---j fi---g
+b---c acd--- a-edb bcefg--- c--hfd dehi-jg dfj--- e---if fh--- f---g
+b---c acd--- a-efdb bcfg--- c---f ce-higd dfij--- f---i fh--jg gi---
+b---c acd--- a-efdb bcfgh--- c---f ce-ijgd dfj--h dg--- f---j fi---g
+b---c acd--- a-efgdb bcg-- c---f ce-hijg cfj---d f---i fh---j fi---g
+b---c acd--- a-efgdb bcg-- c---hf ceh-ijg cfj---d e---f f---j fi---g
+b---c acd--- a-efgdb bcg-- c---hf cehi-jg cfj---d e---if fh--- f---g
+b---c acd--- a-efgdb bcg--- c---hf cehig cfi---d e--jif fhj---g h---i
+b---c acd--- a-efgdb bcg--- c---hif ceij--g cf--d e---i eh--jf fi---
+b---c acd--- a-efgdb bcg--- c--hf cehijg cfj---d e---if fh---j fi---g
+b---c acd--- a-efgdb bcgh--- c---f ce--ig cfi-jhd dgj--- f---g g---h
+b---c acde-- a---fdb bcfg--e bd--- c--higd dfij-- f---i fh--jg gi---
+b---c acde-- a---fdb bcfghi-e bd--- c---gd df--jh dgj--i dh--- g---h
+b---c acde-- a---fdb bcfghie bdi-- c---gd df---jh dgj--i dh---e g---h
+b---c acde-- a---fdb bcfghie bdi-- c---jgd dfj--h dg---i dh---e f---g
+b---c acde-- a---fdb bcfghie bdi--- c---jgd dfj--h dg---i dh--e f---g
+b---c acde-- a---fdb bcfghije bdj-- c---gd df---h dg--i dh---j di---e
+b---cd ade-- a---fd acfghijeb bdj-- c---gd df---h dg---i dh--j di---e
+b---c acd-- a---db bc-efg- d--hif dei-jkg dfk-- e---i eh---f f---k fj---g
+b---c acd-- a---db bc-efgh- d---ijf dej-g df---kh dgk-- e---j ei--f g---h
+b---c acd-- a---db bc-efgh- d--if dei---g df-jh dgjk--- e---f g--kh hj---
+b---c acd-- a---db bc-efgh- d--ijkf dek--g df--h dg--- e---j ei--k ej---f
+b---c acd-- a---edb bce-- c-fgh-d e---g ef-ih egijk-- g---jh hi---k hj---
+b---c acd-- a---edb bce-- c-fgh-d e---ig efi-jh egjk--- f---g g--kh hj---
+b---c acd-- a---edb bce-- c-fgh-d e---ig efi-jkh egk-- f---g g---k gj---h
+b---c acd-- a---edb bce-- c-fgh-d e---ig efi-jkh egk--- f---g g---k gj--h
+b---c acd-- a---edb bce-- c-fgh-d e---ig efij-kh egk-- f---jg gi--- g---h
+b---c acd-- a---edb bce-- c-fgh-d e---ig efij-kh egk--- f--jg gi--- g---h
+b---c acd-- a---edb bce-- c-fgh-d e---ig efijk-h eg--- f---jg gi--k gj---
+b---c acd-- a---edb bce-- c-fgh-d e---ijg efj--kh egk-- f---j fi--g g---h
+b---c acd-- a---edb bce-- c-fgh-d e---ijg efj-kh egk--- f---j fi--g g---h
+b---c acd-- a---edb bce-- c-fgh-d e--ig efijk-h eg--- f---jg gi---k gj---
+b---c acd-- a---edb bce-- c-fgh-d e--ijg efjk--h eg--- f---j fi--kg gj---
+b---c acd-- a---edb bce-- c-fgh-d e--ijkg efk-h eg--- f---j fi---k fj---g
+b---c acd-- a---edb bcef- c---ghfd deh-- e--ijkh egk-f g---j gi---k gj---h
+b---c acd-- a---edb bcef- c--ghfd dehi--- e---jh egjk-if fh--- g--kh hj---
+b---c acd-- a---edb bcef- c--ghifd deij--- e---kh egk-i eh--jf fi--- g---h
+b---c acd-- a---edb bcef- c-ghifd dei--- e---jkh egk---i eh--f g---k gj--h
+b---c acd-- a---edb bcef-- c-ghifd deij-- e---kh egk--i eh--jf fi--- g---h
+b---c acd-- a---edb bcef-- c-ghifd deij--- e--kh egk--i eh--jf fi--- g---h
+b---c acd-- a---edb bcef--- c--ghfd dehi- e--jh egjk-if fh--- g---kh hj---
+b---c acd-- a---edb bcefg- c---hfd dehijkg dfk-- e---if fh---j fi---k fj--g
+b---c acd-- a---edb bcefg- c---hfd dehijkg dfk--- e---if fh---j fi--k fj--g
+b---c acd-- a---edb bcefg- c--hifd dei--jg dfj--- e---ki ehk-f f---g h---i
+b---c acd-- a---edb bcefg- c--hifd dei--jg dfj--- e--ki ehk--f f---g h---i
+b---c acd-- a---edb bcefg- c-hijfd dej---g df--- e---i eh---kj eik-f i---j
+b---c acd-- a---edb bcefg-- c--fd de--hig dfijk-- f---i fh-jg gi---k gj---
+b---c acd-- a---edb bcefg-- c--hfd dehijkg dfk--- e---if fh--j fi--k fj---g
+b---c acd-- a---edb bcefg-- c-hfd dehi-jg dfjk-- e---if fh--- f---kg gj---
+b---c acd-- a---edb bcefg-- c-hifd dei-jkg dfk-- e---i eh---f f---k fj---g
+b---c acd-- a---edb bcefg-- c-hijfd dej-kg dfk--- e---i eh--j ei---f f---g
+b---c acd-- a---edb bcefg--- c-hfd deh-ig dfijk-- e---f f---jg gi--k gj---
+b---c acd-- a---edb bcefgh- c---fd de---ig dfij-kh dgk-- f--jg gi--- g---h
+b---c acd-- a---edb bcefgh- c---fd de--g df-ijkh dgk-- g---j gi---k gj---h
+b---c acd-- a---edb bcefgh- c---fd de-ig dfij-kh dgk--- f---jg gi--- g---h
+b---c acd-- a---edb bcefgh- c---fd de-ijg dfj--kh dgk-- f---j fi---g g---h
+b---c acd-- a---edb bcefgh- c---fd de-ijkg dfk--h dg--- f---j fi--k fj---g
+b---c acd-- a---edb bcefgh- c---ifd dei--g df--jkh dgk-- e---f g---k gj--h
+b---c acd-- a---edb bcefgh- c---ifd dei--g df-jkh dgk--- e---f g---k gj--h
+b---c acd-- a---edb bcefgh- c---ifd deij-kg dfk--h dg--- e--jf fi--- f---g
+b---c acd-- a---edb bcefgh- c---ifd deijkg dfk---h dg--- e--jf fi--k fj---g
+b---c acd-- a---edb bcefgh- c--fd de---ig dfijh dgjk--- f---jg gi--kh hj---
+b---c acd-- a---edb bcefgh- c--ifd dei---g df--jkh dgk-- e---f g---k gj--h
+b---c acd-- a---edb bcefgh- c--ifd dei-jkg dfk---h dg--- e---f f---k fj--g
+b---c acd-- a---edb bcefgh- c--ijfd dej-g df---h dg--- e---kj eik--f i---j
+b---c acd-- a---edb bcefgh- c-ifd dei---g df--jkh dgk--- e---f g---k gj--h
+b---c acd-- a---edb bcefgh-- c---fd de-ig dfi--jh dgjk- f---g g---kh hj---
+b---c acd-- a---edb bcefgh-- c---fd de-ig dfijk-h dg--- f---jg gi--k gj---
+b---c acd-- a---edb bcefgh-- c--fd de--g df--ih dgijk-- g---jh hi--k hj---
+b---c acd-- a---edb bcefgh-- c--fd de--g df-ijkh dgk-- g---j gi---k gj---h
+b---c acd-- a---edb bcefgh-- c--fd de-ig dfijk-h dg--- f---jg gi---k gj---
+b---c acd-- a---edb bcefgh--- c-ifd deijk--g df--h dg--- e--jf fi--k fj---
+b---c acd-- a---edb bcefghi- c---fd de-jg dfj---h dg--ki dhk-- f---g h---i
+b---c acd-- a---edb bcefghi- c---jfd dej-g df---kh dgk-i dh--- e---f g---h
+b---c acd-- a---edb bcefghi- c--fd de---jg dfj--h dg--ki dhk-- f---g h---i
+b---c acd-- a---edb bcefghi- c-jfd dej---g df-kh dgk---i dh--- e---f g---h
+b---c acd-- a---edb bcefghi- c-jfd dej--g df---h dg--ki dhk--- e---f h---i
+b---c acd-- a---edb bcefghij- c---kfd dek-g df--h dg---i dh--j di--- e---f
+b---c acd-- a---efdb bcf-- c--gf ceghij-d e---khf fgk-i fh---j fi--- g---h
+b---c acd-- a---efdb bcf-- c--ghif cei-d e---h eg-jki ehk---f h---k hj---i
+b---c acd-- a---efdb bcfg- c---hif ceijkgd dfk--- e---i eh--jf fi--k fj---g
+b---c acd-- a---efdb bcfg-- c---hif ceijkgd dfk-- e---i eh--jf fi--k fj---g
+b---c acd-- a---efdb bcfgh-- c---f ce-gd df--ih dgijk-- g---jh hi--k hj---
+b---c acd-- a---efdb bcfgh--- c---if ceigd dfi-jkh dgk-- e--gf g---k gj---h
+b---c acd-- a---efdb bcfghi- c---f ce-gd df---jh dgjk--i dh--- g--kh hj---
+b---c acd-- a---efdb bcfghi- c---f ce-gd df---jh dgjk-i dh--- g---kh hj---
+b---c acd-- a---efdb bcfghi- c---f ce-gd df--jkh dgk--i dh--- g---k gj---h
+b---c acd-- a---efgdb bcgh-- c---f ce--ig cfijkhd dgk--- f---jg gi--k gj--h
+b---c acd-- a---efgdb bcghij- c---kf cek-g cf--hd dg---i dh--j di--- e---f
+b---c acd-- a--edb bce-fghij- c---d d---kg dfk-h dg---i dh--j di--- f---g
+b---c acd-- a--edb bcef--- c--ghfd deh-- e--ih egijk-f g---jh hi---k hj---
+b---c acd-- a--edb bcefg-- c---hfd dehig dfi--- e--jkif fhk--g h---k hj---i
+b---c acd-- a--edb bcefg-- c--hfd deh-ijg dfjk--- e---f f---j fi--kg gj---
+b---c acd-- a--edb bcefgh- c--ifd dei---g df--jh dgjk-- e---f g---kh hj---
+b---c acd-- a--edb bcefgh- c--ifd dei---g df--jkh dgk--- e---f g---k gj--h
+b---c acd-- a--edb bcefgh-- c---fd de-ig dfijk-h dg--- f---jg gi---k gj---
+b---c acd-- a--edb bcefgh-- c--fd de--g df--ijh dgjk--- g---j gi--kh hj---
+b---c acd-- a--edb bcefgh-- c--ijfd dej--g df-kh dgk--- e---j ei---f g---h
+b---c acd-- a--efdb bcf-- c---f ce-gh-d f--ijkh fgk--- g---j gi--k gj---h
+b---c acd-- a--efdb bcf-- c--ghf ceh---d e---ih egijk-f g---jh hi--k hj---
+b---c acd-- a--efdb bcf-- c--ghf cehij-d e---h eg--kif fhk---j fi--- h---i
+b---c acd-- a--efdb bcf-- c--ghif ceij--d e---h eg---i eh-kjf fik--- i---j
+b---c acd-- a--efdb bcf--- c---f ce-gh-d f--ih fgijk-- g--jh hi---k hj---
+b---c acd-- a--efdb bcf--- c---f ce-gh-d f-ijh fgjk--- g---j gi--kh hj---
+b---c acd-- a--efdb bcf--- c---ghf ceh--d e--ih egijk-f g---jh hi--k hj---
+b---c acd-- a--efdb bcf--- c---ghf ceh--d e--ih egijk-f g--jh hi---k hj---
+b---c acd-- a--efdb bcf--- c---ghf ceh--d e-ijh egjk--f g---j gi--kh hj---
+b---c acd-- a--efdb bcf--- c---ghf ceh-d e--ih egijk-f g---jh hi---k hj---
+b---c acd-- a--efdb bcf--- c---ghf cehi--d e---h eg-jkif fhk-- h---k hj--i
+b---c acd-- a--efdb bcf--- c---ghf cehi--d e--jh egjkif fhk--- g---kh hj--i
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e---h eg--jkif fhk-- h---k hj--i
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e---h eg-jkif fhk--- h---k hj--i
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e---jh egjkif fhk--- g--kh hj---i
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e--jh egjk-if fh--- g---kh hj---
+b---c acd-- a--efdb bcf--- c--gf cegh--d e--ijhf fgjk- g---j gi---kh hj---
+b---c acd-- a--efdb bcf--- c--gf ceghi--d e--jkhf fgk-i fh--- g---k gj---h
+b---c acd-- a--efdb bcf--- c--ghf ceh---d e--ih egijk--f g--jh hi--k hj---
+b---c acd-- a--efdb bcf--- c--ghf cehi---d e--jh egjkif fhk--- g---kh hj--i
+b---c acd-- a--efdb bcf--- c--ghf cehi--d e---h eg-jkif fhk-- h---k hj---i
+b---c acd-- a--efdb bcf--- c--ghf cehi--d e---jh egj-kif fhk-- g---h h---i
+b---c acd-- a--efdb bcf--- c--ghif cei--d e-jkh egk---i eh--f g---k gj---h
+b---c acd-- a--efdb bcf--- c--ghif ceij--d e---h eg--i eh-kjf fik--- i---j
+b---c acd-- a--efdb bcf--- c-ghi-f ce---d e--jh egj--ki ehk-- g---h h---i
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e---jh egj--ki ehk-- g---h h---i
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e---jh egj-ki ehk--- g---h h---i
+b---c acd-- a--efdb bcf--- c-ghijf cejk--d e---h eg---i eh--j ei--kf fj---
+b---c acd-- a--efdb bcf-gh- c---f ce---d d---ijh dgjk- g---j gi--kh hj---
+b---c acd-- a--efdb bcf-gh- c---f ce--d d--ih dgijk-- g---jh hi---k hj---
+b---c acd-- a--efdb bcfg- c---f ce--higd dfij-- f---i fh--kjg gik--- i---j
+b---c acd-- a--efdb bcfg- c---f ce--higd dfijk-- f---i fh--jg gi---k gj---
+b---c acd-- a--efdb bcfg- c--hijf cejk--gd df--- e---i eh---j ei--kf fj---
+b---c acd-- a--efdb bcfg-- c---f ce-hijgd dfjk- f---i fh---j fi---kg gj---
+b---c acd-- a--efdb bcfg-- c--hif cei--jgd dfjk- e---i eh---f f---kg gj---
+b---c acd-- a--efdb bcfg--- c---f ce-higd dfij- f---i fh--kjg gik--- i---j
+b---c acd-- a--efdb bcfg--- c---hf cehijgd dfj-- e---if fh-kj fik---g i---j
+b---c acd-- a--efdb bcfg--- c---hif ceij-gd df--- e---i eh-kjf fik-- i---j
+b---c acd-- a--efdb bcfg--- c---hif ceijkgd dfk-- e---i eh--jf fi--k fj---g
+b---c acd-- a--efdb bcfg--- c--hif cei--gd df--- e--ji ehjk-f h---ki ij---
+b---c acd-- a--efdb bcfg--- c--hif ceijkgd dfk-- e---i eh---jf fi--k fj---g
+b---c acd-- a--efdb bcfgh- c--ijkf cek--gd df---h dg--- e---j ei---k ej--f
+b---c acd-- a--efdb bcfgh-- c---f ce---gd df-ijkh dgk-- g---j gi---k gj--h
+b---c acd-- a--efdb bcfgh-- c---f ce---gd df-ijkh dgk-- g---j gi--k gj---h
+b---c acd-- a--efdb bcfgh-- c--if cei--gd df--jkh dgk-- e---f g---k gj---h
+b---c acd-- a--efdb bcfghi- c---f ce--gd df---h dg--jki dhk-- h---k hj---i
+b---c acd-- a--efgdb bcg-- c--hf cehi-jg cfjk--d e---if fh--- f---kg gj---
+b---c acd-- a--efgdb bcg-- c--hijf cej-kg cfk---d e---i eh---j ei--f f---g
+b---c acd-- a--efgdb bcg-- c-hijkf cek---g cf---d e---i eh--j ei---k ej--f
+b---c acd-- a--efgdb bcg--- c---hf cehijkg cfk--d e---if fh--j fi--k fj---g
+b---c acd-- a--efgdb bcg--- c---hif ceij-kg cfk-d e---i eh--jf fi--- f---g
+b---c acd-- a--efgdb bcg--- c--hijf cej--kg cfk-d e---i eh---j ei--f f---g
+b---c acd-- a--efgdb bcgh-- c---f ce---ig cfijkhd dgk-- f---jg gi--k gj---h
+b---c acd-- a--efgdb bcgh-- c---f ce---ig cfijkhd dgk--- f---jg gi--k gj--h
+b---c acd-- a--efghidb bcij--- c---f ce--g cf---kh cgk-i ch-jd di--- g---h
+b---c acd-- a-edb bcefg--- c---hfd dehijkg dfk--- e---if fh--j fi---k fj--g
+b---c acd-- a-edb bcefghi- c---fd de--g df---jh dgjk--i dh--- g---kh hj---
+b---c acd-- a-edb bcefghi- c--jfd dej---g df---kh dgk--i dh--- e---f g---h
+b---c acd-- a-efdb bcf--- c---ghf ceh--d e---ih egijk-f g---jh hi--k hj---
+b---c acd-- a-efdb bcf--- c---ghf cehi-d e---jh egj-kif fhk--- g---h h---i
+b---c acd-- a-efdb bcf--- c--ghif ceij--d e---h eg---i eh-kjf fik--- i---j
+b---c acd-- a-efdb bcf--- c-ghijf cej--d e---h eg---i eh--kj eik---f i---j
+b---c acd-- a-efdb bcfg--- c--hif ceij-gd df--- e---i eh--kjf fik--- i---j
+b---c acd-- a-efdb bcfgh-- c---f ce---gd df-ijkh dgk--- g---j gi---k gj--h
+b---c acd-- a-efdb bcfgh-- c---f ce---gd df-ijkh dgk--- g---j gi--k gj---h
+b---c acd-- a-efdb bcfgh-- c---f ce-ijgd dfj--kh dgk--- f---j fi---g g---h
+b---c acd-- a-efdb bcfgh--- c---f ce-ijgd dfj-kh dgk--- f---j fi---g g---h
+b---c acd-- a-efdb bcfghi-- c---f ce---gd df-jh dgj--ki dhk--- g---h h---i
+b---c acd-- a-efdb bcfghij- c---f ce---gd df---kh dgk-i dh---j di--- g---h
+b---c acd-- a-efgdb bcg--- c---f ce---hg cfhij-d f--ig gh--kj gik--- i---j
+b---c acd-- a-efgdb bcg--- c---f ce--hg cfhi--d f---jig ghjk- h---ki ij---
+b---c acd-- a-efgdb bcg--- c---f ce--hig cfi-d f---ji fhjk--g h---ki ij---
+b---c acd-- a-efgdb bcg--- c---hf ceh-ijg cfjk--d e---f f---j fi--kg gj---
+b---c acd-- a-efgdb bcg--- c---hf cehi-jkg cfk--d e---if fh--- f---k fj--g
+b---c acd-- a-efgdb bcg--- c---hf cehijkg cfk---d e--if fh---j fi--k fj---g
+b---c acd-- a-efgdb bcg--- c---hif cei---g cf--d e--ji ehjk-f h---ki ij---
+b---c acd-- a-efgdb bcg--- c--hif cei---g cf--d e---ji ehjk-f h---ki ij---
+b---c acd-- a-efgdb bcg--- c--hif ceij---g cf---d e---ki ehkjf fik-- h---ji
+b---c acd-- a-efgdb bcg--- c--hijf cej---g cf---d e---i eh--kj eik-f i---j
+b---c acd-- a-efgdb bcg--- c--hijf cej---g cf---d e---i eh-kj eik--f i---j
+b---c acd-- a-efgdb bcg--- c--hijf cej---g cf--d e---i eh--kj eik--f i---j
+b---c acd-- a-efgdb bcg--- c--hijf cejk--g cf---d e---i eh---j ei-kf fj---
+b---c acd-- a-efgdb bcg--- c-hi-f ce---g cf--d e--jki ehk--- h---k hj---i
+b---c acd-- a-efgdb bcg--- c-hijkf cek---g cf---d e---i eh---j ei--k ej--f
+b---c acd-- a-efgdb bcg--- c-hijkf cek---g cf---d e---i eh--j ei---k ej--f
+b---c acd-- a-efgdb bcgh- c---if cei-jkg cfk---hd dg--- e---f f---k fj---g
+b---c acd-- a-efgdb bcghi- c---f ce---g cf--jhd dgj--ki dhk--- g---h h---i
+b---c acd-- a-efghdb bch-- c---f ce---ig cfij-kh cgk--d f---jg gi--- g---h
+b---c acd-- a-efghdb bch-- c---ijf cej---g cf---h cg--d e---kj eik-f i---j
+b---c acd-- a-efghdb bch-- c-ijf cej--kg cfk---h cg---d e---j ei---f f---g
+b---c acd-- a-efghdb bchi--- c---f ce---jg cfj-kh cgk-id dh--- f---g g---h
+b---c acd-- a-efghidb bci--- c---f ce---jg cfj-h cg---ki chk-d f---g h---i
+b---c acd-- a-efghijdb bcj-- c---f ce--g cf---kh cgk-i ch---j ci---d g---h
+b---c acd-- a-efghijdb bcj-- c---f ce--kg cfk---h cg--i ch---j ci--d f---g
+b---c acd--- a--edb bcef- c--ghifd deij--- e---kh egk-i eh--jf fi--- g---h
+b---c acd--- a--edb bcefg- c---hfd dehijkg dfk--- e---if fh---j fi--k fj--g
+b---c acd--- a--edb bcefg- c---hfd dehijkg dfk--- e---if fh--j fi---k fj--g
+b---c acd--- a--edb bcefg-- c---fd de--hg dfhijk- f--ig gh--j gi---k gj---
+b---c acd--- a--edb bcefg-- c--hfd dehijkg dfk--- e--if fh--j fi---k fj---g
+b---c acd--- a--edb bcefgh- c---fd de---ig dfijkh dgk--- f--jg gi--k gj---h
+b---c acd--- a--edb bcefgh-- c--ifd dei-g df---jh dgjk- e---f g---kh hj---
+b---c acd--- a--edb bcefghi- c---fd de--g df--jkh dgk-i dh--- g---k gj---h
+b---c acd--- a--efdb bcf-- c---gf ceghi-d e--jhf fgjk-i fh--- g---kh hj---
+b---c acd--- a--efdb bcf-- c---ghf ceh-d e--ih egijk-f g---jh hi---k hj---
+b---c acd--- a--efdb bcf-- c---ghf cehi-d e---jh egjkif fhk--- g--kh hj---i
+b---c acd--- a--efdb bcf-- c---ghf cehij-d e---h eg-kif fhk--j fi--- h---i
+b---c acd--- a--efdb bcf-- c--gf cegh--d e-ijkhf fgk-- g---j gi---k gj---h
+b---c acd--- a--efdb bcf-- c--ghf cehi--d e---h eg-jkif fhk-- h---k hj---i
+b---c acd--- a--efdb bcf-- c--ghif cei--d e---h eg--ji ehjk-f h---ki ij---
+b---c acd--- a--efdb bcf-- c-ghf cehi--d e---h eg-jkif fhk--- h---k hj---i
+b---c acd--- a--efdb bcf-- c-ghf cehi--d e---jh egj-kif fhk--- g---h h---i
+b---c acd--- a--efdb bcf-- c-ghif ceij--d e---h eg--ki ehk--jf fi--- h---i
+b---c acd--- a--efdb bcf-- c-ghijf cej--d e---kh egk-i eh---j ei---f g---h
+b---c acd--- a--efdb bcf-- c-ghijf cejk--d e---h eg---i eh---j ei-kf fj---
+b---c acd--- a--efdb bcf--- c--ghf cehij--d e---kh egkif fhk--j fi--- g--ih
+b---c acd--- a--efdb bcf--- c-ghf cehi--d e---h eg-jkif fhk-- h---k hj---i
+b---c acd--- a--efdb bcf--- c-ghf cehij--d e---h eg--if fh-kj fik--- i---j
+b---c acd--- a--efdb bcfg- c---f ce--hgd dfhijk- f--ig gh---j gi---k gj---
+b---c acd--- a--efdb bcfg- c---f ce-higd dfij--- f---i fh-kjg gik--- i---j
+b---c acd--- a--efdb bcfg- c--hf cehijk-gd df--- e--if fh---j fi---k fj---
+b---c acd--- a--efdb bcfg- c--hif ceij--gd df--- e---i eh-kjf fik--- i---j
+b---c acd--- a--efdb bcfg- c--hif ceij--gd df--- e---ki ehk-jf fi--- h---i
+b---c acd--- a--efdb bcfg-- c---f ce--hgd dfhijk- f--ig gh--j gi---k gj---
+b---c acd--- a--efdb bcfg-- c---hf cehijgd dfjk--- e--if fh---j fi-kg gj---
+b---c acd--- a--efdb bcfg-- c---hif ceijkgd dfk--- e---i eh-jf fi---k fj--g
+b---c acd--- a--efdb bcfg-- c-hijf cejk--gd df--- e---i eh---j ei-kf fj---
+b---c acd--- a--efdb bcfg--- c---f ce-hijgd dfj-- f---i fh-kj fik--g i---j
+b---c acd--- a--efdb bcfgh- c---f ce--igd dfijk-h dg--- f--jg gi---k gj---
+b---c acd--- a--efdb bcfgh- c--if ceijk-gd df---h dg--- e--jf fi---k fj---
+b---c acd--- a--efdb bcfgh- c-ijf cejk--gd df---h dg--- e---j ei--kf fj---
+b---c acd--- a--efdb bcfgh-- c---f ce-gd df--ijh dgjk- g---j gi---kh hj---
+b---c acd--- a--efgdb bcgh--- c---f ce--ig cfijkhd dgk-- f--jg gi--k gj---h
+b---c acd--- a-edb bcef-- c--ghfd dehi--- e---jkh egkif fhk--- g---k gj--ih
+b---c acd--- a-edb bcef--- c---ghfd dehi- e-jkh egk--if fh--- g---k gj---h
+b---c acd--- a-edb bcef--- c--ghfd dehi- e---jh egj-kif fhk--- g---h h---i
+b---c acd--- a-edb bcef--- c--ghfd dehi- e---jh egjk-if fh--- g---kh hj---
+b---c acd--- a-edb bcef--- c--ghfd dehi--- e---jh egjkif fhk-- g---kh hj--i
+b---c acd--- a-edb bcef--- c--ghfd dehi--- e---jh egjkif fhk-- g--kh hj---i
+b---c acd--- a-edb bcefg--- c--hfd dehijkg dfk--- e---if fh--j fi--k fj---g
+b---c acd--- a-edb bcefg--- c--hifd deijg dfjk--- e---i eh--jf fi--kg gj---
+b---c acd--- a-edb bcefgh--- c---fd de--ig dfijkh dgk-- f---jg gi---k gj--h
+b---c acd--- a-edb bcefghi-- c---fd de-jg dfj---h dg-ki dhk--- f---g h---i
+b---c acd--- a-edb bcefghij- c---fd de---g df--h dg---i dh-kj dik--- i---j
+b---c acd--- a-efdb bcf-- c-ghf cehijk-d e---h eg---if fh---j fi---k fj---
+b---c acd--- a-efdb bcf-- c-ghi-f ce---d e---jh egj-ki ehk--- g---h h---i
+b---c acd--- a-efdb bcf--- c--gf cegh--d e--ijhf fgjk- g---j gi---kh hj---
+b---c acd--- a-efdb bcf--- c--gf ceghij-d e-khf fgk---i fh---j fi--- g---h
+b---c acd--- a-efdb bcfg--- c-hif ceijkgd dfk-- e---i eh---jf fi---k fj---g
+b---c acd--- a-efdb bcfgh-- c---f ce---gd df--ijh dgjk- g---j gi--kh hj---
+b---c acd--- a-efdb bcfgh-- c---f ce---gd df-ijkh dgk-- g---j gi---k gj--h
+b---c acd--- a-efdb bcfgh-- c--if ceijkgd dfk---h dg--- e---jf fi--k fj---g
+b---c acd--- a-efdb bcfgh--- c---if ceijkgd dfk--h dg--- e--jf fi--k fj---g
+b---c acd--- a-efdb bcfgh--- c--if ceijkgd dfk--h dg--- e--jf fi---k fj---g
+b---c acd--- a-efdb bcfghi- c---jf cejk-gd df--h dg---i dh--- e---kf fj---
+b---c acd--- a-efgdb bcg-- c---f ce---hg cfhij-d f-kig ghk---j gi--- h---i
+b---c acd--- a-efgdb bcg-- c---hif ceijk-g cf--d e---i eh--jf fi---k fj---
+b---c acd--- a-efgdb bcg-- c--hf cehijkg cfk---d e--if fh---j fi---k fj---g
+b---c acd--- a-efgdb bcg-- c--hijf cej--g cf--d e---i eh--kj eik---f i---j
+b---c acd--- a-efgdb bcg-- c-hif ceij--kg cfk---d e---i eh--jf fi--- f---g
+b---c acd--- a-efgdb bcg--- c---f ce-hg cfhij--d f---kig ghk-j gi--- h---i
+b---c acd--- a-efgdb bcg--- c---hif ceij---g cf--d e---ki ehkjf fik-- h--ji
+b---c acd--- a-efgdb bcg--- c--hf cehijkg cfk---d e---if fh--j fi--k fj---g
+b---c acd--- a-efgdb bcghi-- c---f ce---g cf---jhd dgjki dhk-- g---kh hj--i
+b---c acd--- a-efghdb bchi- c---jf cejkg cfk---h cg---id dh--- e--kf fj---g
+b---c acde- a---fdb bcfghie bdi--- c-jgd dfj---h dg---ki dhk--e f---g h---i
+b---c acde- a---fdb bcfghie bdij-- c--gd df---kh dgk--i dh---je ei--- g---h
+b---c acde- a---fdb bcfghije bdj--- c---gd df---kh dgk-i dh---j di--e g---h
+b---c acde- a---fdb bcfghije bdj--- c--gd df--h dg---i dh---kj dik--e i---j
+b---c acde- a---fdb bcfghije bdj--- c--gd df--h dg---i dh--kj dik---e i---j
+b---c acde- a--fdb bcf--ghe bdhij-- c---d d---h dg--kie ehk--j ei--- h---i
+b---c acde- a--fdb bcfghie bdi--- c--jgd dfj---h dg--ki dhk---e f---g h---i
+b---c acde- a--fdb bcfghie bdij--- c--kgd dfk---h dg---i dh--je ei--- f---g
+b---c acde- a--fgdb bcghije bdj--- c---g cf--hd dg---ki dhk--j di---e h---i
+b---c acde- a--fgdb bcghije bdj--- c---g cf--hd dg--ki dhk---j di---e h---i
+b---c acde-- a---fdb bcfghie bdi-- c---jgd dfj-kh dgk---i dh--e f---g g---h
+b---c acde-- a---fdb bcfghijke bdk--- c--gd df---h dg--i dh--j di--k dj---e
+b---c acd-- a---db bc-efghi- d---jf dejkg dfk---h dg-li dhl--- e--kf fj--g h---i
+b---c acd-- a---db bc-efghi- d---jf dejkg dfk-h dg---li dhl-- e---kf fj--g h---i
+b---c acd-- a---edb bce-- c-fgh-d e---ijg efjkh egkl--- f---j fi-kg gj--lh hk---
+b---c acd-- a---edb bce-- c-fgh-d e--ig efi-jh egjkl-- f---g g---kh hj--l hk---
+b---c acd-- a---edb bce-- c-fgh-d e--ig efi-jkh egkl- f---g g---k gj---lh hk---
+b---c acd-- a---edb bce-- c-fgh-d e--ijg efj-klh egl-- f---j fi---g g---l gk--h
+b---c acd-- a---edb bce-- c-fgh-d e--ijkg efk-lh egl-- f---j fi--k fj---g g---h
+b---c acd-- a---edb bce-- c-fgh-d e-ijg efj-klh egl-- f---j fi---g g---l gk---h
+b---c acd-- a---edb bce-- c-fgh-d e-ijg efjk-lh egl-- f---j fi---kg gj--- g---h
+b---c acd-- a---edb bce-- c-fgh-d e-ijklg efl--h eg--- f---j fi---k fj--l fk--g
+b---c acd-- a---edb bce-- c-fghi-d e---jg efjkh egk---li ehl-- f--kg gj--h h---i
+b---c acd-- a---edb bcef- c--ghfd dehij-- e---klh eglif fhl---j fi--- g---l gk-ih
+b---c acd-- a---edb bcef- c-ghifd deij--- e---h eg---ki ehkljf fil-- h---li ik--j
+b---c acd-- a---edb bcef- c-ghifd deijk-- e--lh egl---i eh-jf fi---k fj--- g---h
+b---c acd-- a---edb bcef-- c--ghfd dehijk- e--lh egl-if fh---j fi--k fj--- g---h
+b---c acd-- a---edb bcefg- c-hi-fd de--g df--- e--jkli ehl-- h---k hj--l hk---i
+b---c acd-- a---edb bcefgh- c--fd de--ijg dfjkh dgkl--- f---j fi---kg gj-lh hk---
+b---c acd-- a---edb bcefgh- c--ijfd dejkg dfk-h dg--- e---j ei--lkf fjl---g j---k
+b---c acd-- a---edb bcefghi- c---jfd dej-g df---kh dgkli dhl-- e---f g---lh hk--i
+b---c acd-- a---edb bcefghi- c--fd de--jkg dfk---h dg-li dhl-- f---k fj--g h---i
+b---c acd-- a---edb bcefghij- c---fd de--g df---kh dgkli dhl-j di--- g---lh hk--i
+b---c acd-- a---efdb bcfgh-- c--if ceigd dfi-jkh dgkl- e---gf g---k gj---lh hk---
+b---c acd-- a---efdb bcfghi- c---f ce-gd df---jh dgjkli dhl--- g--kh hj--l hk---i
+b---c acd-- a--db bc-efg- d---hif deijg dfjkl-- e---i eh--jf fi--kg gj---l gk---
+b---c acd-- a--edb bcefghi- c--fd de---jg dfjk--h dg-li dhl-- f---kg gj--- h---i
+b---c acd-- a--efdb bcf-- c---ghf cehijk-d e---h eg--if fh---j fi-lk fjl-- j---k
+b---c acd-- a--efdb bcf-- c-gh-if cei--d e--jklh egl-- e---f g---k gj---l gk--h
+b---c acd-- a--efdb bcf--- c--ghif cei-d e---jh egjki ehkl--f g--kh hj---li ik---
+b---c acd-- a--efdb bcf--- c--ghif cei-d e---jh egjkli ehl---f g---kh hj--l hk--i
+b---c acd-- a--efdb bcf--- c--ghif ceij-d e---h eg---ki ehkljf fil--- h--li ik--j
+b---c acd-- a--efdb bcf--- c--ghif ceij-d e--kh egk-i eh--ljf fil--- g---h i---j
+b---c acd-- a--efdb bcf--- c--ghijf cej--d e--kh egkli ehl---j ei--f g--lh hk---i
+b---c acd-- a--efdb bcf--- c--ghijf cejk-d e---h eg---i eh---lj eilkf fjl-- i--kj
+b---c acd-- a--efdb bcf--- c-ghi-f ce---d e--jh egjki ehkl--- g--kh hj--li ik---
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e---h eg--jki ehkl- h---k hj--li ik---
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e---jh egjkli ehl-- g---kh hj---l hk--i
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e---jh egjkli ehl--- g--kh hj--l hk---i
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e--jh egjk-li ehl-- g---kh hj--- h---i
+b---c acd-- a--efdb bcf--- c-ghijf cej--d e---h eg---ki ehklj eil---f h--li ik--j
+b---c acd-- a--efdb bcf--- c-ghijf cejk--d e---h eg--i eh---j ei-lkf fjl-- j---k
+b---c acd-- a--efdb bcf-gh- c---f ce--d d---ih dgijkl- g--jh hi--k hj---l hk---
+b---c acd-- a--efdb bcfghi- c--jf cejgd dfj---h dg--kli dhl--- e--gf h---l hk---i
+b---c acd-- a--efghdb bchi- c---f ce--jkg cfk--lh cglid dhl-- f---k fj---g g---ih
+b---c acd-- a-edb bcef-- c---ghfd dehi-- e---jh egjklif fhl--- g---kh hj--l hk--i
+b---c acd-- a-edb bcef-- c--ghfd dehi--- e--jklh egl-if fh--- g---k gj---l gk--h
+b---c acd-- a-edb bcefgh-- c--ijfd dej-kg dfk-lh dgl--- e---j ei---f f---g g---h
+b---c acd-- a-edb bcefghi- c---fd de--jkg dfk--h dg-li dhl--- f---k fj---g h---i
+b---c acd-- a-efdb bcfgh-- c---if ceij-gd df--klh dgl-- e--jf fi--- g---l gk---h
+b---c acd-- a-efgdb bcg--- c---hif ceijk-g cf---d e--li ehljf fil---k fj--- h--ji
+b---c acd-- a-efgdb bcghi-- c---f ce---g cf-hd dg--jki dhkl- h---k hj---li ik---
+b---c acd-- a-efgdb bcghij- c---f ce---g cf-hd dg---i dh--klj dil-- i---l ik---j
+b---c acd-- a-efghdb bchi-- c---jf cejkg cfk---h cg--lid dhl--- e--kf fj--g h---i
+b---c acd-- a-efghdb bchi--- c---jf cejkg cfk-h cg--lid dhl--- e---kf fj--g h---i
+b---c acd-- a-efghdb bchi--- c--jf cejk--g cf---lh cglid dhl-- e---kf fj--- g--ih
+b---c acd-- a-efghidb bcij--- c---f ce-kg cfkl--h cg--i ch-jd di--- f---lg gk---
+b---c acd--- a--efdb bcf-- c---ghf cehi-d e--jh egjklif fhl-- g---kh hj--l hk---i
+b---c acd--- a--efdb bcf-- c---ghf cehij-d e--kh egklif fhl--j fi--- g--lh hk---i
+b---c acd--- a--efdb bcf-- c--gf ceghi-d e---jhf fgjkli fhl--- g--kh hj--l hk---i
+b---c acd--- a--efdb bcf-- c--ghif cei--d e---jh egjkli ehl--f g--kh hj--l hk---i
+b---c acd--- a--efdb bcf-- c--ghif cei--d e--jh egjkli ehl--f g--kh hj---l hk---i
+b---c acd--- a--efdb bcf-- c-ghi-f ce--d e---jh egjkli ehl-- g---kh hj---l hk--i
+b---c acd--- a--efdb bcf--- c---ghf cehij-d e---h eg-kif fhklj fil-- h---li ik--j
+b---c acd--- a--efdb bcf--- c---ghf cehij-d e---h eg-kif fhklj fil--- h--li ik--j
+b---c acd--- a--efdb bcf--- c--gf ceghi--d e--jkhf fgkli fhl-- g---k gj--lh hk--i
+b---c acd--- a--efdb bcf--- c--ghif cei--d e--jh egjki ehkl--f g--kh hj--li ik---
+b---c acd--- a--efdb bcf--- c--ghif cei-d e--jh egjki ehkl--f g--kh hj---li ik---
+b---c acd--- a--efdb bcf--- c-ghf cehij--d e--kh egkif fhkl--j fi--- g--lih ik---
+b---c acd--- a--efdb bcf--- c-ghi-f ce--d e---jkh egkli ehl-- g---k gj--lh hk--i
+b---c acd--- a--efdb bcf--- c-ghi-f ce--d e--jh egjki ehkl--- g--kh hj--li ik---
+b---c acd--- a--efdb bcf--- c-ghi-jf cej-d e---kh egkli ehl-- e---f g---lh hk--i
+b---c acd--- a--efdb bcf--- c-ghi-jf cej-d e---kh egkli ehl--- e---f g--lh hk--i
+b---c acd--- a--efdb bcf--- c-ghijf cejk--d e---h eg---i eh-lj eilkf fjl--- i--kj
+b---c acd--- a--efdb bcfg- c---f ce--higd dfij- f---ki fhkljg gil-- h---li ik---j
+b---c acd--- a--efdb bcfg- c---f ce-higd dfij--- f---ki fhkljg gil-- h---li ik--j
+b---c acd--- a--efdb bcfg- c---hf cehijgd dfjk--- e--if fh---lj filkg gjl-- i---kj
+b---c acd--- a--efdb bcfg- c---hf cehijkgd dfkl- e--if fh---j fi--k fj---lg gk---
+b---c acd--- a--efdb bcfg- c--hif cei--gd df--- e--ji ehjkl-f h--ki ij---l ik---
+b---c acd--- a--efdb bcfg-- c---f ce--higd dfij- f---kli fhljg gil-- h---l hk--ji
+b---c acd--- a--efdb bcfg-- c---hf cehij-gd df--- e--kif fhklj fil--- h--li ik--j
+b---c acd--- a--efdb bcfg-- c--hijf cej--gd df--- e---ki ehklj eil--f h--li ik--j
+b---c acd--- a--efdb bcfg-- c--hijf cejk--gd df--- e---i eh-lj eilkf fjl--- i--kj
+b---c acd--- a--efdb bcfg-- c-hif ceij--gd df--- e--ki ehkjf fikl--- h--lji jk---
+b---c acd--- a--efdb bcfgh- c-ijf cejk--gd df---h dg--- e--lj eilkf fjl--- i---kj
+b---c acd--- a-efdb bcf-- c-ghi-f ce---d e--jh egjkli ehl--- g--kh hj---l hk---i
+b---c acd--- a-efgdb bcg-- c---f ce---hg cfhij-d f---kig ghklj gil-- h---li ik--j
+b---c acd--- a-efgdb bcg-- c---hf ceh-ijg cfjk---d e---f f--lj filkg gjl--- i--kj
+b---c acd--- a-efgdb bcg-- c---hijf cej--g cf--d e---ki ehklj eil---f h--li ik--j
+b---c acd--- a-efgdb bcg--- c---f ce-hg cfhij--d f---kig ghklj gil--- h--li ik--j
+b---c acde- a---fdb bcfghie bdij--- c---kgd dfk--h dg---li dhlje eil-- f---g h--ji
+b---c acde- a--fdb bcf---e bd-ghi- c---d e---jh egjkli ehl-- g---kh hj---l hk--i
+b---c acde-- a---fdb bcfge bdg-- c--higd dfij---e f---kli fhljg gil-- h---l hk--ji
+b---c acde-- a---fdb bcfge bdg--- c--hijgd dfj---e f---ki fhklj fil--g h--li ik--j
+b---c acde-- a---fdb bcfge bdg--- c-hijgd dfj---e f---ki fhklj fil---g h--li ik--j
+b---c acde-- a---fdb bcfge bdg--- c-hijgd dfj---e f--ki fhklj fil---g h--li ik---j
+b---c acde-- a---fdb bcfgh-e bd--- c---ijgd dfjkh dgk--- f---lj filkg gjl-h i---kj
+b---c acde-- a---fdb bcfghie bdij-- c--kgd dfk---h dg---li dhlje eil-- f---g h--ji
+b---c acde-- a---fdb bcfghie bdij--- c--kgd dfk---h dg-li dhlje eil--- f---g h--ji
+b---c acde-- a---fdb bcfghije bdj--- c---gd df-kh dgkli dhl---j di--e g--lh hk---i
+b---c acde-- a--fdb bcf-ghe bdhij-- c---d d--kh dgkie ehkl--j ei--- g---lih ik---
+b---c acde--- a--fgdb bcghe bdhi- c---g cf--jhd dgjklie ehl-- g---kh hj---l hk---i
+b---c acde--- a--fgdb bcghe bdhi- c---g cf--jhd dgjklie ehl--- g---kh hj---l hk--i
+b---c acd-- a---edb bce-- c-fghi-d e---jg efjkh egkli ehlm--- f---kg gj-lh hk--mi il---
+b---c acd-- a---edb bce-- c-fghi-d e---jkg efklh eglmi ehm--- f---k fj--lg gk-mh hl---i
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e--jklh eglmi ehm--- g---k gj---l gk-mh hl--i
+b---c acd--- a--efdb bcf-- c--ghif cei--d e---jh egjki ehklm-f g--kh hj-li ik---m il---
+b---c acd--- a--efdb bcf-- c--ghif cei-d e--jklh eglmi ehm---f g---k gj---l gk-mh hl--i
+b---c acd--- a--efdb bcf-- c-ghi-f ce--d e--jklh eglmi ehm--- g---k gj---l gk-mh hl--i
+b---c acd--- a--efdb bcfg- c---hf cehijkgd dfk--- e---lif fhlmj fim--k fj--g h--mi il--j
+b---c acd--- a--efdb bcfg- c---hif ceijkgd dfkl--- e---i eh--jf fi--mk fjmlg gkm-- j--lk
+b---c acd--- a--efdb bcfg- c-hi-jf cejgd dfj-- e---ki ehklm- e---gf h--li ik---m il---
+b---c acd--- a-efgdb bcg-- c-hij-f ce---g cf--d e---kli ehlmj eim-- h---l hk--mi il--j
+b---c acd--- a--efdb bcfg- c--hijf cejgd dfj-- e--klmi ehmnj ein---gf h---l hk---m hl-ni im--j
+b---c acd-- a---edb bce-- c-fgh-d e---ig efi-jkh egk--- f---g g---k gj---h
+b---c acd-- a---edb bce-- c-fgh-d e---ig efij-kh egk--- f---jg gi--- g---h
+b---c acd-- a---edb bce-- c-fgh-d e---ig efijk-h eg--- f---jg gi---k gj---
+b---c acd-- a---edb bcefg- c--hifd dei---g df--- e-jki ehk---f h---k hj---i
+b---c acd-- a---edb bcefg-- c---hfd dehijkg dfk--- e---if fh--j fi---k fj--g
+b---c acd-- a---edb bcefgh-- c-ifd dei---g df--jkh dgk--- e---f g---k gj--h
+b---c acd-- a---edb bcefghi- c---fd de-jg dfj---h dg---ki dhk-- f---g h---i
+b---c acd-- a---edb bcefghij- c--fd de---g df---h dg---i dh-kj dik--- i---j
+b---c acd-- a--efdb bcf--- c---gf cegh--d e-ijkhf fgk--- g---j gi---k gj--h
+b---c acd-- a--efdb bcf--- c---gf cegh--d e-ijkhf fgk--- g---j gi--k gj---h
+b---c acd-- a--efdb bcf--- c---ghf ceh--d e--ih egijk-f g---jh hi---k hj---
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e---jh egj-kif fhk--- g---h h---i
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e---jh egjk-if fh--- g---kh hj---
+b---c acd-- a--efdb bcf--- c--ghif cei--d e---jh egj-ki ehk---f g---h h---i
+b---c acd-- a--efdb bcf--- c-ghijf cej--d e---h eg---ki ehk--j ei---f h---i
+b---c acd-- a--efdb bcf-gh- c---f ce---d d--ijkh dgk-- g---j gi---k gj---h
+b---c acd-- a--efdb bcfg-- c---hf cehijgd dfjk-- e---if fh---j fi---kg gj---
+b---c acd-- a--efdb bcfg--- c---hf cehijgd dfj-- e---if fh--kj fik---g i---j
+b---c acd-- a--efdb bcfg--- c---hf cehijgd dfj-- e---kif fhk--j fi---g h---i
+b---c acd-- a--efdb bcfg--- c-hijkf cek--gd df--- e---i eh---j ei---k ej--f
+b---c acd-- a--efdb bcfgh- c--ijkf cek--gd df---h dg--- e---j ei---k ej---f
+b---c acd-- a--efgdb bcgh--- c---ijf cejk--g cf-hd dg--- e---j ei--kf fj---
+b---c acd-- a-efgdb bcg--- c---hif ceij--g cf---d e---i eh-kjf fik--- i---j
+b---c acd-- a-efgdb bcg--- c--hif cei---g cf---d e---ji ehjk-f h---ki ij---
+b---c acd-- a-efgdb bcg--- c-hijkf cek---g cf---d e---i eh---j ei---k ej--f
+b---c acd-- a-efgdb bcghij- c---f ce---g cf---hd dg---ki dhk--j di--- h---i
+b---c acd-- a-efghdb bch--- c---if cei-jkg cfk---h cg--d e---f f---k fj---g
+b---c acd--- a--edb bcef--- c--ghfd deh-- e-ijkh egk--f g---j gi---k gj---h
+b---c acd--- a--edb bcefgh- c---fd de--ig dfij-kh dgk--- f---jg gi--- g---h
+b---c acd--- a--efdb bcf-- c--ghf cehi--d e---jh egj-kif fhk--- g---h h---i
+b---c acd--- a--efdb bcf--- c---gf ceghi-d e--jhf fgj-ki fhk--- g---h h---i
+b---c acd--- a--efdb bcf--- c---ghf ceh-d e--ih egijk-f g---jh hi---k hj---
+b---c acd--- a--efdb bcf--- c---ghf cehij-d e---h eg-kif fhk--j fi--- h---i
+b---c acd--- a--efdb bcf--- c--gf cegh--d e-ijkhf fgk-- g---j gi---k gj---h
+b---c acd--- a--efdb bcf--- c-ghf cehi--d e---h eg-jkif fhk--- h---k hj---i
+b---c acd--- a--efdb bcf--- c-ghf cehi--d e---jh egjk-if fh--- g---kh hj---
+b---c acd--- a--efdb bcfg--- c---hf cehijgd dfj-- e---if fh-kj fik---g i---j
+b---c acd--- a-edb bcefg--- c---hfd dehijkg dfk--- e---if fh--j fi--k fj---g
+b---c acd--- a-efdb bcfg--- c---f ce--hgd dfhijk- f---ig gh--j gi---k gj---
+b---c acd--- a-efgdb bcg--- c---f ce--hg cfhij-d f--kig ghk---j gi--- h---i
+b---c acd--- a-efgdb bcg--- c---hf cehijkg cfk---d e--if fh---j fi--k fj---g
+b---c acd--- a-efgdb bcg--- c---hif ceijk-g cf--d e---i eh--jf fi---k fj---
+b---c acd--- a-efgdb bcg--- c--hijf cej---g cf--d e---i eh--kj eik--f i---j
+b---c acd--- a-efgdb bcgh- c---if cei-jkg cfk---hd dg--- e---f f---k fj---g
+b---c acd--- a-efgdb bcgh--- c---f ce-ijg cfjk-hd dg--- f---j fi---kg gj---
+b---c acde- a---fdb bcfghie bdi--- c--jgd dfj---h dg---ki dhk--e f---g h---i
+b---c acde- a---fdb bcfghie bdij--- c---gd df---h dg---ki dhk-je ei--- h---i
+b---c acde- a---fdb bcfghije bdj--- c---gd df--h dg--ki dhk---j di---e h---i
+b---c acde- a---fdb bcfghijke bdk--- c---gd df--h dg---i dh---j di--k dj---e
+b---c acde- a--fgdb bcghije bdj--- c---g cf---hd dg---ki dhk--j di---e h---i
+b---c acde-- a---fdb bcfghie bdi-- c---jgd dfj--h dg---ki dhk--e f---g h---i
+b---c acde-- a---fdb bcfghie bdi-- c---jgd dfj--kh dgk--i dh---e f---g g---h
+b---c acde-- a---fdb bcfghie bdi-- c---jgd dfj-kh dgk---i dh---e f---g g---h
+b---c acde-- a---fdb bcfghie bdi--- c---jgd dfj--kh dgk--i dh--e f---g g---h
+b---c acde-- a---fdb bcfghie bdi--- c---jgd dfj-kh dgk---i dh--e f---g g---h
+b---c acde-- a---fdb bcfghie bdij-- c--kgd dfk---h dg---i dh--je ei--- f---g
+b---c acde-- a---fdb bcfghije bdjk-- c---gd df---h dg---i dh--j di--ke ej---
+b---c acd-- a---db bc-efgh- d---ijf dejkg dfkl--h dg--- e---j ei--kf fj--lg gk---
+b---c acd-- a---db bc-efghi- d---jkf dek-g df---lh dgl-i dh--- e---k ej--f g---h
+b---c acd-- a---edb bce-- c-fgh-d e---ig efijklh egl-- f---jg gi--k gj---l gk---h
+b---c acd-- a---edb bce-- c-fgh-d e---ig efijklh egl--- f---jg gi--k gj--l gk---h
+b---c acd-- a---edb bce-- c-fgh-d e--ijg efj-klh egl-- f---j fi---g g---l gk---h
+b---c acd-- a---edb bcef- c--ghfd dehij-- e--klh egl-if fh---j fi--- g---l gk---h
+b---c acd-- a---edb bcef- c--ghifd deijk-- e---lh egl-i eh--jf fi---k fj--- g---h
+b---c acd-- a---edb bcef- c-gh-ifd deij--- e---kh egkl- e--jf fi--- g---lh hk---
+b---c acd-- a---edb bcef- c-ghifd deij--- e---h eg---ki ehkljf fil--- h---li ik--j
+b---c acd-- a---edb bcef-- c--ghfd dehi--- e-jklh egl-if fh--- g---k gj---l gk--h
+b---c acd-- a---edb bcefg-- c--hifd dei-g df--- e-jki ehkl--f h---k hj---li ik---
+b---c acd-- a---edb bcefgh- c---fd de--ig dfijklh dgl--- f---jg gi--k gj--l gk---h
+b---c acd-- a---edb bcefgh- c---fd de--ijg dfj-klh dgl-- f---j fi--g g---l gk---h
+b---c acd-- a---edb bcefgh- c--fd de---ig dfi-jh dgjkl- f---g g---kh hj---l hk---
+b---c acd-- a---edb bcefgh- c--ifd deij--g df--klh dgl-- e---jf fi--- g---l gk--h
+b---c acd-- a---edb bcefgh- c--ifd deijklg dfl---h dg--- e---jf fi---k fj--l fk--g
+b---c acd-- a---edb bcefgh- c--ifd deijklg dfl---h dg--- e--jf fi---k fj--l fk---g
+b---c acd-- a---edb bcefgh- c--ijfd dej--g df--klh dgl-- e---j ei---f g---l gk--h
+b---c acd-- a---edb bcefgh- c-ifd dei---g df-jklh dgl--- e---f g---k gj--l gk---h
+b---c acd-- a---edb bcefgh-- c-ijkfd dek--g df-lh dgl--- e---j ei--k ej---f g---h
+b---c acd-- a---edb bcefghi- c---jfd dej-g df---kh dgk-li dhl-- e---f g---h h---i
+b---c acd-- a---edb bcefghi- c-jfd dej-klg dfl---h dg--i dh--- e---f f---l fk---g
+b---c acd-- a--edb bcefgh- c--ifd dei---g df--jh dgjkl-- e---f g---kh hj--l hk---
+b---c acd-- a--edb bcefgh- c--ifd dei---g df--jklh dgl--- e---f g---k gj--l gk--h
+b---c acd-- a--edb bcefgh- c--ifd dei---g df-jklh dgl--- e---f g---k gj--l gk---h
+b---c acd-- a--edb bcefghi- c---fd de--jkg dfk--h dg-li dhl--- f---k fj---g h---i
+b---c acd-- a--edb bcefghi- c-jfd dej---g df--klh dgl--i dh--- e---f g---l gk---h
+b---c acd-- a--efdb bcf-- c---gf ceghi-d e---jhf fgjki fhkl--- g---kh hj--li ik---
+b---c acd-- a--efdb bcf-- c-ghijf cejk---d e---h eg---i eh--j ei-lkf fjl--- j---k
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e---jh egjklif fhl--- g---kh hj--l hk--i
+b---c acd-- a--efdb bcf--- c---ghf cehi-d e---jh egjklif fhl--- g--kh hj--l hk---i
+b---c acd-- a--efdb bcf--- c--ghf cehi--d e---h eg-jif fhjkl-- h---ki ij--l ik---
+b---c acd-- a--efdb bcf--- c--ghif cei--d e--jh egj-ki ehkl--f g---h h---li ik---
+b---c acd-- a--efdb bcf--- c--ghif ceij-d e--klh egl-i eh---jf fi--- g---l gk---h
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e---h eg-ji ehjkl-- h---ki ij---l ik---
+b---c acd-- a--efdb bcfg-- c--hf cehijkgd dfkl-- e--if fh---j fi---k fj---lg gk---
+b---c acd-- a--efdb bcfg-- c--hif ceijkgd dfk--- e---i eh--ljf fil---k fj--g i---j
+b---c acd-- a--efdb bcfg-- c--hif ceijkgd dfk--- e---li ehljf fil---k fj---g h---ji
+b---c acd-- a--efdb bcfgh-- c---if cei-gd df-jklh dgl--- e---f g---k gj--l gk---h
+b---c acd-- a--efdb bcfghi- c---f ce-jgd dfj---h dg--kli dhl-- f---g h---l hk---i
+b---c acd-- a--efdb bcfghi- c--jklf cel--gd df--h dg---i dh--- e---k ej---l ek--f
+b---c acd-- a-edb bcef-- c--ghfd dehi-- e--jklh egl--if fh--- g---k gj---l gk---h
+b---c acd-- a-efdb bcfg-- c---hf cehijgd dfjk-- e---if fh---j fi--lkg gjl--- j---k
+b---c acd-- a-efdb bcfgh-- c---if ceij-gd df--klh dgl--- e--jf fi--- g---l gk---h
+b---c acd-- a-efdb bcfgh--- c---f ce-ijgd dfj-klh dgl-- f---j fi---g g---l gk---h
+b---c acd-- a-efgdb bcg-- c---f ce---hg cfhi--d f-jklig ghl--- h---k hj--l hk---i
+b---c acd-- a-efgdb bcg--- c---f ce-hi-g cf---d f--ji fhjkl-- h--ki ij---l ik---
+b---c acd-- a-efgdb bcg--- c---hif ceij--g cf--d e---ki ehkjf fikl--- h--lji jk---
+b---c acd-- a-efgdb bcg--- c---hif ceijk-g cf--d e---li ehljf fil---k fj--- h---ji
+b---c acd-- a-efgdb bcg--- c--hif ceij---g cf---d e---ki ehkljf fil-- h---li ik--j
+b---c acd-- a-efgdb bcg--- c--hif ceij-kg cfkl-d e---i eh---jf fi--- f---lg gk---
+b---c acd-- a-efghdb bchi--- c---f ce--jkg cfk--lh cglid dhl--- f---k fj---g g--ih
+b---c acd--- a--efdb bcf-- c---ghf cehi-d e---jh egjklif fhl--- g--kh hj--l hk---i
+b---c acd--- a--efdb bcf-- c---ghf cehij-d e---h eg-kif fhkl-j fi--- h---li ik---
+b---c acd--- a--efdb bcf-- c--gf ceghi--d e-jklhf fgl-i fh--- g---k gj---l gk---h
+b---c acd--- a--efdb bcf-- c-ghif ceij--d e---h eg---i eh--kjf fikl- i---lj jk---
+b---c acd--- a--efdb bcf-- c-ghijf cej--d e---kh egk-i eh--lj eil---f g---h i---j
+b---c acd--- a--efdb bcf--- c--ghf cehij--d e--kh egklif fhl--j fi--- g---lh hk--i
+b---c acd--- a--efdb bcfg- c---hf cehijgd dfj--- e---kif fhk-lj fil--g h---i i---j
+b---c acd--- a--efdb bcfg- c---hf cehijkgd dfk--- e---if fh-lj fil---k fj--g i---j
+b---c acd--- a--efdb bcfg- c---hif ceijkgd dfk--- e---i eh--jf fi--lk fjl--g j---k
+b---c acd--- a--efdb bcfg- c--hf cehijgd dfj--- e--klif fhl--j fi---g h---l hk---i
+b---c acd--- a--efdb bcfg-- c---hif ceij-gd df--- e---ki ehkljf fil-- h--li ik---j
+b---c acd--- a--efdb bcfg-- c---hif ceijkgd dfk--- e---i eh--jf fi--lk fjl-g j---k
+b---c acd--- a--efdb bcfg-- c---hif ceijkgd dfk--- e---i eh--jf fi-lk fjl--g j---k
+b---c acd--- a--efdb bcfg--- c--hf cehijkgd dfkl--- e---if fh--j fi--k fj-lg gk---
+b---c acd--- a--efdb bcfgh- c---if ceijkgd dfk---h dg--- e---jf fi--lk fjl-g j---k
+b---c acd--- a--efdb bcfgh- c--ijkf cek--gd df---h dg--- e---j ei--lk ejl-f j---k
+b---c acd--- a--efdb bcfgh- c-ijklf cel--gd df---h dg--- e---j ei---k ej--l ek--f
+b---c acd--- a--efdb bcfghi- c---f ce--gd df--jh dgjki dhkl--- g---kh hj--li ik---
+b---c acd--- a-edb bcefgh--- c--ifd deijklg dfl--h dg--- e---jf fi--k fj--l fk---g
+b---c acd--- a-efdb bcf-gh- c---f ce---d d---ih dgijkl- g--jh hi--k hj---l hk---
+b---c acd--- a-efdb bcfg--- c--hif ceijkgd dfk-- e---i eh---jf fi-lk fjl---g j---k
+b---c acd--- a-efdb bcfghi- c---f ce---gd df---jh dgjkli dhl--- g--kh hj---l hk--i
+b---c acd--- a-efgdb bcg-- c---f ce---hg cfhi--d f-jklig ghl-- h---k hj---l hk--i
+b---c acd--- a-efgdb bcg--- c---f ce-hg cfhi--d f--jkig ghkl- h---k hj---li ik---
+b---c acd--- a-efgdb bcgh- c---f ce---g cf--ihd dgijk-- g-ljh hil---k hj--- i---j
+b---c acd--- a-efgdb bcgh--- c---f ce--ig cfijk-hd dg--- f-ljg gil--k gj--- i---j
+b---c acd--- a-efghidb bci--- c---jf cejkg cfk---h cg---li chl-d e--kf fj--g h---i
+b---c acde- a---fdb bcfghije bdj--- c--gd df---kh dgk-i dh---lj dil--e g---h i---j
+b---c acde- a--fgdb bcghije bdjk--- c---g cf---hd dg---i dh---lj dilke ejl--- i--kj
+b---c acde-- a---fdb bcfghie bdij--- c---kgd dfk--h dg---li dhlje eil-- f---g h--ji
+b---c acd-- a---edb bce-- c-fgh-d e--ijkg efklh eglm--- f---j fi---k fj-lg gk--mh hl---
+b---c acd-- a---edb bcef- c-ghifd deijk-- e--lmh egm---i eh-jf fi---k fj--- g---m gl--h
+b---c acd-- a---edb bcefgh- c--ijfd dej-kg dfklmh dgm--- e---j ei---f f---lg gk--m gl--h
+b---c acd-- a--edb bcefgh-- c---ifd deijg dfj-klh dglm--- e--jf fi--g g---l gk--mh hl---
+b---c acd-- a--efdb bcf--- c--ghif cei-d e---jkh egkli ehlm--f g---k gj-lh hk---mi il---
+b---c acd-- a--efdb bcf--- c-ghi-f ce--d e---jh egjklmi ehm-- g---kh hj---l hk--m hl--i
+b---c acd-- a--efdb bcfg-- c--hijf cejgd dfjk-- e--li ehlm--j ei--kgf gj--- h---mi il---
+b---c acd-- a-efgdb bcg-- c---hf ceh--g cf-ij-d e---f g--klmj gim-- i---l ik---m il--j
+b---c acd--- a--efdb bcf-- c---ghf cehij-d e---h eg-kif fhklmj fim-- h---li ik---m il--j
+b---c acd--- a--efdb bcf-- c--ghif cei-d e--jklh eglmi ehm---f g---k gj---l gk--mh hl--i
+b---c acd--- a--efdb bcf-- c--ghif cei-d e--jklh eglmi ehm---f g---k gj---l gk-mh hl---i
+b---c acd--- a--efdb bcf-- c-ghf cehij-d e---h eg---if fh-kj fiklm-- i--lj jk---m jl---
+b---c acd--- a--efdb bcf-- c-ghi-f ce--d e--jklh eglmi ehm--- g---k gj---l gk-mh hl---i
+b---c acd--- a--efdb bcf-- c-ghi-f ce--d e-jklmh egm--i eh--- g---k gj---l gk--m gl--h
+b---c acd--- a--efdb bcf--- c--ghif cei-d e--jklh eglmi ehm---f g---k gj---l gk-mh hl--i
+b---c acd--- a--efdb bcfg-- c---hif ceijkgd dfkl--- e---i eh--jf fi--mk fjmlg gkm-- j--lk
+b---c acd--- a--efdb bcfg-- c---hif ceijkgd dfkl--- e---i eh-jf fi---mk fjmlg gkm-- j--lk
+b---c acd--- a--efdb bcfg-- c---hif ceijkgd dfkl--- e--mi ehmjf fim--k fj--lg gk--- h--ji
+b---c acd--- a-edb bcefghi--- c---jfd dej-g df-kh dgkli dhlm--- e---f g--lh hk--mi il---
+b---c acde- a---fdb bcf--ge bdghi-- c---d d-jhe egjklmi ehm--- g--kh hj--l hk---m hl---i
+b---c acde- a--fdb bcf---e bd-ghi- c---d e---jh egjklmi ehm-- g---kh hj---l hk--m hl--i
+b---c acde-- a---fdb bcfge bdg--- c-hijkgd dfk---e f--li fhlmj fim---k fj--g h--mi il---j

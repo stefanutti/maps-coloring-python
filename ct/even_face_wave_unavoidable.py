@@ -14,8 +14,9 @@ import logging
 from typing import Tuple
 
 from ct_graph_utils import VALID_COLORS
-from even_face_wave import Move, WaveState, _darts
+from even_face_wave import WaveState, _darts, face_changes
 from even_face_wave_certified import CertifiedReduction, CertifiedResult, ConfigurationState, rebuild, theta_colors
+from even_face_wave_local import LocalMove
 from reducible_configurations import extends_inside, large_catalogue, large_patterns, patterns
 from short_cuts import (CLOSINGS, close_side, closing_words, find_splitting_cut, normalized, outward_darts,
                         seen_from_other_side)
@@ -43,7 +44,7 @@ class UnavoidableResult(CertifiedResult):
 
 
 class UnavoidableReduction(CertifiedReduction):
-    """The state, the trace and the counters of one S12 reduction."""
+    """The current map, the trace and the counters of one S12 reduction."""
     label = 'S12'
 
     def __init__(self, initial, stats):
@@ -56,28 +57,30 @@ class UnavoidableReduction(CertifiedReduction):
             yield ring, large_patterns(ring)
 
     def uncovered_step(self):
-        found = find_splitting_cut(self.state)
+        state = self.current.state()
+        found = find_splitting_cut(state)
         if found is None:
             # Steinberger's theorem excludes this case.
             super().uncovered_step()
         else:
-            self.split(*found)
+            self.split(state, *found)
 
-    def split(self, cut, side):
+    def split(self, before, cut, side):
         """Replace the smaller side of a cut by the first closing for its size."""
-        before, closing = self.state, CLOSINGS[len(cut)][0]
+        closing = CLOSINGS[len(cut)][0]
         kept = frozenset(vertex for _, *ends in before.edges for vertex in ends if vertex not in side)
         outward = outward_darts(before, cut, kept)
-        self.state, created = close_side(before, kept, outward, closing)
+        after, created = close_side(before, kept, outward, closing)
         removed = tuple(edge for edge in before.edges if edge[1] in side or edge[2] in side)
         self.splits[len(self.moves)] = Split(outward, side, closing.name)
-        self.moves.append(Move('split', self.adjacency.face_of[outward[0]], tuple(map(abs, outward)),
-                               tuple(sorted(side, key=self.order.get)), removed, created, before, self.state, False))
-        self._refresh()
+        self.moves.append(LocalMove('split', self.current.position(self.current.adjacency.face_of[outward[0]]),
+                                    tuple(map(abs, outward)), tuple(sorted(side, key=self.order.get)), removed, created,
+                                    face_changes(before.g_faces, after.g_faces), False, after.vertex_count, after.next_edge_id))
+        self.follow(after)
         stat = f'SELECT-S12-SPLIT-{len(cut)}'
         self.stats[stat] = self.stats.get(stat, 0) + 1
         logger.info('S12 step %s: %s (vertices of the sides: %s and %s, closing: %s, faces left: %s)',
-                    len(self.moves), stat, len(kept), len(side), closing.name, len(self.state.g_faces))
+                    len(self.moves), stat, len(kept), len(side), closing.name, self.current.face_count)
 
 
 def reduce_to_theta_unavoidable(g_faces, stats=None):
@@ -93,7 +96,7 @@ def _reduce(initial, stats):
     reduction = UnavoidableReduction(initial, stats)
     reduction.run()
     moves = tuple(reduction.moves)
-    return UnavoidableResult('SUCCESS', 'theta', MODE, initial, reduction.state, moves, (),
+    return UnavoidableResult('SUCCESS', 'theta', MODE, initial, reduction.current.state(), moves, (),
                              certificates=tuple(reduction.certificates.get(i) for i in range(len(moves))),
                              open_steps=tuple(reduction.open_steps), splits=reduction.splits, stats=stats)
 
@@ -118,11 +121,14 @@ class SplitState(ConfigurationState):
         """
         saved = dict(self.colors)
         self.expand(move.removed_edges, move.created)
-        darts = _darts(move.before.edges)
+        darts = _darts(move.removed_edges)
         terminals = [abs(dart) for dart in split.outward]
         closing, reached = self._choose_closing([darts[dart][1] for dart in split.outward], terminals)
         outward = tuple(-dart for dart in seen_from_other_side(split.outward))
-        closed, created = close_side(move.before, split.side, outward, closing)
+        # The step removed every edge and every face that meets the side.
+        around = WaveState(move.removed_edges, tuple(face for _, face in move.face_changes[0]),
+                           next_edge_id=move.next_edge_id - len(move.created))
+        closed, created = close_side(around, split.side, outward, closing)
         logger.info('S12 split at step %s: coloring the other side (%s vertices, closing: %s)',
                     step, closed.vertex_count, closing.name)
         result = _reduce(closed, stats)
@@ -191,19 +197,19 @@ class SplitState(ConfigurationState):
         yield start, ()
         while pending:
             switches = pending.popleft()
-            self._replay(switches)
-            packed = sum((VALID_COLORS.index(self.colors[edge]) + 1) << 2 * i for i, edge in enumerate(terminals))
-            following = {}
             for fixed in VALID_COLORS:
+                self._replay(switches)
+                packed = sum((VALID_COLORS.index(self.colors[edge]) + 1) << 2 * i for i, edge in enumerate(terminals))
+                following = {}
                 for mask, pair, paths in self._switches(vertices, terminals, fixed):
                     word = normalized((packed ^ mask) >> 2 * i & 3 for i in range(len(terminals)))
                     if word not in known:
                         known.add(word)
                         following[word] = (*switches, (pair, paths))
-            self._replay(reversed(switches))
-            for word, longer in following.items():
-                pending.append(longer)
-                yield word, longer
+                self._replay(reversed(switches))
+                for word, longer in following.items():
+                    pending.append(longer)
+                    yield word, longer
 
     def _replay(self, switches):
         # A switch is its own inverse.

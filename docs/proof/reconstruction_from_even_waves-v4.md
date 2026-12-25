@@ -13,8 +13,8 @@ almeno quattro. I giri normalizzati hanno periodo pari e i periodi uno e due
 sono esclusi. La prova usa la planarità, le facce triangolari e una tabella
 di sei casi verificabile a mano. Un esempio realizza il periodo quattro
 con entrambi i cammini di Kempe richiesti, e mostra quale scambio aggiuntivo
-può superare quel giro. La possibilità di una classe interamente chiusa
-resta aperta.
+può superare quel giro. Una classe interamente chiusa però esiste: la
+realizza una mappa di 87 facce, con quattro colorazioni per diagonale (§6).
 
 ## 1. Il passo di Kempe in un disco pentagonale
 
@@ -370,9 +370,39 @@ estremità. Gli altri due si trovano a 22 vertici. Nel campione senza
 separatori ogni rotazione si arresta per la scomparsa di un cammino,
 che dà lo scambio di uscita del §1.
 
+### Una classe interamente chiusa
+
+Con più vertici il caso $m=4$ si presenta davvero. Nel dicembre 2026 Righi
+ha pubblicato, in un preprint non ancora revisionato, una triangolazione $T$
+con 87 vertici, un suo vertice $v$ di grado cinque e una colorazione di
+$Q=T-v$ da cui gli scambi di Kempe raggiungono solo colorazioni cattive.
+[Preprint](https://doi.org/10.5281/zenodo.25365237) ·
+[Dati e programmi](https://github.com/righi/kempe-degree-five)
+
+La mappa duale è in
+[`s10-blocked-pentagon-87.planar`](../../ct/examples/planar/s10-blocked-pentagon-87.planar),
+con $v$ come prima faccia. I test in
+[`test_selection10.py`](../../ct/tests/test_selection10.py) ripetono il
+controllo con i colori di Tait degli spigoli, che per il §4 danno le stesse
+classi. Risulta che:
+
+- $T$ è 5-connessa e ogni suo ciclo separatore di cinque vertici ne isola
+  uno solo, quindi appartiene al nucleo della v3;
+- la classe ha 20 colorazioni a meno di rinomina, quattro per settore e
+  tutte cattive. È il minimo consentito dal §4;
+- il passo $g$ le percorre tutte in un solo giro, quindi $F$ ha periodo
+  quattro;
+- lungo il giro una colorazione su due ha una sola componente interna, le
+  altre nessuna. Lo scambio su quella componente porta da $\kappa$ a
+  $F^2(\kappa)$, come previsto sopra.
+
+Partendo da una di queste colorazioni, nessuna sequenza di scambi, di
+qualunque lunghezza, permette di richiudere quel pentagono.
+
 Per chiudere l’induzione basta trovare, in ogni nucleo della v3, un
 pentagono e una colorazione iniziale, fornita da un ventaglio più piccolo,
 da cui si raggiunge un bordo a tre colori. Se la rotazione si arresta, lo
 scambio del §1 dà quel bordo. Se si chiude, un ciclo del §6 consente di
-cambiare orbita quando passa per uno spigolo di bordo. Resta da provare
-che una di queste possibilità porti sempre all’estensione.
+cambiare orbita quando passa per uno spigolo di bordo. L’esempio con 87
+vertici mostra che non vanno bene un pentagono e una colorazione qualsiasi.
+Resta da provare che una scelta adatta esista sempre.

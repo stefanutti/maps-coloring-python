@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Every finite, connected, loopless, bridgeless planar cubic multigraph reduces to the graph $\Theta$ of two vertices joined by three parallel edges. The reduction proceeds in waves. A wave starts with the merge of two faces into an even face that then absorbs one even neighbour or two odd neighbours at a time, so that its length stays even, until it becomes a digon. Reducing that digon ends the wave, and a new wave starts unless the graph is already $\Theta$. The local step rests on separation by short cycles in the plane dual. The challenge is to choose edges whose removal keeps the graph connected and free of bridges. All steps of this algorithm have been proved. This reduction algorithm is part of my work on the [Four Color Theorem](https://four-color-theorem.com/) which is about to be proved only using pencil and paper, no computer check needed.
+Every finite, connected, loopless, bridgeless planar cubic multigraph reduces to the graph $\Theta$ of two vertices joined by three parallel edges. The reduction proceeds in waves. A wave starts with the merge of two faces into an even face that then absorbs one even neighbour or two odd neighbours at a time, so that its length stays even, until it becomes a digon. Reducing that digon ends the wave, and a new wave starts unless the graph is already $\Theta$. The local step rests on separation by short cycles in the plane dual. The challenge is to choose edges whose removal keeps the graph connected and free of bridges. All steps of this algorithm have been proved. This reduction algorithm is part of my work towards a pencil-and-paper proof of the [Four Color Theorem](https://four-color-theorem.com/). It does not prove the theorem by itself: recovering a colouring on the way back from $\Theta$ is a separate problem, not treated here.
 
 ## 1. Main theorem and reduction rules
 
@@ -16,7 +16,6 @@ The input belongs to a class we denote by $\mathcal C$. A graph in $\mathcal C$ 
 - A bridge is an edge whose removal disconnects the graph. The graphs here are bridgeless, so deleting any one edge leaves the graph connected.
 - Cubic means that exactly three edges meet at every vertex. Parallel edges count separately. The number of edges at a vertex is its degree.
 - Planar means that the graph can be drawn on the sphere so that edges meet only at shared endpoints.
-  Questa conversazione ti è stata utile finora?
 
 The drawing divides the sphere into regions called faces. We write $|F|$ for the length of face $F$, the number of edge occurrences encountered when going around its boundary. Two faces are neighbours if they share an edge. A face of length two is a digon. A graph is digon-free when it has no digons.
 

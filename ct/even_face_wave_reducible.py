@@ -76,15 +76,20 @@ def _select_pentagon_step(faces, adjacency, rank):
     return not best[0][0], *best[1:]
 
 
+def _select_side(faces, adjacency, index, rank):
+    """Choose the side to delete on a face below five."""
+    if len(faces[index]) == 4:
+        return _select_quadrilateral_side(faces, adjacency, index, rank)
+    return min(faces[index], key=rank)
+
+
 def _select_small_face(faces, adjacency, rank):
     """Return a side of the shortest face below five, with faces ranked by their vertices."""
     length = min(map(len, faces))
     if length >= 5:
         return None
     index = min((i for i, face in enumerate(faces) if len(face) == length), key=lambda i: min(map(rank, faces[i])))
-    if length == 4:
-        return index, _select_quadrilateral_side(faces, adjacency, index, rank)
-    return index, min(faces[index], key=rank)
+    return index, _select_side(faces, adjacency, index, rank)
 
 
 def _keeps_wave_even(state, adjacency, index, dart):

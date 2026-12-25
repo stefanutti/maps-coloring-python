@@ -14,7 +14,9 @@ rules that this choice needs. S9 is unchanged.
 | The pentagon rotation leaves its blocked colorings or closes exactly | Proven, §4 |
 | A map whose S10 trace has no open pentagon step is always recolored | Proven, §5 |
 | S10 recolored every map tested, in every input order tested | Observed, §6 |
-| One inner switch always leaves a closed rotation | **Open.** No counterexample found, §7 |
+| One inner switch always leaves a closed rotation | **False**: a map with 87 faces, §7 |
+| An open pentagon step can be undone for every coloring | **False**, even when S10 chooses the step, §7 |
+| S10 recolors every map | **Open.** No map where it stops is known, §7 |
 
 An *open pentagon step* deletes a side of a pentagon that is not the center
 of a diamond. It is the only place where S10 can stop, so the last line is
@@ -238,7 +240,7 @@ repeated state must be the initial one. $\square$
 For each one it switches, one at a time, the two-colored cycles that do not
 reach the pentagon, and tries a new rotation. This applies
 [§6 of the pentagon study](reconstruction_from_even_waves-v4.md), where such a
-switch leads to another orbit or breaks a required chain. If every trial
+switch can lead to another orbit or break a required chain. If every trial
 closes, S10 restores the coloring and reports `closed_kempe_rotation`.
 
 Both halves of S10 are needed. On `waterworld-3`, S9's selection with S10's
@@ -363,12 +365,88 @@ The first row shows that closed rotations are rare. The third shows that they
 can still be frequent on a particular map, so a random sample may miss them.
 
 **What a failure needs.** An open pentagon step whose rotation closes, and
-whose orbit contains no inner cycle leading out. No structural condition is
-known that excludes this. It would not contradict the Four Color Theorem: the
-map would have a coloring that S10 does not reach from the one it carries.
+whose orbit contains no inner cycle leading out. It would not contradict the
+Four Color Theorem: the map would have a coloring that S10 does not reach from
+the one it carries. An earlier version of this note conjectured that every
+closed rotation has an inner switch that leaves it. This is false.
 
-**Conjecture.** Every closed rotation has an inner switch that leaves it. The
-evidence is only the finite search above.
+**Proposition 6.** There is a map with 87 faces, all of length at least five,
+with a pentagon $P$ and a coloring of the edges that are not sides of $P$, from
+which no sequence of switches, of any length, leads to a coloring that extends
+to $P$.
+
+*Proof.* A finite check. The map and the coloring come from a preprint of
+December 2026 by [Righi](https://doi.org/10.5281/zenodo.25365237). From that
+coloring, all possible switches together reach 20 colorings, up to the names of
+the colors. In none of them are the two single colors on adjacent edges, so by
+Lemma 3 none extends. $\square$
+
+The preprint has not been refereed. The map is in
+[`s10-blocked-pentagon-87.planar`](../../ct/examples/planar/s10-blocked-pentagon-87.planar),
+where $P$ is the first face. The tests in
+[`test_selection10.py`](../../ct/tests/test_selection10.py) repeat the check and
+confirm the facts below, with the finite checks of Corollary 8. The map has 44
+pentagons, and its longest faces have length ten. Its dual is internally
+6-connected, so no short cut explains the block. The 20 colorings have the
+structure that the [pentagon study](reconstruction_from_even_waves-v4.md)
+derives for the smallest possible case:
+
+- each of the five non-adjacent pairs of edges carries the single colors in four
+  colorings;
+- one rotation goes through all 20 and closes;
+- every second coloring has exactly one inner cycle, and the others have none.
+  Its switch only jumps ten steps along the same rotation.
+
+Called on this pentagon with this coloring, `insert_on_pentagon()` finds no way
+out. S10 still recolors the map from Theta, and this is certain in advance: the
+four pentagon steps of its trace are all at the center of a diamond
+(Corollary 5).
+
+**Excluding diamonds is not enough.** The block survives when the rest of the
+map grows.
+
+**Lemma 7.** Replace a vertex that is not on $P$ by a plane cubic map from which
+one vertex has been removed. If no sequence of switches leads from a coloring to
+one that extends to $P$, the same holds in the new map for every coloring that
+agrees with it outside the new piece.
+
+*Proof.* By parity the three edges that enter the piece have different colors,
+as they had at the old vertex. A two-colored chain that enters the piece
+therefore leaves it by the only other entering edge with one of its two colors,
+as it did at the vertex. Contracting the piece turns every coloring into one of
+the old map, and every switch into a switch or into no change. $\square$
+
+**Corollary 8.** There is a map without diamonds, with all faces of length at
+least five, whose first S10 step cannot be undone, by any sequence of switches,
+from some colorings of the smaller map.
+
+*Proof.* Start from the map of Proposition 6. The neighbors of $P$ have lengths
+5, 9, 6, 9, 7 in cyclic order. Call the first three $A$, $N$ and $B$. The
+neighbors of $A$ have lengths 5, 7, 5, 6, 9 in cyclic order. The first is $P$ and
+the last is $N$. Call $C$ the one of length 6. Every pentagon other than $P$ and
+$A$, and also $C$, has a vertex that lies on none of $P,A,N,B$ (finite check).
+Replace each of these vertices by a truncated icosahedron without one vertex.
+
+The replaced vertices lie on none of $P,A,N,B$, which keep their lengths. Every
+other face gains at least three sides at each replaced vertex it meets, so the
+other old pentagons now have length at least 8, and $C$ at least 9. The new
+pentagons meet only faces of length at least 6. The only adjacent pentagons are
+$P$ and $A$, so there is no diamond. The two side faces have total length 11 at
+the edge between $P$ and $N$, at least 13 at the other sides of $P$ and $A$, and
+at least 12 at the sides of the new pentagons. Since $N$ has odd length, S10
+deletes the edge between $P$ and $N$ first, by rule 2(a).
+
+For each side of $P$, 12 of the 20 colorings come from a coloring of the map
+without that side. They extend to the new pieces, because the truncated
+icosahedron has a Tait coloring. By Lemma 7 no sequence of switches outside $P$
+helps. A switch in the smaller map acts outside $P$ as several of these switches,
+so it does not help either. $\square$
+
+**What is still open.** Whether S10 ever arrives at an open step with such a
+coloring. Theta has only one coloring, up to the names of the colors, and every
+choice of S10 is deterministic, so exactly one coloring arrives at each step. In
+the searches above it was never a blocked one. A proof that S10 always succeeds
+must control that coloring, because the step alone does not decide.
 
 **A possible next step** is to add more reducible configurations with a proven
 inverse, which removes open steps. A preliminary computation indicates that
@@ -383,10 +461,11 @@ configurations.
 S10 does not contain a new proof of the Four Color Theorem. Removing faces of
 length at most five in order and recoloring with chains is Kempe's method of
 1879. Heawood showed in 1890 that its pentagon case is incomplete. Repeating
-Kempe switches around an uncolored region was studied by Kittell in 1935, and
-the diamond is Birkhoff's. What is specific here is the combination with even
-waves (Theorem 2), the exact detection of a closed rotation, the ordered
-search along its orbit, and the measurements.
+Kempe switches around an uncolored region was studied by Kittell in 1935. By
+Proposition 6 no number of switches is always enough. The diamond is Birkhoff's.
+What is specific here is the combination with even waves (Theorem 2), the exact
+detection of a closed rotation, the ordered search along its orbit, and the
+measurements.
 
 - [The four colour theorem, MacTutor](https://mathshistory.st-andrews.ac.uk/HistTopics/The_four_colour_theorem/):
   Kempe, Heawood, Birkhoff, Heesch.
@@ -399,6 +478,10 @@ search along its orbit, and the measurements.
   which Kempe's method can fail, with 17 vertices and 45 edges.
 - [E. Gethner et al., How false is Kempe's proof of the Four Color Theorem? Part II](https://msp.org/involve/2009/2-3/p01.xhtml):
   Kempe–Kittell switches on such maps.
+- [M. A. Righi, A planar triangulation in which Kempe changes cannot always free a vertex of degree five](https://doi.org/10.5281/zenodo.25365237),
+  preprint, December 2026, with
+  [data and programs](https://github.com/righi/kempe-degree-five): the map and
+  the coloring of Proposition 6. Its other results were not checked here.
 
 ## 9. Reproducing the results
 
@@ -407,6 +490,7 @@ From `ct/`, with `PY=../.venv/bin/python` and
 
 ```bash
 $PY 4ct.py -s10 -p examples/planar/waterworld-3.planar -o debug/waterworld-s10
+$PY 4ct.py -s10 -p examples/planar/s10-blocked-pentagon-87.planar -o debug/blocked-s10
 $PY -m pytest tests/test_selection10.py -q
 $PY $STUDY compare r1:30:1-40 r1:60:1-40 r1:150:1-40 r1:400:1-20 r2:60:1-40 r2:300:1-20 --cross
 $PY $STUDY variants examples/planar/waterworld-3.planar r1:1500:1-4

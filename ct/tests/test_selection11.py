@@ -1,5 +1,6 @@
 """D-reducible configurations and the certified even-face waves, the S11 strategy."""
 from collections import Counter
+from itertools import islice
 import json
 import logging
 from pathlib import Path
@@ -16,7 +17,8 @@ sys.path[:0] = [str(CT), str(CT / 'experiments'), str(CT / 'tests')]
 import even_face_wave_certified as certified
 from ct_graph_utils import is_well_colored
 from even_face_wave import validate
-from even_face_wave_reducible import diamond_levels, reduce_to_theta_reducible_first
+from even_face_wave_local import replay
+from even_face_wave_reducible import TaitState, diamond_levels, reduce_to_theta_reducible_first, restore_colors
 from certified_waves_study import icosahedral_map
 from reducible_configurations import CATALOGUE, parse_configuration, patterns, reducibility_levels
 from reducible_first_study import load_map
@@ -71,19 +73,20 @@ def test_s11_reaches_theta_and_restores_the_map_with_a_complete_certificate(name
 
     assert result.final.is_theta and result.open_steps == ()
     assert len(result.certificates) == len(result.moves)
+    states = list(replay(result.initial, result.moves))
+    assert states[-1] == result.final
     for i, (move, certificate) in enumerate(zip(result.moves, result.certificates)):
-        validate(move.after)
-        assert move.before == (result.moves[i - 1].after if i else result.initial)
+        validate(states[i + 1])
         if certificate is not None:
-            before = result.moves[i + 1 - certificate.moves].before
+            before = states[i + 1 - certificate.moves]
             # The deleted edges lie inside the configuration, and its boundary has one outgoing edge per vertex.
             assert set(result.moves[i + 1 - certificate.moves].selected) < certificate.edges
             outgoing = [edge for edge, u, v in before.edges for end in (u, v)
                         if edge not in certificate.edges and end in certificate.vertices]
             assert len(outgoing) == len(certificate.vertices) == len(set(certificate.vertices))
-            merged = [len(face) for face in move.before.g_faces if {abs(dart) for dart in face} & set(move.selected)]
+            merged = [len(face) for face in states[i].g_faces if {abs(dart) for dart in face} & set(move.selected)]
             assert move.kind == 'start' and sum(merged) % 2 == 0
-        elif len(move.before.g_faces[move.face]) == 5:
+        elif len(move.boundary) == 5:
             assert result.certificates[i + 1].moves == 2
     reconstruction = certified.reconstruct_tait_certified(result)
     assert reconstruction['status'] == 'SUCCESS' and reconstruction['restored_moves'] == len(result.moves)
@@ -95,14 +98,14 @@ def test_certified_steps_invert_every_coloring_of_the_smaller_graph():
     checked = Counter()
     for name in ('dodecahedron', 'two-edge cut', 'closed rotation 22', 'closed rotation 26', 'inner switch 27'):
         result = certified.reduce_to_theta_certified(CASES[name]())
+        states = list(replay(result.initial, result.moves))
         for i, certificate in enumerate(result.certificates):
-            if certificate is not None and result.moves[i].after.vertex_count <= 48:
+            if certificate is not None and states[i + 1].vertex_count <= 48:
                 first = i + 1 - certificate.moves
-                step = result.moves[first:i + 1]
-                for colors in colorings(step[-1].after.edges):
-                    state = certified.ConfigurationState(step[-1].after.edges, colors)
-                    state.restore_step(step, certificate)
-                    assert is_well_colored(step[0].before.graph(state.colors))
+                for colors in colorings(states[i + 1].edges):
+                    state = certified.ConfigurationState(states[i + 1].edges, colors)
+                    state.restore_step(result.moves[first:i + 1], certificate)
+                    assert is_well_colored(states[first].graph(state.colors))
                     checked[len(certificate.vertices)] += 1
                     checked['most rounds'] = max(checked['most rounds'], state.rules['longest_configuration'])
     assert checked[6] > 0 and checked[7] > 0 and checked['most rounds'] >= 2
@@ -116,7 +119,7 @@ def test_a_step_with_two_mergers_is_restored_as_a_whole():
     for i in double:
         first, second = result.moves[i - 1:i + 1]
         assert (first.kind, second.kind) == ('single', 'start') and result.certificates[i - 1] is None
-        assert len(first.before.g_faces[first.face]) == len(second.before.g_faces[second.face]) == 5
+        assert len(first.boundary) == len(second.boundary) == 5
 
 
 def test_s11_avoids_the_inner_switch_and_falls_back_on_s10_without_a_catalogue(monkeypatch, caplog):
@@ -131,16 +134,36 @@ def test_s11_avoids_the_inner_switch_and_falls_back_on_s10_without_a_catalogue(m
     assert result.open_steps[0] == 0 and stats['SELECT-S11-F5-OPEN'] == len(result.open_steps) == len(caplog.messages)
     assert 'S11 step 1 has no configuration in the catalogue' in caplog.messages[0]
     reconstruction = certified.reconstruct_tait_certified(result)
-    assert reconstruction['status'] == 'SUCCESS' and reconstruction['rules']['pentagon_inner_switch'] == 1
-    assert not reconstruction['certified'] and reconstruction['open_steps'][0] == 1
+    assert reconstruction['status'] == 'SUCCESS' and not reconstruction['certified'] and reconstruction['open_steps'][0] == 1
 
     # The first merger is the last one to be restored.
-    restore = certified.restore_colors
-    monkeypatch.setattr(certified, 'restore_colors', lambda move, state: move is not result.moves[0] and restore(move, state))
+    restore = certified.ConfigurationState.restore_open_step
+    monkeypatch.setattr(certified.ConfigurationState, 'restore_open_step',
+                        lambda self, move: move is not result.moves[0] and restore(self, move))
     reconstruction = certified.reconstruct_tait_certified(result)
     assert (reconstruction['status'], reconstruction['next_move']) == ('PARTIAL', 0)
     assert reconstruction['restored_moves'] == len(result.moves) - 1
-    assert is_well_colored(result.moves[0].after.graph(dict(reconstruction['edge_colors'])))
+    _, reached = islice(replay(result.initial, result.moves), 2)
+    assert is_well_colored(reached.graph(dict(reconstruction['edge_colors'])))
+
+
+def test_open_steps_follow_the_rules_of_s10(monkeypatch):
+    monkeypatch.setattr(certified, 'patterns', dict)
+    rules = Counter()
+    for name in ('dodecahedron', 'closed rotation 22', 'closed rotation 26', 'inner switch 27', 'random 150'):
+        whole = reduce_to_theta_reducible_first(CASES[name]())
+        result = certified.reduce_to_theta_certified(CASES[name]())
+        expected = TaitState(whole.final.edges, certified.theta_colors(whole.final))
+        for move, same in zip(reversed(result.moves), reversed(whole.moves)):
+            state = certified.ConfigurationState(same.after.edges, expected.colors)
+            known = Counter(expected.rules)
+            assert restore_colors(same, expected)
+            if len(move.boundary) == 5:
+                assert state.restore_open_step(move) and is_well_colored(same.before.graph(state.colors))
+                if expected.rules['pentagon_diamond'] == known['pentagon_diamond']:
+                    assert state.colors == expected.colors
+                rules.update(rule for rule in state.rules if not rule.startswith('longest'))
+    assert min(rules[rule] for rule in ('pentagon_direct', 'pentagon_rotation', 'pentagon_inner_switch')) > 0
 
 
 def test_isolated_pentagons_need_a_larger_configuration():

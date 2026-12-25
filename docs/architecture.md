@@ -166,8 +166,8 @@ Le opzioni `--s9-*` non hanno effetto su S10, S11 e S12.
 La riduzione aggiorna i contatori `SELECT-S10-*` e `S10-MAX-FACE` del
 dizionario `stats` ricevuto; `main()` copia `rules` in `S10-REBUILD-*`.
 
-`-s11` usa `even_face_wave_certified.py`, che riprende da S10 le facce corte, il
-passo di riserva e `TaitState`. `reducible_configurations.py` legge il catalogo
+`-s11` usa `even_face_wave_certified.py`, che riprende da S10 la scelta sulle
+facce corte, il passo di riserva e `TaitState`. `reducible_configurations.py` legge il catalogo
 da `reducible_configurations.txt`, prepara tutte le letture di ogni
 configurazione a partire da un lato di una F5 (`patterns()`) e calcola la
 tabella dei livelli di quelle usate (`reducibility_levels()`).
@@ -177,6 +177,22 @@ fusione, e `open_steps`, gli indici dei passi di riserva.
 `reconstruct_tait_certified()` aggiunge al report `certified` e `open_steps`, con
 i passi numerati da 1. In `main()` la tabella `REDUCIBLE_FIRST` associa a `s10`,
 `s11` e `s12` le rispettive funzioni di riduzione e ricostruzione.
+
+S9 e S10 creano un `WaveState` completo a ogni mossa. S11 e S12 modificano invece
+una sola mappa sul posto, con `even_face_wave_local.py`:
+
+| Elemento | Che cosa contiene |
+| --- | --- |
+| `LocalMap` | La mappa corrente. `merge()` aggiorna solo le facce cambiate, `smallest_face()` legge la coda delle facce corte, `state()` costruisce il `WaveState` completo e serve solo per i passi aperti, per le divisioni e per lo stato finale |
+| `LocalMove` | Una mossa con le sole facce tolte e aggiunte (`face_changes`). Ha gli stessi campi usati dal report, ma non `before` e `after` |
+| `replay()` | Gli stati completi di una traccia, uno alla volta, a partire da quello iniziale |
+
+`Matches`, in `even_face_wave_certified.py`, tiene la coda dei passi possibili di
+un anello e la aggiorna attorno alle facce cambiate. Le facce hanno un numero
+fisso dentro `LocalMap`; nelle mosse e nel report compare la loro posizione, come
+in un `WaveState`. Il report conserva il formato di S9. Nel campo `checks` di ogni
+mossa elenca solo i controlli fatti a quel passo; i test confrontano le altre
+proprietà con quelle di S9 e S10 sugli stati completi.
 
 `-s12` usa `even_face_wave_unavoidable.py`, che deriva dalle classi di S11:
 
@@ -191,7 +207,7 @@ taglio più piccolo, `CLOSINGS` elenca i pezzi di chiusura, `closing_words()` le
 parole che ammettono e `close_side()` costruisce la mappa chiusa. I nuovi archi
 hanno ID nuovi e i vertici del pezzo riprendono i nomi degli estremi del taglio.
 
-Una divisione è una `Move` di tipo `split`, quindi la traccia resta una lista di
+Una divisione è una `LocalMove` di tipo `split`, quindi la traccia resta una lista di
 mosse e l'esportazione è quella di S9. L'altro lato si riduce durante la
 ricostruzione: la sua traccia non è nel report, ma i suoi passi entrano nei
 contatori `SELECT-S12-*`. Il report ha in più `splits`, un elemento per ogni
@@ -534,6 +550,7 @@ visualizzazione e all'ispezione dei risultati.
 | `ct/web_euler_s_formula_at_work/` | Applicazione Flask-SocketIO indipendente dalla pipeline principale. |
 | `ct/plantri/plantri55_modified/` | Sorgenti modificati di plantri, con documentazione e licenza proprie. |
 | `ct/reducible_configurations_large.txt` | Configurazioni di J. P. Steinberger ([arXiv:0905.0043](https://arxiv.org/abs/0905.0043)), riscritte nella notazione di S11. Il file originale non dichiara una licenza e quella del repository non le copre. |
+| `ct/examples/planar/s10-blocked-pentagon-87.planar` | Mappa di M. A. Righi ([doi:10.5281/zenodo.25365237](https://doi.org/10.5281/zenodo.25365237)), riscritta in formato `.planar`. Fonte e licenza MIT sono in `s10-blocked-pentagon-87.LICENSE.txt`, accanto alla mappa. |
 
 I converter espongono CLI separate e non formano un'unica API. Dipendenze,
 comandi e uso degli esempi sono documentati in

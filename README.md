@@ -37,6 +37,13 @@ The S12 strategy uses 2558 reducible configurations by John P. Steinberger, from
 The original file states no licence, and the licence of this repository does not
 cover them.
 
+The map with 87 faces in
+[`s10-blocked-pentagon-87.planar`](ct/examples/planar/s10-blocked-pentagon-87.planar)
+and its coloring in the tests are by Michael Amor Righi, from
+[A planar triangulation in which Kempe changes cannot always free a vertex of degree five](https://doi.org/10.5281/zenodo.25365237)
+(preprint, 2026). They are under the
+[MIT licence](ct/examples/planar/s10-blocked-pentagon-87.LICENSE.txt).
+
 ## Videos
 
 Videos of the Python and Java programs are available on the

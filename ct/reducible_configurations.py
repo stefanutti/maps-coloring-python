@@ -189,6 +189,8 @@ class Pattern:
     outside: tuple
     outgoing: tuple
     hexagon: int
+    # The greatest distance of a face from the pentagon, through faces of the configuration.
+    radius: int
 
     def place(self, faces, face_of, index, position):
         """Match the pattern at one side of a pentagon, or return None.
@@ -201,16 +203,15 @@ class Pattern:
         for i, offset, target, back in self.inside:
             dart = self._side(faces, placed[i], offset)
             other = face_of[-dart]
-            length = len(faces[other])
-            entry = other, (faces[other].index(-dart) - back) % length
-            if target < len(placed):
-                if placed[target] != entry:
-                    return None
-            elif length != self.lengths[target] or other in used:
+            is_new = target == len(placed)
+            if is_new and (len(faces[other]) != self.lengths[target] or other in used):
                 return None
-            else:
+            entry = other, (faces[other].index(-dart) - back) % len(faces[other])
+            if is_new:
                 placed.append(entry)
                 used.add(other)
+            elif placed[target] != entry:
+                return None
         if any(face_of[-self._side(faces, placed[i], offset)] in used for i, offset in self.outside):
             return None
         return placed
@@ -229,7 +230,7 @@ def _read(configuration, faces, outgoing, start, side, turn):
 
     Return None without an even step there.
     """
-    order, number = [(start, side)], {start: 0}
+    order, number, distance = [(start, side)], {start: 0}, [0]
     inside, outside = [], []
     for i, base in order:
         length = len(faces[i])
@@ -242,6 +243,7 @@ def _read(configuration, faces, outgoing, start, side, turn):
                 if neighbor not in number:
                     number[neighbor] = len(order)
                     order.append((neighbor, back))
+                    distance.append(distance[number[i]] + 1)
                 target = number[neighbor]
                 entry = order[target][1]
                 inside.append((number[i], offset, target, turn * (back - entry) % len(faces[neighbor])))
@@ -253,7 +255,7 @@ def _read(configuration, faces, outgoing, start, side, turn):
         return None
     base = dict(order)
     return Pattern(configuration, turn, tuple(len(faces[i]) for i, _ in order), tuple(inside), tuple(outside),
-                   tuple((number[i], turn * (j - base[i]) % len(faces[i])) for i, j in outgoing), hexagon)
+                   tuple((number[i], turn * (j - base[i]) % len(faces[i])) for i, j in outgoing), hexagon, distance[-1])
 
 
 def _index(configurations):

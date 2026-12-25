@@ -237,9 +237,33 @@ class Move:
     after: WaveState
     restart: bool
 
+    checks = CHECKS
+
     @property
     def event(self):
         return WAVE_ENDED_F2 if self.restart else None
+
+    # The next properties are plain fields in the moves of S11 and S12, which do not keep whole states.
+    @property
+    def vertices_left(self):
+        return self.after.vertex_count
+
+    @property
+    def next_edge_id(self):
+        return self.after.next_edge_id
+
+    @property
+    def wave_after(self):
+        return self.after.wave
+
+    @property
+    def wave_length(self):
+        return 0 if self.after.wave is None else len(self.after.g_faces[self.after.wave])
+
+    @property
+    def face_changes(self):
+        """List the removed and the added faces with their positions."""
+        return face_changes(self.before.g_faces, self.after.g_faces)
 
     def undo(self, current):
         if current != self.after:
@@ -421,7 +445,7 @@ class Result:
         return THETA_REACHED if self.status == 'SUCCESS' else None
 
     def _wave_restart_moves(self):
-        starts = (move for move in self.moves if move.kind == 'start' and not move.after.is_theta)
+        starts = (move for move in self.moves if move.kind == 'start' and move.vertices_left > 2)
         next(starts, None)  # Skip the initial wave.
         return starts
 
@@ -432,17 +456,17 @@ class Result:
     @property
     def first_wave_restart_vertices(self):
         restart = next(self._wave_restart_moves(), None)
-        return restart.after.vertex_count if restart is not None else None
+        return restart.vertices_left if restart is not None else None
 
     @property
     def first_wave_f2_vertices(self):
         """Return the vertex count when the wave first reaches a digon."""
+        wave = self.initial.wave
         for move in self.moves:
-            state = move.after
             # At Theta, count a digon only if a wave was already active.
-            if (state.wave is not None and len(state.g_faces[state.wave]) == 2
-                    and (not state.is_theta or move.before.wave is not None)):
-                return state.vertex_count
+            if move.wave_length == 2 and (move.vertices_left > 2 or wave is not None):
+                return move.vertices_left
+            wave = move.wave_after
         return None
 
 
@@ -525,7 +549,7 @@ def reduce_to_theta(g_faces, *, wave_mode='restart_wave', max_states=None, max_s
             tracemalloc.stop()
 
 
-def _face_changes(before, after):
+def face_changes(before, after):
     before_set, after_set = set(before), set(after)
     if [face for face in before if face in after_set] != [face for face in after if face in before_set]:
         return list(enumerate(before)), list(enumerate(after))
@@ -553,12 +577,12 @@ def write_trace(result, prefix, reconstruction, *, colored_outputs=()):
         rejected_by_reason[event['reason']] += event['count']
     moves = []
     for i, move in enumerate(result.moves):
-        removed_faces, added_faces = _face_changes(move.before.g_faces, move.after.g_faces)
+        removed_faces, added_faces = move.face_changes
         moves.append({'step': i, 'kind': move.kind, 'face': move.face, 'edges': move.selected,
                       'vertices': move.vertices, 'removed_edges': move.removed_edges,
                       'created_edges': move.created, 'removed_faces': removed_faces, 'added_faces': added_faces,
-                      'wave_after': move.after.wave, 'next_edge_id': move.after.next_edge_id,
-                      'restart': move.restart, 'event': move.event, 'checks': CHECKS})
+                      'wave_after': move.wave_after, 'next_edge_id': move.next_edge_id,
+                      'restart': move.restart, 'event': move.event, 'checks': move.checks})
     initial_positions = nx.planar_layout(nx.Graph(result.initial.graph()))
     initial_darts = _darts(result.initial.edges)
     report = {

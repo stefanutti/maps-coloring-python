@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="552" viewBox="0 0 880 552" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">How S12 chooses the next step</title>
+  <desc id="description">A decision chart. If a face has fewer than five sides, merge it. Otherwise, if one of the 2,932 configurations occurs, delete a pentagon edge inside it. Otherwise, if there is a short cut with at most five edges, cut the map in two. The way back is proven in all three cases. The fourth case never occurs, by Steinberger’s theorem.</desc>
+  <rect x="1" y="1" width="878" height="550" rx="14" fill="#ffffff" stroke="#cfdae3"/>
+  <rect x="40" y="36" width="330" height="68" rx="10" fill="#ffffff" stroke="#8494a5" stroke-width="1.5"/>
+  <text x="205.0" y="65.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Does a face have</text>
+  <text x="205.0" y="85.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">fewer than 5 sides?</text>
+  <rect x="520" y="36" width="320" height="68" rx="10" fill="#e3f6ee" stroke="#58b893" stroke-width="1.5"/>
+  <text x="680.0" y="66.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Merge that face</text>
+  <text x="680.0" y="84.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">the way back is proven</text>
+  <path d="M370,70 H512" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M503.9,66.1 L512,70 L503.9,73.9" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="441.0" y="60.0" font-size="13.5" fill="#5b6b7c" text-anchor="middle" font-weight="400">yes</text>
+  <text x="222.0" y="130.0" font-size="13.5" fill="#5b6b7c" text-anchor="start" font-weight="400">no</text>
+  <path d="M205,104 V140" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M201.1,131.9 L205,140 L208.9,131.9" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="40" y="148" width="330" height="68" rx="10" fill="#ffffff" stroke="#8494a5" stroke-width="1.5"/>
+  <text x="205.0" y="177.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Does one of the 2,932</text>
+  <text x="205.0" y="197.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">configurations occur?</text>
+  <rect x="520" y="148" width="320" height="68" rx="10" fill="#e3f6ee" stroke="#58b893" stroke-width="1.5"/>
+  <text x="680.0" y="178.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Even pentagon step inside it</text>
+  <text x="680.0" y="196.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">the way back is proven</text>
+  <path d="M370,182 H512" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M503.9,178.1 L512,182 L503.9,185.9" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="441.0" y="172.0" font-size="13.5" fill="#5b6b7c" text-anchor="middle" font-weight="400">yes</text>
+  <text x="222.0" y="242.0" font-size="13.5" fill="#5b6b7c" text-anchor="start" font-weight="400">no</text>
+  <path d="M205,216 V252" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M201.1,243.9 L205,252 L208.9,243.9" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="40" y="260" width="330" height="68" rx="10" fill="#ffffff" stroke="#8494a5" stroke-width="1.5"/>
+  <text x="205.0" y="289.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Is there a short cut,</text>
+  <text x="205.0" y="309.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">with at most 5 edges?</text>
+  <rect x="520" y="260" width="320" height="68" rx="10" fill="#e3f6ee" stroke="#58b893" stroke-width="1.5"/>
+  <text x="680.0" y="290.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">Cut the map in two</text>
+  <text x="680.0" y="308.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">the way back is proven</text>
+  <path d="M370,294 H512" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M503.9,290.1 L512,294 L503.9,297.9" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="441.0" y="284.0" font-size="13.5" fill="#5b6b7c" text-anchor="middle" font-weight="400">yes</text>
+  <text x="222.0" y="354.0" font-size="13.5" fill="#5b6b7c" text-anchor="start" font-weight="400">no</text>
+  <path d="M205,328 V396 Q205,406 215,406 H512" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M503.9,402.1 L512,406 L503.9,409.9" fill="none" stroke="#8494a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="520" y="372" width="320" height="68" rx="10" fill="#eef4fb" stroke="#8bb4e4" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="680.0" y="402.0" font-size="15" fill="#17283c" text-anchor="middle" font-weight="600">This case never occurs</text>
+  <text x="680.0" y="420.0" font-size="13" fill="#5b6b7c" text-anchor="middle" font-weight="400">by Steinberger’s theorem</text>
+  <line x1="40.0" y1="476.0" x2="840.0" y2="476.0" stroke="#e3e9ef" stroke-width="1" stroke-linecap="round"/>
+  <text x="440.0" y="514.0" font-size="14.5" fill="#17283c" text-anchor="middle" font-weight="400">Repeat until every map has three faces. Each step leaves smaller maps, so the process ends.</text>
+</svg>

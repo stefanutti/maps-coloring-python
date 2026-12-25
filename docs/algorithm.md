@@ -485,7 +485,11 @@ al pentagono: la rotazione si sblocca oppure torna esattamente alla colorazione
 iniziale. Nel secondo caso prova, da ogni colorazione dell'orbita, lo scambio di
 un ciclo bicolore che non raggiunge il pentagono. Se nessuno scambio funziona,
 la ricostruzione termina con `PARTIAL` o `NOT_VERIFIED` e il motivo
-`closed_kempe_rotation`. Non è dimostrato che questo caso sia impossibile.
+`closed_kempe_rotation`. Il passo da solo non basta a escludere questo caso: in
+`examples/planar/s10-blocked-pentagon-87.planar`, con 87 facce, esiste una
+colorazione da cui nessuna sequenza di scambi di Kempe sblocca la prima faccia,
+una F5. Non si conosce però una mappa su cui S10 si fermi, e partendo da Theta
+ricolora per intero anche questa.
 
 ### S11: onde dentro configurazioni D-riducibili
 
@@ -513,6 +517,28 @@ colorare: il report lo indica con `certified`. Non tutte le mappe hanno una
 traccia di questo tipo: in `examples/planar/s11-open-step-192.planar`, con 192
 facce, non compare nessuna configurazione del catalogo e il primo passo è
 aperto. S11 la colora con l'inversa di S10, che però non è garantita.
+
+**Riduzione locale.** Una fusione cambia al più quattro facce, e S11 aggiorna
+solo quelle. I candidati stanno in code ordinate, una per le facce corte e una
+per ogni anello. Dopo un passo si confrontano di nuovo con il catalogo solo le F5
+vicine alle facce cambiate: la distanza utile è al più quella tra la F5 e la
+faccia più lontana di una configurazione. Le scelte sono le stesse di una ricerca
+su tutta la mappa. Il costo di un passo dipende dalla lunghezza delle facce
+cambiate e dal logaritmo dei vertici. Leggono invece tutta la mappa i passi
+aperti e, in S12, la ricerca di un taglio.
+
+**Catene percorse.** Nella ricostruzione una catena si segue solo se serve:
+
+- una faccia con due o tre lati si ricolora sempre dai soli archi uscenti;
+- una F4 richiede uno scambio solo se i colori uscenti si alternano, e ne basta uno;
+- le catene di una regione si percorrono insieme, un arco alla volta da ogni
+  estremo, e ci si ferma quando ne resta una sola. Scambiare la catena rimasta
+  equivale, a meno dei nomi dei colori, a scambiare tutte le altre: la catena più
+  lunga non va quindi mai completata.
+
+Le catene possono comunque allungarsi con la mappa. Per la ricostruzione non c'è
+un limite dimostrato migliore di quello quadratico, anche se nelle misure cresce
+poco più della dimensione.
 
 ### S12: catalogo inevitabile e tagli corti
 

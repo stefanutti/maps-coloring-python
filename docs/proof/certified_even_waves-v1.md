@@ -14,7 +14,7 @@ configuration when the edge returns. S9 and S10 are unchanged.
 | A map whose S11 trace has no open step is always recolored | Proven, §4 |
 | Every map of the test sets had a trace without open steps | Observed, §5 |
 | Every map has such a trace | **False** with this catalogue: a map with 192 faces has an open step, §6 |
-| An open step can always be undone | **Open**: it is the conjecture of [S10](reducible_first_even_waves-v1.md), §6 |
+| An open step can always be undone | **Open.** The conjecture of [S10](reducible_first_even_waves-v1.md) that would have proven it is false, §6 |
 
 ## 1. Why a reducible configuration gives a guarantee
 
@@ -160,18 +160,34 @@ orientation only. Its colorings were correct, but it could miss a match and
 use a larger ring or an open step. This table was measured again after the
 correction, and the certified counts did not change.
 
-**Cost.** On a random map with 1500 faces, S11 took 6.3 seconds and S10 5.1.
-Both rebuild the state after each merger, so the time grows with the square
-of the size. With several processes running together, S11 took 269 seconds on
-`waterworld-5`, with 7860 faces, and 361 on `waterworld-4`, with 9249.
+**Cost.** S11 changes one map in place. A merger changes at most four faces, and
+only the pentagons near them are matched again, so a certified step costs
+$O(\log n)$ plus the length of the changed faces. An open step reads the whole
+map. The first version rebuilt the whole state after each merger, as S10 still
+does. The mergers of the two versions are the same on all the 508 traces
+compared.
+
+| Map | Faces | Reduction | Reconstruction |
+| --- | ---: | ---: | ---: |
+| `-r1` | 1500 | 0.6 s | 0.2 s |
+| `-r1` | 4000 | 2.1 s | 0.6 s |
+| `-r1` | 8000 | 4.3 s | 1.1 s |
+| `-r1` | 16000 | 9.1 s | 2.5 s |
+| `waterworld-4` | 9249 | 1.9 s | 1.0 s |
+| Icosahedral, isolated pentagons | 5762 | 17.0 s | 3.2 s |
+
+With several processes running together, the first version took 409 seconds on
+`waterworld-4`, reconstruction included. The reconstruction follows Kempe chains,
+whose length can grow with the map. No bound better than the quadratic one is
+proven for it.
 
 ## 6. What remains open
 
-S11 replaces the conjecture of S10, on colorings, with a question on graphs
-only: does every bridgeless plane cubic map with no face below five contain a
-configuration of the catalogue? A positive answer would mean that the
-catalogue is *unavoidable*, and would prove the Four Color Theorem. The answer
-is negative.
+The success of S10 depends on the coloring that arrives at an open step. S11
+replaces this with a question on graphs only: does every bridgeless plane cubic
+map with no face below five contain a configuration of the catalogue? A positive
+answer would mean that the catalogue is *unavoidable*, and would prove the Four
+Color Theorem. The answer is negative.
 
 **Proposition 3.** The catalogue is not unavoidable. The map with 192 faces in
 [`s11-open-step-192.planar`](../../ct/examples/planar/s11-open-step-192.planar)
@@ -205,8 +221,21 @@ unavoidable set of reducible configurations needs a ring of size 12 or more
 
 Two ways to close the gap remain:
 
-- **Prove that an open step can always be undone.** This is the
-  conjecture of S10: one inner switch always leaves a closed rotation.
+- **Prove that an open step can always be undone.** S10 conjectured that one
+  inner switch always leaves a closed rotation. This is false: on a
+  [map with 87 faces](../../ct/examples/planar/s10-blocked-pentagon-87.planar)
+  there is a coloring from which no sequence of switches undoes a step on one of
+  the pentagons
+  ([S10, Proposition 6](reducible_first_even_waves-v1.md#7-where-s10-can-still-stop)).
+  S11 certifies that map, because its four pentagon steps lie in diamonds. But a
+  map without configurations can contain such a pentagon too. Replace every
+  vertex of the 87-face map that is not on the pentagon by a copy of the map of
+  Proposition 3 without one vertex. The other old faces now have at least 14
+  sides, while no face of the catalogue has more than 10. A configuration can
+  contain neither them nor the pentagon, which meets only them, so it would lie
+  inside one copy, against Proposition 3. By Lemma 7 of S10 the pentagon is still
+  blocked. A proof must therefore use which step S11 takes, or which coloring
+  arrives there.
 - **Prove that a larger catalogue is unavoidable.** Steinberger found an
   unavoidable set of 2822 D-reducible configurations with ring sizes up to 16.
   The unavoidability holds for internally 6-connected triangulations, so a map

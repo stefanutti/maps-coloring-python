@@ -1,6 +1,6 @@
 """An unavoidable catalogue and splits along short cuts, the S12 strategy."""
 from collections import Counter
-from itertools import combinations, product
+from itertools import combinations, islice, product
 import json
 import logging
 from pathlib import Path
@@ -21,6 +21,7 @@ from certified_waves_study import icosahedral_map, perturb
 from ct_graph_utils import is_well_colored
 from even_face_wave import WaveState, validate, write_trace
 from even_face_wave_certified import reduce_to_theta_certified
+from even_face_wave_local import replay
 from reducible_configurations import (CATALOGUE, _noncrossing_matchings, large_catalogue, large_patterns, parse_configuration,
                                       patterns, reducibility_levels, walk_boundary)
 from reducible_first_study import load_map
@@ -60,9 +61,10 @@ def without(monkeypatch):
 def solved(faces, stats=None):
     result = unavoidable.reduce_to_theta_unavoidable(faces, stats)
     assert result.final.is_theta and len(result.certificates) == len(result.moves)
+    states = list(replay(result.initial, result.moves))
+    assert states[-1] == result.final
     for i, move in enumerate(result.moves):
-        validate(move.after)
-        assert move.before == (result.moves[i - 1].after if i else result.initial)
+        validate(states[i + 1])
         assert (move.kind == 'split') == (i in result.splits)
     reconstruction = unavoidable.reconstruct_tait_unavoidable(result)
     assert reconstruction['status'] == 'SUCCESS' and reconstruction['restored_moves'] == len(result.moves)
@@ -241,13 +243,14 @@ def test_table_free_steps_invert_every_coloring_of_the_smaller_graph():
     checked = Counter()
     for name in ('dodecahedron', 'closed rotation 22', 'inner switch 27'):
         result = unavoidable.reduce_to_theta_unavoidable(MAPS[name]())
+        states = list(replay(result.initial, result.moves))
         for i, certificate in enumerate(result.certificates):
-            if certificate is not None and result.moves[i].after.vertex_count <= 48:
-                step = result.moves[i + 1 - certificate.moves:i + 1]
-                for colors in colorings(step[-1].after.edges):
-                    state = unavoidable.SplitState(step[-1].after.edges, colors)
-                    state.restore_step(step, certificate)
-                    assert is_well_colored(step[0].before.graph(state.colors))
+            if certificate is not None and states[i + 1].vertex_count <= 48:
+                first = i + 1 - certificate.moves
+                for colors in colorings(states[i + 1].edges):
+                    state = unavoidable.SplitState(states[i + 1].edges, colors)
+                    state.restore_step(result.moves[first:i + 1], certificate)
+                    assert is_well_colored(states[first].graph(state.colors))
                     checked[len(certificate.vertices)] += 1
     assert checked[6] > 0 and checked[7] > 0
 
@@ -263,7 +266,7 @@ def test_a_map_is_split_when_no_configuration_matches(size, without, caplog):
             with caplog.at_level(logging.INFO, logger='even_face_wave_unavoidable'):
                 result, reconstruction = solved(whole, stats)
             split, (side,) = result.splits[0], reconstruction['splits'][:1]
-            kept = result.moves[0].after.vertex_count
+            kept = result.moves[0].vertices_left
             assert result.moves[0].kind == 'split' and split.closing == CLOSINGS[size][0].name
             assert side['step'] == reconstruction['splits'][-1]['step'] == 1 and len(side['edges']) == size
             assert side['vertices'] == len(split.side) <= result.initial.vertex_count // 2 < kept + 1
@@ -280,12 +283,13 @@ def test_a_split_is_restored_from_every_coloring_of_the_trace(size, without):
         _, _, whole = joined('dodecahedron', size, seed)
         result = unavoidable.reduce_to_theta_unavoidable(whole)
         move = result.moves[0]
-        found = list(colorings(move.after.edges))
+        _, after = islice(replay(result.initial, result.moves), 2)
+        found = list(colorings(after.edges))
         assert move.kind == 'split' and len(found) > 1
         for colors in found:
-            state = unavoidable.SplitState(move.after.edges, colors)
+            state = unavoidable.SplitState(after.edges, colors)
             assert state.restore_split(move, result.splits[0], 1, {})
-            assert is_well_colored(move.before.graph(state.colors))
+            assert is_well_colored(result.initial.graph(state.colors))
 
 
 def test_splits_can_be_nested(without):
@@ -324,7 +328,8 @@ def test_a_blocked_side_stops_the_reconstruction_at_the_split(without, monkeypat
 
     assert (reconstruction['status'], reconstruction['next_move']) == ('PARTIAL', 0)
     assert not reconstruction['certified'] and reconstruction['splits'][0]['status'] == 'PARTIAL'
-    assert is_well_colored(result.moves[0].after.graph(dict(reconstruction['edge_colors'])))
+    _, reached = islice(replay(result.initial, result.moves), 2)
+    assert is_well_colored(reached.graph(dict(reconstruction['edge_colors'])))
 
 
 def test_an_open_step_is_reported_when_nothing_else_applies(without, caplog):

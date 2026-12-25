@@ -1,7 +1,8 @@
 # Take the map apart, then rebuild it in color
 
 *How the S11 algorithm colors maps, when it can guarantee the result in
-advance, and what is still missing for a proof.*
+advance, and how S12 removes the last exception with the help of a published
+theorem.*
 
 ![A map with 192 faces on a sphere, with its edges in three colors and its faces in four colors](figures/hero.svg)
 
@@ -10,16 +11,22 @@ a long computer check. This project asks a more hands-on question: is there a
 simple procedure that takes any map apart, piece by piece, and colors it while
 putting it back together?
 
-S11 is the latest version of that procedure. In brief:
+S11 is one version of that procedure, and S12 completes it. In brief:
 
-- It reduces any map to the smallest one, with three faces, and then rebuilds
+- S11 reduces any map to the smallest one, with three faces, and then rebuilds
   it in reverse order, coloring as it goes.
 - Before it assigns the first color, it can often **certify** that the rebuild
   will succeed.
 - It certified every map of the test sets, from 12 to 9,249 faces.
-- It is **not** a new proof of the Four Color Theorem. There is a map with 192
-  faces, the one above, where one step has no guarantee. S11 still colors it,
-  but nobody has proven that this always happens.
+- It cannot certify every map. There is a map with 192 faces, the one above,
+  where one step has no guarantee. S11 still colors it, but nobody has proven
+  that this always happens.
+- S12 adds a larger catalogue and a way to cut a map in two. With them every
+  step has a guarantee. This relies on a theorem that John Steinberger published
+  in 2009, which this project has not checked again.
+- Neither of them is a new proof of the Four Color Theorem.
+
+Most of this article is about S11. The last part shows what S12 adds.
 
 ## Color the edges instead of the faces
 
@@ -196,9 +203,9 @@ How often does it happen? In these tests, always.
 All of them were then colored, and every coloring was checked. The longest
 repair took five rounds of switches.
 
-S11 is not built for speed. It rebuilds its data after every deletion, so the
-time grows with the square of the size: about six seconds for 1,500 faces, and
-a few minutes for 9,000.
+S11 is also fast enough for large maps. A deletion changes at most four faces,
+so the program updates only what lies around them. A random map with 1,500 faces
+takes about one second, and one with 16,000 faces about twelve.
 
 ## What is proven, and what is not
 
@@ -206,8 +213,8 @@ a few minutes for 9,000.
 
 When no configuration occurs, S11 still deletes an edge, but it marks the step
 as **open**. On the way back an open step uses the method of S10, based on
-rotating the colors around the pentagon. That method has succeeded in every test,
-without a proof that it must.
+rotating the colors around the pentagon. That method has succeeded in every run
+so far, without a proof that it must. From some colorings it cannot.
 
 | Statement | Status |
 | --- | --- |
@@ -217,8 +224,9 @@ without a proof that it must.
 | A map without open steps is always colored | Proven |
 | No map of the test sets has an open step | Observed |
 | No map at all has an open step | **False**: see the 192-face map |
-| An open step can always be undone | **Open** |
-| Some larger catalogue covers every map, with steps that S11 can use | **Open** |
+| Switches can free any pentagon, whatever the coloring around it | **False**: see the 87-face map |
+| An open step of S11 can always be undone | **Open** |
+| A larger catalogue leaves no open step, if maps can also be cut in two | Follows from Steinberger's theorem: this is S12 |
 
 ### The map that escapes
 
@@ -234,48 +242,161 @@ icosahedron, and nothing in the catalogue fits, in either orientation. The
 check is finite and easy to repeat.
 
 S11 still colors this map. Only the first of its 189 steps is open: after it,
-the symmetry is broken and every pentagon step finds a configuration. A
-D-reducible configuration of ring size 12 would cover the first step too. The
-map came from a random search, so there may be smaller examples.
+the symmetry is broken and every pentagon step finds a configuration. The gap is
+narrow: a configuration of ring size 12 covers the first step too, and S12 uses
+it. The map came from a random search, so there may be smaller examples.
 
 Some map had to escape. Edward F. Moore built maps that resist this kind of
 approach, and one of them contains no reducible configuration with ring size 11
 or less [1]. No catalogue that stops at 11 can cover everything.
 
-### Two ways to finish
+### Two ways to close the gap
 
 **Prove that an open step can always be undone.** After an open step, the
 rotation of colors around the pentagon either frees the edge or returns exactly
 to where it started. In the second case S10 goes through the colorings of
 the rotation and tries one extra switch, on a cycle that does not reach the
-pentagon. In every case met so far, one such switch was enough. Whether this is
-always true is the open question, and it concerns colorings.
+pentagon. In every run so far, one such switch was enough.
 
-**Prove that a larger catalogue covers every map.** This question concerns only
-the shape of maps, and most of the work exists. John Steinberger found 2,822
-D-reducible configurations, with ring sizes up to 16, such that every
+The hope was to prove that this is always true, but it is not. In December 2026
+Righi published a map with 87 faces, in a preprint that has not been refereed
+[5]. For one of its pentagons there is a coloring of the rest of the map from
+which no sequence of switches, however long, frees the edge. A test in this
+project repeats the check: the switches lead to 20 colorings in all, and none of
+them works.
+
+S11 still colors that map, and with a certificate, because it finds Birkhoff
+diamonds there. The open question is therefore narrower, and it concerns
+colorings: can a coloring of this kind ever arrive at an open step of S11?
+
+**Use a larger catalogue that covers every map.** This question concerns only
+the shape of maps, and most of the work was already done. John Steinberger found
+2,822 D-reducible configurations, with ring sizes up to 16, such that every
 *internally 6-connected* map contains at least one [2]. These are the maps
-without short separating cycles. Two pieces are missing before S11 could use
-his set:
+without short separating cycles. Two pieces were missing before the project
+could use his set:
 
-- a treatment of the other maps, which would have to be cut in two, colored
-  separately and glued;
-- an even step inside each configuration, or a version of S11 that accepts odd
-  steps.
+- an even step inside each configuration;
+- a treatment of the other maps, which have to be cut in two, colored
+  separately and joined again.
 
-Either result would turn S11 into a complete algorithm. The first would also
-give a new proof of the theorem. The second would follow the classical one.
+The first way is still open, but it is harder than it looked. It would also give a
+new proof of the theorem. The second follows the classical proof. S12 takes the
+second.
 
-## Where S11 stands
+## S12: closing the gap
+
+S12 keeps everything described so far. It only changes what happens when none of
+the 374 configurations occurs.
+
+### A larger catalogue
+
+Of Steinberger's configurations, 264 have a ring size up to 11, and the
+catalogue of S11 already contained them all. The other 2,558 have ring sizes
+from 12 to 16. With them the catalogue grows to 2,932.
+
+The project checked them one by one, with its own programs. All of them are
+D-reducible, and each contains an even step. That was the first missing piece.
+
+S12 looks for a large configuration only when no small one occurs. So, on a map
+that S11 certifies, S12 makes exactly the same moves.
+
+The large rings need one change on the way back. Sixteen outgoing edges have
+more than ten million colorings, too many to store the level of each. S12 does
+not store them. It tries the switches that the real map offers, starting from
+the current coloring, until the inside can be colored. The search cannot fail,
+because the configuration is D-reducible.
+
+### Cutting a map in two
+
+A **short cut** is a closed curve that crosses at most five edges and leaves
+more than a trivial piece on each side. A curve around a single corner, or
+around a single pentagon, does not count. Steinberger's theorem says nothing
+about the maps that have one.
+
+Cut along the curve, and each side is left with a few loose edges. Close them
+with a tiny piece: join them in pairs, or add a few new corners. The result is
+two smaller maps, and each can be colored on its own. The question is whether
+the two colorings agree on the edges that were cut.
+
+![Four stages: a curve crosses four edges of a map, one side is closed and colored, the other side is closed and colored, a switch on one chain makes the two sides agree](figures/split-and-join.svg)
+
+This is a real run on a map with 20 faces. The catalogue was switched off,
+because S12 would have found a configuration and made no cut.
+
+1. The curve crosses four edges.
+2. The loose edges of the first side are joined in pairs. In the coloring that
+   comes back, all four are orange.
+3. The other side is closed and colored. Two of its loose edges are orange and
+   two are blue, so the sides do not match yet.
+4. One switch on the first side turns two orange edges blue, and the two
+   colorings fit.
+
+This is not luck. Up to the names of the colors, four loose edges have only four
+possible patterns: all equal, or two equal pairs in one of three arrangements.
+From each pattern, one switch leads to a second one. Those two are always
+exactly the patterns allowed by one of the four ways to close the other side.
+So the order matters. S12 colors the first side, looks at where its switches
+lead, and only then chooses how to close the second side. Whatever coloring the
+second side receives, the first can follow.
+
+With two or three loose edges there is only one pattern, and nothing to choose.
+With five the argument is longer, but the conclusion is the same. It is proven
+for every coloring of the two sides, as long as the curve crosses as few edges
+as possible. That short cuts can be treated apart is an old idea, which goes
+back to Birkhoff in 1913 [4].
+
+### The rule of S12
+
+![Decision chart. A face below five sides is merged. Otherwise a pentagon step is taken inside one of 2,932 configurations. Otherwise the map is cut in two along a short cut. A fourth case never occurs, by Steinberger's theorem](figures/the-rule-of-s12.svg)
+
+On the 192-face map the first step is no longer open:
+
+```text
+S12 step 1: SELECT-S12-RING-12 edge (6, 10) (case: 5, 5 -> 6, configuration: 5-5-5-5-6-6-6-7-7, faces left: 191)
+...
+S12 certificate: every step has a proven inverse, so the reconstruction cannot stop
+```
+
+S12 deletes the same edge as S11. The difference is that it knows, before any
+color is assigned, that the edge can come back.
+
+### What S12 rests on
+
+| Statement | Status |
+| --- | --- |
+| Steps inside one of the 2,932 configurations can be undone | Proven, with a finite computation |
+| Two sides of a short cut can be colored and joined again | Proven |
+| Every map with no face below five sides and no short cut contains one of the configurations | Steinberger's theorem, **not checked again here** |
+| S12 colors every bridgeless map, without open steps | Follows from the three rows above and the proven rows for S11 |
+| No test map needed a cut, with the full catalogue | Observed |
+| An open step can always be undone | Still **open**, but S12 does not need it |
+
+Steinberger's proof uses a computer, and this project did not repeat it. If you
+accept it, S12 is a complete algorithm. For the same reason it is not a new
+proof: a set of reducible configurations that no map can avoid is exactly how
+the theorem was proven the first time.
+
+The cuts seem to be rare. Even 700 maps built on purpose by joining three pieces
+along short cuts never needed one, because a configuration always occurred
+first. To test the cuts, S12 also ran without its catalogue on 1,800 maps of
+this kind. It made about 3,000 cuts, and every map was colored correctly.
+
+A cut has one side effect. The second side is closed only after the first is
+colored, so the program cannot examine its steps before that moment. Their
+guarantee comes from the theorem.
+
+## Where this stands
 
 The ingredients are classical: Tait's edges, Kempe's switches, Birkhoff's
 diamond, Heesch's reducibility. Recent work goes much further in the same
 direction. A 2026 paper by Inoue and others uses more than 8,200 D-reducible
 configurations to color any planar map in time close to linear [3].
 
-What S11 adds is modest and concrete. It is a short deterministic rule, it
-reports for each map whether its own success is guaranteed, and it points at the
-exact step where the guarantee stops.
+What S11 and S12 add is modest and concrete. S11 is a short deterministic rule.
+It reports for each map whether its own success is guaranteed, and it points at
+the exact step where the guarantee stops. S12 shows how much is enough to remove
+that step: a larger catalogue and a careful way to cut and join.
 
 ## Try it
 
@@ -291,16 +412,29 @@ uv run --python ../.venv/bin/python python 4ct.py -s11 -p examples/planar/s10-in
 uv run --python ../.venv/bin/python python 4ct.py -s11 -p examples/planar/s11-open-step-192.planar -o debug/s11-open
 ```
 
-The first map is certified. The second is the map that escapes, and the program
-warns about its first step.
+```bash
+uv run --python ../.venv/bin/python python 4ct.py -s12 -p examples/planar/s11-open-step-192.planar -o debug/s12
+```
 
-The proofs, the full measurements and the commands to repeat them are in
-[Even waves inside reducible configurations](../certified_even_waves-v1.md). The
-rotation, the inner switch and the existence of the even step are in
-[Reducible-first even waves](../reducible_first_even_waves-v1.md).
+The first map is certified. The second is the map that escapes, and the program
+warns about its first step. The third command colors the same map with S12, and
+every step is certified. The 87-face map is in the same folder, as
+`s10-blocked-pentagon-87.planar`.
+
+The proofs, the full measurements and the commands to repeat them are in three
+notes:
+
+- [Even waves inside reducible configurations](../certified_even_waves-v1.md),
+  for S11 and its catalogue;
+- [Short separating cycles](../short_separating_cycles-v1.md), for the cuts, the
+  larger catalogue and S12;
+- [Reducible-first even waves](../reducible_first_even_waves-v1.md), for the
+  rotation, the inner switch and the existence of the even step.
 
 ## References
 
 1. R. Wilson, [Wolfgang Haken and the four-color problem](https://celebratio.org/Haken_W/article/793).
-2. J. P. Steinberger, [An unavoidable set of D-reducible configurations](https://arxiv.org/abs/0905.0043).
+2. J. P. Steinberger, [An unavoidable set of D-reducible configurations](https://arxiv.org/abs/0905.0043) (2009). The 2,558 configurations with ring sizes 12–16 come from the file attached to this paper.
 3. Y. Inoue et al., [The Four Color Theorem with Linearly Many Reducible Configurations and Near-Linear Time Coloring](https://arxiv.org/abs/2603.24880).
+4. G. D. Birkhoff, *The reducibility of maps*, American Journal of Mathematics 35 (1913).
+5. M. A. Righi, [A planar triangulation in which Kempe changes cannot always free a vertex of degree five](https://doi.org/10.5281/zenodo.25365237) (preprint, December 2026), with [data and programs](https://github.com/righi/kempe-degree-five). Not refereed. This project checked only the map with 87 faces.

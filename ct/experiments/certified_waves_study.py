@@ -18,8 +18,7 @@ import zlib
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
 
 from ct_graph_utils import VALID_COLORS, is_well_colored
-from even_face_wave_certified import ConfigurationState, reconstruct_tait_certified, reduce_to_theta_certified
-from even_face_wave_reducible import restore_colors
+from even_face_wave_certified import ConfigurationState, reconstruct_tait_certified, reduce_to_theta_certified, theta_colors
 from reducible_configurations import CATALOGUE, parse_configuration, reducibility_levels, walk_boundary
 from reducible_first_study import faces_from_rotation, generated, load_map, plantri_map, presented_again, run
 
@@ -236,21 +235,16 @@ def perturb(state, rng, switches):
 
 def invert_perturbed(result, rng, switches):
     """Invert a trace after random switches before each certified step."""
-    state = ConfigurationState(result.final.edges, {edge: color for (edge, _, _), color in zip(result.final.edges, VALID_COLORS)})
-    left = len(result.moves)
-    while left:
-        certificate = result.certificates[left - 1]
-        if certificate is None:
-            if not restore_colors(result.moves[left - 1], state):
-                return state.rules, False
-            left -= 1
-        else:
+    state = ConfigurationState(result.final.edges, theta_colors(result.final))
+    left = undone = len(result.moves)
+    while left and undone:
+        if result.certificates[left - 1] is not None:
             perturb(state, rng, switches)
-            state.restore_step(result.moves[left - certificate.moves:left], certificate)
-            left -= certificate.moves
-    if not is_well_colored(result.initial.graph(state.colors)):
+        undone = state.restore_last(result, left)
+        left -= undone
+    if not left and not is_well_colored(result.initial.graph(state.colors)):
         raise ValueError('Invalid coloring')
-    return state.rules, True
+    return state.rules, not left
 
 
 def one_map(faces, rng=None, switches=0):
